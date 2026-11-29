@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-23",
-    "source": "사이언스 뉴스 익스플로어스",
-    "title": "Meet Swiftiephylus, a group of insects named after Taylor Swift",
-    "link": "https://www.snexplores.org/article/new-taylor-swift-insects",
-    "topic": "곤충"
-  },
-  {
     "date": "2026-11-24",
     "source": "사이언스 뉴스 익스플로어스",
     "title": "Scientists Say: Noise",
@@ -210,5 +203,13 @@
     "title": "돌기둥을 재판한 원님 이야기",
     "link": "script:2026-11-29",
     "topic": "돌기둥을 재판한 원님"
+  },
+  {
+    "date": "2026-11-29",
+    "source": "연합뉴스",
+    "title": "비발디파크 스키장·스노위랜드 27일 개장…겨울 시즌 돌입",
+    "link": "https://www.yna.co.kr/view/AKR20261125058900030",
+    "topic": "스키",
+    "category": "놀이"
   }
 ]
