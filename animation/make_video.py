@@ -18,7 +18,7 @@ opening cards are timed to those words (found from the pauses in the audio).
 Each shot is shown from its start to its end time (stories/<id>.json) with a slow
 camera move picked from its "motion" note, shots cross-fade, and every spoken line
 is shown as a subtitle (narration white, characters' lines yellow).
-The channel logo (animation/brand/logo.png) sits fixed in the top-right corner of every video.
+The channel logo (animation/branding/logo.png) sits fixed in the top-right corner of every video.
 Writes animation/out/<id>/<id>.mp4 (1920x1080, 30 fps).
 
 The Gemini app puts a small sparkle mark near the bottom-right corner of free
@@ -36,7 +36,7 @@ TITLE_FONT = os.path.join(FONT_DIR, "NanumSquareRoundEB.ttf")
 SUB_FONT = "NanumSquareRound ExtraBold"
 NARRATOR = {"해설", "narrator"}
 # Channel logo, always fixed in the top-right corner of every video (the channel owner's rule).
-LOGO = os.path.join(HERE, "brand", "logo.png")
+LOGO = os.path.join(HERE, "branding", "logo.png")
 LOGO_WIDTH, LOGO_MARGIN = 300, 36
 
 
