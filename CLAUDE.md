@@ -71,6 +71,10 @@ Gemini는 다운로드 버튼을 누르면 바로 파일이 생기는 게 아니
   (예: `shot_0-finish.png`).
 - 채널 공통 자산(로고 등, 스토리마다 바뀌지 않고 계속 재사용하는 것)은
   `animation/manual/<story-id>/`가 아니라 `animation/branding/`에 저장한다.
+- 스토리별 Gemini 프롬프트 작업 메모는 `animation/manual/<story-id>/gemini_prompts.md`에 둔다
+  (`animation/gemini_prompts.md`는 호랑이와 곶감 작업 때 쓰던 예전 경로라 그대로 남아 있을 뿐,
+  새 스토리에는 쓰지 않는다). 새 캐릭터가 필요하면 참고 이미지 없이 설명만으로 레퍼런스 포트레이트를
+  먼저 만들어 `animation/reference/<name>.png`로 저장하고, 그다음 컷부터 그 포트레이트를 첨부한다.
 - 컷을 추가/변경/삭제할 때마다 `animation/manual/<story-id>/contact_sheet.jpg`를 다시 만들어서
   전체를 한눈에 확인한다. 컷 번호가 1~N 연속이 아니거나 병합된 경우가 있으므로, 고정된 반복문 대신
   **명시적 파일 목록**을 써서 스크립트를 짠다.
