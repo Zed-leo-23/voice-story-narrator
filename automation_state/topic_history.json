@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-25",
-    "source": "사이언스 뉴스 익스플로어스",
-    "title": "Meet the first new living cat species described in more than a century",
-    "link": "https://www.snexplores.org/article/new-living-cat-species",
-    "topic": "고양이"
-  },
-  {
     "date": "2026-11-26",
     "source": "사이언스 뉴스 익스플로어스",
     "title": "Insects once had 24 legs",
@@ -211,5 +204,12 @@
     "title": "냄새 값 받으러 온 구두쇠 이야기",
     "link": "script:2026-11-29",
     "topic": "냄새 값 받으러 온 구두쇠"
+  },
+  {
+    "date": "2026-11-29",
+    "source": "보내준 스크립트",
+    "title": "무 한 개와 소 한 마리 이야기",
+    "link": "script:2026-11-29",
+    "topic": "무 한 개와 소 한 마리"
   }
 ]
