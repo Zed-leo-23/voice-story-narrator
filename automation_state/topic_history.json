@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-26",
-    "source": "사이언스 뉴스 익스플로어스",
-    "title": "Insects once had 24 legs",
-    "link": "https://www.snexplores.org/article/insects-had-24-legs",
-    "topic": "곤충"
-  },
-  {
     "date": "2026-11-27",
     "source": "사이언스 뉴스 익스플로어스",
     "title": "Hydrogels could help stop wildfires from reigniting, teens find",
@@ -211,5 +204,12 @@
     "title": "무 한 개와 소 한 마리 이야기",
     "link": "script:2026-11-29",
     "topic": "무 한 개와 소 한 마리"
+  },
+  {
+    "date": "2026-11-29",
+    "source": "보내준 스크립트",
+    "title": "딱! 개암 소리에 놀란 도깨비들 이야기",
+    "link": "script:2026-11-29",
+    "topic": "딱! 개암 소리에 놀란 도깨비들"
   }
 ]
