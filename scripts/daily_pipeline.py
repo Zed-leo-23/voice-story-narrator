@@ -466,13 +466,14 @@ def run_once(
         print("Firebase not configured (FIREBASE_SITE_ID / FIREBASE_SERVICE_ACCOUNT_JSON missing) -- falling back to the GitHub Release link.")
         link = backup_link
 
+    if kind == "script":
+        # Stories go to the video/YouTube side; only the morning news is sent to KakaoTalk.
+        print("[5/5] story: not sent to KakaoTalk (news only)")
+        print("done.")
+        return
     print("[5/5] sending to KakaoTalk ...")
     send_link_to_me(
-        text=(
-            f"오늘의 이야기({topic})가 도착했어요 ({today_iso})"
-            if kind == "script"
-            else f"오늘의 어린이 과학기사({topic})가 도착했어요 ({today_iso})"
-        ),
+        text=f"오늘의 어린이 과학기사({topic})가 도착했어요 ({today_iso})",
         link=link,
         refresh_token=os.environ["KAKAO_REFRESH_TOKEN"],
         rest_api_key=os.environ["KAKAO_REST_API_KEY"],
