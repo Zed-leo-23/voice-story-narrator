@@ -157,7 +157,7 @@ claude/confident-planck-hh11y6 브랜치에서 animation/README.md 를 읽고,
 ## 손으로 만든 컷으로 영상 만들기 (Gemini 웹)
 
 SDXL로는 "이 캐릭터가 이 동작을 한다"가 잘 안 되어, 그림은 Gemini 웹에서 손으로 만들었습니다.
-- 컷마다 붙여넣을 문장: `animation/gemini_prompts.md`
+- 컷마다 붙여넣을 문장: `animation/manual/tiger-persimmon/gemini_prompts.md`
 - 만든 그림: `animation/manual/<id>/shot_01.png` …
 
 영상(GPU 필요 없음, ffmpeg만):
