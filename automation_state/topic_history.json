@@ -1,13 +1,6 @@
 [
   {
     "date": "2026-11-29",
-    "source": "사이언스 뉴스 익스플로어스",
-    "title": "Peru’s penguins are in trouble. A super El Niño could worsen things",
-    "link": "https://www.snexplores.org/article/peru-penguins-el-nino-trouble",
-    "topic": "펭귄"
-  },
-  {
-    "date": "2026-11-29",
     "source": "보내준 스크립트",
     "title": "메뚜기 점쟁이와 사라진 옥구슬 이야기",
     "link": "script:2026-11-29",
@@ -211,5 +204,12 @@
     "title": "마블 12 데드풀과 울버린 이야기",
     "link": "script:2026-11-30",
     "topic": "마블 12 데드풀과 울버린"
+  },
+  {
+    "date": "2026-11-30",
+    "source": "보내준 스크립트",
+    "title": "마블 13 캡틴 아메리카 브레이브 뉴 월드 이야기",
+    "link": "script:2026-11-30",
+    "topic": "마블 13 캡틴 아메리카 브레이브 뉴 월드"
   }
 ]
