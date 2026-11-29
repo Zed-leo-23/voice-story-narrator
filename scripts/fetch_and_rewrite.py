@@ -116,7 +116,7 @@ def write_prompt(narrator: str) -> str:
     return WRITE_PROMPT.replace("__PARENT__", narrator)
 
 
-def _claude(system: str, user: str, max_tokens: int) -> dict:
+def _claude(system: str, user: str, max_tokens: int, think: bool = True) -> dict:
     resp = requests.post(
         "https://api.anthropic.com/v1/messages",
         headers={
@@ -129,6 +129,9 @@ def _claude(system: str, user: str, max_tokens: int) -> dict:
             "max_tokens": max_tokens,
             "system": system,
             "messages": [{"role": "user", "content": user}],
+            # Haiku 5.5 thinks before answering by default; a one-line pick needs
+            # no thinking, and with it the answer can run out of room entirely.
+            **({} if think else {"thinking": {"type": "disabled"}, "output_config": {"effort": "low"}}),
         },
         timeout=120,
     )
@@ -161,7 +164,10 @@ def pick_article(candidates: list[dict], history: list[dict], category: str | No
     user += f"후보 기사:\n{cand_lines}"
     for attempt in (1, 2):
         try:
-            raw = _text(_claude(PICK_PROMPT, user, 800))
+            data = _claude(PICK_PROMPT, user, 2000, think=False)
+            raw = _text(data)
+            if not raw:
+                print(f"picker gave no text (stop_reason {data.get('stop_reason')})")
         except Exception as exc:  # noqa: BLE001 -- picking must never block the morning run
             print("picker failed:", exc)
             continue
