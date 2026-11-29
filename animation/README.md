@@ -153,3 +153,17 @@ https://github.com/Zed-leo-23/voice-story-narrator 저장소의
 claude/confident-planck-hh11y6 브랜치에서 animation/README.md 를 읽고,
 기준 그림체를 확인한 다음 tiger-persimmon 부터 샷 그림을 Gemini로 만들어줘.
 ```
+
+## 손으로 만든 컷으로 영상 만들기 (Gemini 웹)
+
+SDXL로는 "이 캐릭터가 이 동작을 한다"가 잘 안 되어, 그림은 Gemini 웹에서 손으로 만들었습니다.
+- 컷마다 붙여넣을 문장: `animation/gemini_prompts.md`
+- 만든 그림: `animation/manual/<id>/shot_01.png` …
+
+영상(GPU 필요 없음, ffmpeg만):
+
+    python3 animation/make_video.py tiger-persimmon --audio full_story.wav
+
+컷마다 `stories/<id>.json`의 시작~끝 시간 동안 `motion`(zoom in/out, pan, shake)대로 카메라가 천천히 움직이고,
+컷 사이는 0.6초 페이드로 넘어갑니다. 무료 Gemini 그림 오른쪽 아래의 작은 반짝이 표시는 왼쪽 위 88%만 써서 잘라냅니다.
+결과: `animation/out/<id>/<id>.mp4` (1920x1080, 30fps).
