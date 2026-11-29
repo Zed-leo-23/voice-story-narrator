@@ -1,13 +1,6 @@
 [
   {
     "date": "2026-11-28",
-    "source": "사이언스 뉴스 익스플로어스",
-    "title": "A new flying drone uses touch to perch like a bird",
-    "link": "https://www.snexplores.org/article/flying-drone-perch-like-bird",
-    "topic": "드론"
-  },
-  {
-    "date": "2026-11-28",
     "source": "보내준 스크립트",
     "title": "좁쌀 한 톨로 장가든 총각 이야기",
     "link": "script:2026-11-28",
@@ -211,5 +204,12 @@
     "title": "마블 4 어벤져스 이야기",
     "link": "script:2026-11-29",
     "topic": "마블 4 어벤져스"
+  },
+  {
+    "date": "2026-11-29",
+    "source": "보내준 스크립트",
+    "title": "마블 5 어벤져스 인피니티 워 이야기",
+    "link": "script:2026-11-29",
+    "topic": "마블 5 어벤져스 인피니티 워"
   }
 ]
