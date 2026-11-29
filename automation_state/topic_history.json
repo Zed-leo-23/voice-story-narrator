@@ -2,13 +2,6 @@
   {
     "date": "2026-11-24",
     "source": "사이언스 뉴스 익스플로어스",
-    "title": "Scientists Say: Noise",
-    "link": "https://www.snexplores.org/article/scientists-say-noise-definition-pronunciation",
-    "topic": "잡음"
-  },
-  {
-    "date": "2026-11-24",
-    "source": "사이언스 뉴스 익스플로어스",
     "title": "Analyze This: Color might explain baboon’s link to Egyptian god",
     "link": "https://www.snexplores.org/article/baboon-color-egyptian-moon-god",
     "topic": "원숭이"
@@ -211,5 +204,12 @@
     "link": "https://www.yna.co.kr/view/AKR20261125058900030",
     "topic": "스키",
     "category": "놀이"
+  },
+  {
+    "date": "2026-11-29",
+    "source": "보내준 스크립트",
+    "title": "곧이곧대로 바보 사위의 처갓집 나들이 이야기",
+    "link": "script:2026-11-29",
+    "topic": "곧이곧대로 바보 사위의 처갓집 나들이"
   }
 ]
