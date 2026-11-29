@@ -1,49 +1,107 @@
 """Turn finished still cuts + the narration into a video (no GPU, just ffmpeg).
 
     python3 animation/make_video.py tiger-persimmon --audio full_story.wav
-    python3 animation/make_video.py tiger-persimmon --audio full_story.wav --cuts animation/manual/tiger-persimmon
+    python3 animation/make_video.py tiger-persimmon --audio full_story.wav --shots 1,2   # quick test
+
+Order: channel card ("엉뚱한 동화극장") -> title card -> the story, shot by shot.
+The narration already opens with "엉뚱한 동화극장, 오늘의 이야기는 <title>.", so the two
+opening cards are timed to those words (found from the pauses in the audio).
+
+  cuts folder (default animation/manual/<id>):
+    shot_01.png ... shot_NN.png   one picture per shot (from the Gemini app)
+    opening_channel.png           picture behind the channel name (optional)
+    opening_title.png             picture behind the story title (optional)
+  The channel name and the title are drawn on top as animated text, so the
+  pictures should have no writing on them. Missing opening pictures fall back
+  to the last / first shot.
 
 Each shot is shown from its start to its end time (stories/<id>.json) with a slow
-camera move picked from its "motion" note (zoom in/out, pan, shake), and shots
-cross-fade into each other. Writes animation/out/<id>/<id>.mp4 (1920x1080, 30 fps).
+camera move picked from its "motion" note, shots cross-fade, and every spoken line
+is shown as a subtitle (narration white, characters' lines yellow).
+Writes animation/out/<id>/<id>.mp4 (1920x1080, 30 fps).
 
 The Gemini app puts a small sparkle mark near the bottom-right corner of free
-pictures, so every cut is first cropped to its top-left 88% (same 16:9 shape).
+pictures, so every picture is first cropped to its top-left 88% (same 16:9 shape).
 """
-import argparse, json, math, os, subprocess, sys, tempfile
+import argparse, json, math, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1920, 1080, 30
 FADE = 0.6  # seconds of cross-fade between shots
 KEEP = 0.88  # share of width/height kept from the top-left (drops the corner mark)
+CHANNEL = "엉뚱한 동화극장"
+FONT_DIR = "/usr/share/fonts/truetype/nanum"  # apt install fonts-nanum
+TITLE_FONT = os.path.join(FONT_DIR, "NanumSquareRoundEB.ttf")
+SUB_FONT = "NanumSquareRound ExtraBold"
+NARRATOR = {"해설", "narrator"}
 
+
+# ---------- camera ----------
 
 def camera(motion: str, t: float):
     """t goes 0 -> 1 over the shot. Returns (zoom, cx, cy): zoom >= 1, centre of the view in 0..1."""
     m = motion.lower()
     ease = 0.5 - 0.5 * math.cos(math.pi * t)
-    zoom, cx, cy = 1.06, 0.5, 0.5
+    zoom, cx, cy = 1.04, 0.5, 0.5
     if "zoom out" in m:
-        zoom = 1.18 - 0.12 * ease
+        zoom = 1.14 - 0.10 * ease
     elif "zoom in" in m or "push in" in m:
-        zoom = 1.04 + (0.16 if "push" in m else 0.12) * ease
+        zoom = 1.02 + (0.12 if "push" in m else 0.09) * ease
     if "pan" in m:
-        zoom = max(zoom, 1.15)
+        # Small zoom: a wide pan pushed characters near the edge out of the frame.
+        zoom = max(zoom, 1.08)
         span = 0.5 - 0.5 / zoom  # how far the centre can move each way
         if "down" in m:
             cy = 0.5 + span * (2 * ease - 1)
-        elif "right" in m or "left to right" in m:
-            cx = 0.5 + span * (2 * (ease if "fast" not in m else t) - 1)
+        elif "right" in m:
+            cx = 0.5 + span * (2 * ease - 1)
         else:
             cx = 0.5 - span * (2 * ease - 1)
     if "shake" in m:
-        zoom = max(zoom, 1.1)
-        cx += 0.006 * math.sin(t * 90)
-        cy += 0.005 * math.sin(t * 130 + 1)
+        zoom = max(zoom, 1.06)
+        cx += 0.004 * math.sin(t * 90)
+        cy += 0.003 * math.sin(t * 130 + 1)
     return zoom, cx, cy
 
 
-def render_shot(src: str, motion: str, seconds: float, out: str) -> None:
+# ---------- animated title text ----------
+
+def text_card(lines, font_path: str):
+    """[(text, size, fill)] -> one RGBA picture, lines centred, thick dark outline and a soft shadow."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+    fonts = [ImageFont.truetype(font_path, size) for _, size, _ in lines]
+    boxes = [f.getbbox(t, stroke_width=max(6, size // 9)) for (t, size, _), f in zip(lines, fonts)]
+    gap = 18
+    w = max(b[2] - b[0] for b in boxes) + 60
+    h = sum(b[3] - b[1] for b in boxes) + gap * (len(lines) - 1) + 60
+    text = Image.new("RGBA", (w, h))
+    d = ImageDraw.Draw(text)
+    y = 30
+    for (t, size, fill), f, b in zip(lines, fonts, boxes):
+        x = (w - (b[2] - b[0])) // 2 - b[0]
+        d.text((x, y - b[1]), t, font=f, fill=fill, stroke_width=max(6, size // 9), stroke_fill=(59, 35, 20))
+        y += b[3] - b[1] + gap
+    shadow = Image.new("RGBA", (w, h))
+    shadow.putalpha(text.getchannel("A").point(lambda a: a * 0.45).filter(ImageFilter.GaussianBlur(8)))
+    out = Image.new("RGBA", (w + 12, h + 12))
+    out.alpha_composite(shadow, (12, 12))
+    out.alpha_composite(text, (0, 0))
+    return out
+
+
+def pop(t: float) -> float:
+    """Scale for a bouncy pop-in over the first 0.55 s, then a slow breathe."""
+    if t < 0.55:
+        x = t / 0.55
+        c = 1.9
+        return max(0.01, 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2)
+    return 1 + 0.015 * math.sin((t - 0.55) * 2.4)
+
+
+# ---------- one shot ----------
+
+def render_shot(src: str, motion: str, seconds: float, out: str, card=None, card_y: float = 0.5) -> None:
     """Draw every frame with PIL (smooth sub-pixel moves) and pipe them into ffmpeg."""
     from PIL import Image
 
@@ -62,11 +120,105 @@ def render_shot(src: str, motion: str, seconds: float, out: str) -> None:
         x0 = min(max(cx * W * 2 - vw / 2, 0), W * 2 - vw)
         y0 = min(max(cy * H * 2 - vh / 2, 0), H * 2 - vh)
         frame = big.transform((W, H), Image.EXTENT, (x0, y0, x0 + vw, y0 + vh), Image.BILINEAR)
+        if card is not None:
+            t = (i / FPS) - 0.25  # let the picture settle for a moment first
+            if t > 0:
+                s = pop(t)
+                c = card.resize((max(1, round(card.width * s)), max(1, round(card.height * s))), Image.BICUBIC)
+                frame = frame.convert("RGBA")
+                frame.alpha_composite(c, (W // 2 - c.width // 2, round(H * card_y) - c.height // 2))
+                frame = frame.convert("RGB")
         ff.stdin.write(frame.tobytes())
     ff.stdin.close()
     if ff.wait():
         raise SystemExit(f"ffmpeg failed on {src}")
 
+
+# ---------- timing from the audio ----------
+
+def pauses(audio: str) -> list[float]:
+    """Middles of the quiet gaps in the narration (where sentences and phrases end)."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", audio, "-af", "silencedetect=n=-35dB:d=0.2", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    return [(s + e) / 2 for s, e in zip(starts, ends)]
+
+
+def time_at(line: dict, index: int, gaps: list[float]) -> float:
+    """When the narrator reaches character `index` of the line: share of letters, snapped to the nearest pause."""
+    text = line["text"]
+    spoken = lambda s: len(re.sub(r"[\s,.!?~…'\"]", "", s))
+    guess = line["start"] + (line["end"] - line["start"]) * spoken(text[:index]) / max(1, spoken(text))
+    near = [g for g in gaps if line["start"] < g < line["end"] + 0.4 and abs(g - guess) < 1.5]
+    return min(near, key=lambda g: abs(g - guess)) if near else guess
+
+
+def wrap(text: str, width: int = 22) -> str:
+    """Break a long subtitle into two lines near the middle, at a space."""
+    if len(text) <= width:
+        return text
+    mid = len(text) // 2
+    spaces = [i for i, ch in enumerate(text) if ch == " "]
+    if not spaces:
+        return text
+    cut = min(spaces, key=lambda i: abs(i - mid) - (3 if text[i - 1] in ",." else 0))
+    return text[:cut] + r"\N" + text[cut + 1:]
+
+
+def subtitles(lines: list[dict], gaps: list[float], skip_until: float = 0.0):
+    """Every line -> [(start, end, text, is_narrator)], one sentence (or half a long one) at a time."""
+    subs = []
+    for line in lines:
+        text = line["text"].strip()
+        # sentence ends; long sentences also split at a comma
+        parts, pos = [], 0
+        for m in re.finditer(r"[.?!]+(?=\s)|,(?=\s)", text + " "):
+            end = m.end()
+            chunk = text[pos:end].strip()
+            if m.group().startswith(",") and len(chunk) < 14:
+                continue  # short phrase: keep it with what follows
+            parts.append((pos, end))
+            pos = end
+        if pos < len(text):
+            parts.append((pos, len(text)))
+        for a, b in parts:
+            start = line["start"] if a == 0 else time_at(line, a, gaps)
+            end = line["end"] if b >= len(text) else time_at(line, b, gaps)
+            chunk = text[a:b].strip()
+            if end <= skip_until or not chunk:
+                continue
+            subs.append((max(start, skip_until), end, chunk, line.get("speaker") in NARRATOR))
+    return subs
+
+
+def ass_file(subs, shift: float, path: str) -> None:
+    def ts(t):
+        t = max(0.0, t)
+        return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narr,{SUB_FONT},74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,2,2,80,80,56,1
+Style: Talk,{SUB_FONT},74,&H0060E6FF,&H0060E6FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,2,2,80,80,56,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(head)
+        for start, end, text, narr in subs:
+            f.write(f"Dialogue: 0,{ts(start + shift)},{ts(end + shift - 0.05)},{'Narr' if narr else 'Talk'},,0,0,0,,"
+                    f"{{\\fad(120,120)}}{wrap(text)}\n")
+
+
+# ---------- main ----------
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -74,7 +226,10 @@ def main() -> None:
     ap.add_argument("--audio", required=True, help="the narration (full_story.wav)")
     ap.add_argument("--cuts", default="", help="folder with shot_01.png ... (default animation/manual/<id>)")
     ap.add_argument("--out", default="")
-    ap.add_argument("--shots", default="", help="e.g. 1,2 for a quick test (video only, audio trimmed)")
+    ap.add_argument("--shots", default="", help="e.g. 1,2 for a quick test")
+    ap.add_argument("--lead", type=float, default=1.0, help="seconds of channel card before the voice starts")
+    ap.add_argument("--channel", default=CHANNEL)
+    ap.add_argument("--no-subtitles", action="store_true")
     args = ap.parse_args()
 
     data = json.load(open(os.path.join(HERE, "stories", f"{args.story}.json"), encoding="utf-8"))
@@ -83,37 +238,68 @@ def main() -> None:
     os.makedirs(os.path.dirname(out), exist_ok=True)
     wanted = {int(s) for s in args.shots.split(",") if s.strip()}
     shots = [s for s in data["shots"] if not wanted or s["shot"] in wanted]
-    missing = [s["shot"] for s in shots if not os.path.exists(os.path.join(cuts, f"shot_{s['shot']:02d}.png"))]
+    pic = lambda n: os.path.join(cuts, f"shot_{n:02d}.png")
+    missing = [s["shot"] for s in shots if not os.path.exists(pic(s["shot"]))]
     if missing:
         raise SystemExit(f"missing cuts {missing} in {cuts}")
+    gaps = pauses(args.audio)
+
+    # Pieces of the video: (picture, motion, from, to, text card, card height) on the narration clock.
+    pieces = [(pic(s["shot"]), s["motion"], s["start"], s["end"], None, 0.5) for s in shots]
+    lead, title_end = 0.0, 0.0
+    first = data["shots"][0]
+    if shots[0] is first:
+        line = first["lines"][0]
+        title = data.get("title", "")
+        c_at, t_at = line["text"].find(args.channel), line["text"].find(title) if title else -1
+        if c_at >= 0 and t_at > c_at:
+            lead = args.lead
+            channel_end = time_at(line, c_at + len(args.channel) + 1, gaps)
+            title_end = time_at(line, t_at + len(title) + 1, gaps)
+            opening_channel = os.path.join(cuts, "opening_channel.png")
+            opening_title = os.path.join(cuts, "opening_title.png")
+            last = pic(data["shots"][-1]["shot"])
+            pieces[0] = (pieces[0][0], pieces[0][1], title_end, pieces[0][3], None, 0.5)
+            pieces[:0] = [
+                (opening_channel if os.path.exists(opening_channel) else last, "slow zoom in", -lead, channel_end,
+                 text_card([(args.channel, 150, (255, 196, 64))], TITLE_FONT), 0.42),
+                (opening_title if os.path.exists(opening_title) else pic(1), "gentle zoom in", channel_end, title_end,
+                 text_card([("오늘의 이야기", 70, (255, 250, 235)), (title, 132, (255, 250, 235))], TITLE_FONT), 0.74),
+            ]
+            print(f"opening: channel card until {channel_end:.2f}s, title card until {title_end:.2f}s (voice clock)")
 
     tmp = tempfile.mkdtemp()
     clips = []
-    for n, s in enumerate(shots):
-        # Each clip runs FADE longer (except the last) so the cross-fade eats into the next shot, not this one.
-        seconds = s["end"] - s["start"] + (FADE if n < len(shots) - 1 else 0)
-        clip = os.path.join(tmp, f"{s['shot']:02d}.mp4")
-        print(f"shot {s['shot']}: {seconds:.1f}s, {s['motion']}", flush=True)
-        render_shot(os.path.join(cuts, f"shot_{s['shot']:02d}.png"), s["motion"], seconds, clip)
+    for n, (src, motion, a, b, card, card_y) in enumerate(pieces):
+        # Each clip runs FADE longer (except the last) so the cross-fade eats into the next piece, not this one.
+        seconds = b - a + (FADE if n < len(pieces) - 1 else 0)
+        clip = os.path.join(tmp, f"{n:02d}.mp4")
+        print(f"{os.path.basename(src)}: {seconds:.1f}s, {motion}", flush=True)
+        render_shot(src, motion, seconds, clip, card, card_y)
         clips.append((clip, seconds))
 
-    # Chain the clips with xfade, then lay the narration under them.
-    inputs, chain, last, at = [], [], "0:v", 0.0
+    start = shots[0]["start"]
+    length = shots[-1]["end"] - start
+    chain, last, at = [], "0:v", 0.0
+    inputs = []
     for i, (clip, seconds) in enumerate(clips):
         inputs += ["-i", clip]
         if i:
             at += clips[i - 1][1] - FADE
             chain.append(f"[{last}][{i}:v]xfade=transition=fade:duration={FADE}:offset={at:.3f}[v{i}]")
             last = f"v{i}"
-    start = shots[0]["start"]
-    length = shots[-1]["end"] - start
+    if not args.no_subtitles:
+        lines = [l for s in shots for l in s["lines"]]
+        ass = os.path.join(tmp, "subs.ass")
+        # Times are on the voice clock; in the video the voice starts after the lead and the cut starts at `start`.
+        ass_file(subtitles(lines, gaps, skip_until=title_end), lead - start, ass)
+        chain.append(f"[{last}]subtitles={ass}:fontsdir={FONT_DIR}[vs]")
+        last = "vs"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-ss", f"{start}", "-t", f"{length}", "-i", args.audio]
-    if chain:
-        cmd += ["-filter_complex", ";".join(chain), "-map", f"[{last}]"]
-    else:
-        cmd += ["-map", "0:v"]
-    cmd += ["-map", f"{len(clips)}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out]
+    audio = f"[{len(clips)}:a]adelay={int(lead * 1000)}:all=1,apad[a]"
+    cmd += ["-filter_complex", ";".join(chain + [audio]), "-map", f"[{last}]" if chain else "0:v", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-t", f"{lead + length:.3f}", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
     print(f"wrote {out}")
 

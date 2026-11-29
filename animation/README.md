@@ -164,6 +164,7 @@ SDXL로는 "이 캐릭터가 이 동작을 한다"가 잘 안 되어, 그림은 
 
     python3 animation/make_video.py tiger-persimmon --audio full_story.wav
 
+오프닝(채널 이름 → 제목, 글자는 애니메이션으로 넣음)이 먼저 나오고, 말하는 줄마다 자막(해설 흰색, 대사 노란색)이 들어갑니다.
 컷마다 `stories/<id>.json`의 시작~끝 시간 동안 `motion`(zoom in/out, pan, shake)대로 카메라가 천천히 움직이고,
 컷 사이는 0.6초 페이드로 넘어갑니다. 무료 Gemini 그림 오른쪽 아래의 작은 반짝이 표시는 왼쪽 위 88%만 써서 잘라냅니다.
 결과: `animation/out/<id>/<id>.mp4` (1920x1080, 30fps).
