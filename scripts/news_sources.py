@@ -3,8 +3,10 @@ pool. A feed that's down or malformed is skipped, not fatal -- one bad
 outlet shouldn't cost the whole morning's narration.
 """
 
+import email.utils
 import html
 import re
+import urllib.parse
 import xml.etree.ElementTree as ET
 
 import requests
@@ -28,6 +30,8 @@ FEEDS = [
 
 _TAG = re.compile(r"<[^<]+?>")
 _UA = {"User-Agent": "Mozilla/5.0 (compatible; voice-story-narrator/1.0)"}
+# some news sites only serve their article to an ordinary browser
+_BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
 
 
 def _clean(text: str) -> str:
@@ -106,16 +110,64 @@ def fetch_dongascience(limit: int = 20) -> list[dict]:
 
 
 def article_body(article: dict, max_chars: int = 1800) -> str:
-    """The article's own paragraphs (동아사이언스 only), so the kids' version
-    is written from the whole story, not just a two-line lead."""
-    if article.get("source") != DONGA:
-        return ""
+    """The article's own paragraphs, so the kids' version is written from
+    the whole story, not just a two-line lead. Empty if the page can't be read."""
     try:
-        resp = requests.get(article["link"], headers=_UA, timeout=20)
+        resp = requests.get(article["link"], headers=_BROWSER, timeout=20)
         resp.raise_for_status()
     except Exception as exc:  # noqa: BLE001
         print(f"article body skipped: {exc}")
         return ""
     paras = [html.unescape(_clean(p)) for p in re.findall(r"<p[^>]*>(.*?)</p>", resp.text, re.S)]
-    paras = [p for p in paras if len(p) > 40 and "{" not in p and "로그인" not in p]
+    junk = ("{", "로그인", "무단", "재배포", "저작권", "Copyright", "구독", "기사제보")
+    paras = [p for p in paras if len(p) > 40 and not any(j in p for j in junk)]
     return " ".join(paras)[:max_chars]
+
+
+# 라온이가 좋아하는 세 가지. 매일 아침 뉴스는 이 안에서만 고른다.
+INTERESTS = {
+    "레고": ["레고 닌자고", "레고 드림즈", "레고 원피스", "레고 신제품", "레고랜드"],
+    "바다": ["해양생물 발견", "바다 생물 신종", "고래 돌고래", "해양 환경 보호", "아쿠아리움 새로운"],
+    "놀이": ["키즈카페 오픈", "키즈카페 새로운", "놀이공원 신규 어트랙션", "놀이기구 신규", "테마파크 개장"],
+}
+BING_RSS = "https://www.bing.com/news/search?q={q}&format=rss&setlang=ko&cc=KR"
+
+
+def _real_link(link: str) -> str:
+    """Bing wraps each article link in a click-tracking URL; the article is in its url= part."""
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(link).query)
+    return q.get("url", [link])[0]
+
+
+def fetch_interest_candidates(per_query: int = 6) -> list[dict]:
+    """News search for each interest keyword (Bing News RSS: no key needed,
+    and each item carries a short lead). Older items are kept too -- the
+    picker prefers recent ones and skips anything already told."""
+    pool, seen_links, seen_titles = [], set(), set()
+    for category, queries in INTERESTS.items():
+        for query in queries:
+            try:
+                resp = requests.get(BING_RSS.format(q=urllib.parse.quote(query)), headers=_UA, timeout=20)
+                resp.raise_for_status()
+                root = ET.fromstring(resp.content)
+            except Exception as exc:  # noqa: BLE001 -- one failed search just drops that search
+                print(f"skipping search {query}: {exc}")
+                continue
+            for item in list(root.iter("item"))[:per_query]:
+                title = html.unescape(_clean(item.findtext("title")))
+                link = _real_link((item.findtext("link") or "").strip())
+                key = re.sub(r"\W", "", title)[:30]
+                if not title or not link or link in seen_links or key in seen_titles:
+                    continue
+                source = next((html.unescape(c.text or "") for c in item if c.tag.lower().endswith("source")), "") or "인터넷 뉴스"
+                source = re.sub(r"\s+on MSN$", "", source)
+                try:
+                    date = email.utils.parsedate_to_datetime(item.findtext("pubDate")).date().isoformat()
+                except Exception:  # noqa: BLE001
+                    date = ""
+                seen_links.add(link)
+                seen_titles.add(key)
+                pool.append({"source": source, "title": title, "category": category, "date": date,
+                             "description": html.unescape(_clean(item.findtext("description")))[:400], "link": link})
+    print(f"collected {len(pool)} interest articles")
+    return pool

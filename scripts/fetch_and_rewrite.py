@@ -16,26 +16,28 @@ import requests
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kst  # noqa: E402
-from news_sources import fetch_all_candidates  # noqa: E402
+from news_sources import article_body, fetch_all_candidates, fetch_interest_candidates  # noqa: E402
 from topic_history import append_history, read_history  # noqa: E402
 
 MODEL = "claude-haiku-5-5"
 
-PICK_PROMPT = """당신은 초등학생 아이들에게 매일 아침 들려줄 과학 뉴스를 고르는 편집자입니다.
-아래 후보 기사 목록에서 오늘 들려줄 기사를 딱 하나 고르세요.
+PICK_PROMPT = """당신은 7~10살 아이 라온이에게 매일 아침 들려줄 소식을 고르는 편집자입니다.
+라온이가 좋아하는 것은 딱 세 가지예요. 이 세 가지 안에서만 고르세요.
+  1) 레고: 닌자고, 드림즈, 원피스 레고 같은 레고 시리즈와 신제품, 레고랜드 소식
+  2) 바다: 해양생물(고래, 돌고래, 상어, 해파리, 신기한 바다 생물), 바다 환경을 지키는 소식
+  3) 놀이: 새로 생긴 키즈카페, 놀이공원과 놀이기구, 눈썰매장 같은 아이 놀이터의 새 소식
 
 고르는 기준 (위에 있을수록 중요):
-1. 빼야 할 것: 재난, 사망, 질병, 의료, 전쟁, 범죄, 마약, 술, 성, 정치, 경제, 정책, 날씨 예보,
-   무섭거나 슬픈 내용. 이런 기사는 아무리 흥미로워도 고르지 마세요.
-2. 오늘의 요청 분야가 주어지면, 그 분야에 맞는 기사만 고르세요. 맞는 기사가 하나도 없으면
-   억지로 고르지 말고 index를 -1로 하세요.
-3. 초등학생이 듣자마자 우와 할 주제: 동물, 공룡과 화석, 우주와 행성, 우리 몸의 신기한 점,
-   바다, 곤충, 로봇, 장난감과 발명, 기상천외한 발견.
-4. 최근 다룬 주제와 다른 분야를 고르세요. 어제 우주였다면 오늘은 동물처럼요.
-5. 최근에 쓴 매체와 다른 매체를 우선하세요.
-6. 설명이 짧게 끝나는 단순한 발견을 고르세요. 원리가 복잡한 연구는 피하세요.
+1. 빼야 할 것: 사고, 다침, 사망, 재난, 질병, 범죄, 정치, 선거, 주식과 실적, 회사 경영 이야기,
+   어른 수집가용 비싼 제품, 할인 광고나 경품 이벤트만 있는 기사, 망가지거나 슬픈 내용,
+   동물이 다치거나 죽는 내용. 이런 기사는 아무리 관련 있어도 고르지 마세요.
+2. 최근 다룬 소식과 같은 일을 다룬 기사는 고르지 마세요 (같은 제품, 같은 행사, 같은 장소).
+3. 최근 다룬 분야와 다른 분야를 고르세요. 어제 레고였다면 오늘은 바다나 놀이처럼 돌아가며요.
+4. 아이가 듣자마자 우와 하고, 가 보고 싶거나 만들어 보고 싶어지는 소식을 고르세요.
+5. 날짜가 최근인 소식을 우선하되, 아직 다루지 않은 좋은 소식이면 조금 지난 것도 괜찮아요.
 
-출력은 JSON 한 줄만: {"index": 후보 번호 또는 -1, "reason": "고른 이유 한 문장"}"""
+출력은 JSON 한 줄만: {"index": 후보 번호, "reason": "고른 이유 한 문장"}
+알맞은 기사가 하나도 없으면 index를 -1로 하세요."""
 
 REQUESTS_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "automation_state", "requests.json"
@@ -66,8 +68,8 @@ def _has_final_consonant(word: str) -> bool:
 CHILD_CALL = CHILD_NAME + ("아" if _has_final_consonant(CHILD_NAME) else "야")
 CHILD_BASE = CHILD_NAME + ("이" if _has_final_consonant(CHILD_NAME) else "")
 
-WRITE_PROMPT = """당신은 __PARENT__입니다. 7~10살 아이 __CHILD__에게 아침마다 과학 소식을 들려줘요.
-아래 과학 뉴스 한 건을, 초등학교 1~3학년이 한 번 듣고 바로 이해할 수 있는
+WRITE_PROMPT = """당신은 __PARENT__입니다. 7~10살 아이 __CHILD__에게 아침마다 재미있는 소식을 들려줘요.
+아래 뉴스 한 건을, 초등학교 1~3학년이 한 번 듣고 바로 이해할 수 있는
 약 4분 분량(한국어 약 1400~1800자)의 이야기로 들려주세요.
 __PARENT__가 __CHILD__에게 직접 말하듯, 다정하고 신나는 반말로 쓰세요.
 
@@ -88,11 +90,15 @@ __PARENT__가 __CHILD__에게 직접 말하듯, 다정하고 신나는 반말로
 - 원리를 설명할 때는 한 단계만, 집이나 학교에서 본 장면에 빗대어 말하세요.
 - 중간중간 __CHILD__에게 묻거나 상상하게 해주세요 (예: __CHILD__가 개미라면 어떨 것 같아?).
 - 실제 뉴스 내용을 바꾸거나 부풀리지 마세요.
+- 제품이나 장소를 사라거나 가자고 조르게 만드는 광고처럼 말하지 마세요. 가격, 할인, 판매처는 빼세요.
+- 소식과 이어지는 쉬운 과학 사실 하나를 과학 한 스푼이라고 부르며 짧게 들려주세요
+  (예: 레고 블록이 꼭 맞물리는 이유, 놀이기구가 빙글 돌 때 몸이 밖으로 쏠리는 이유, 고래가 숨 쉬는 법).
+  널리 알려진 확실한 사실만 쓰세요.
 
 이야기 흐름:
 - 첫 장면은 아래 세 가지를 이 순서로, 자연스럽게 이어서 말하세요. 문장은 그대로 베끼지 말고 조금씩 바꿔도 돼요.
   1) 인사: 안녕! __CALL__? 즐거운 아침이야!
-  2) 오늘의 주제: 오늘의 과학 뉴스는 주제 줄에 쓴 바로 그 낱말이야.
+  2) 오늘의 주제: 오늘의 소식은 주제 줄에 쓴 바로 그 낱말이야.
   3) 질문 안내: 듣다가 궁금한 게 생기면 __PARENT__한테 말해줘. 적어 뒀다가 __PARENT__가 꼭 대답해 줄게.
 - 둘째 장면에서 이 소식을 어디서 가져왔는지 한 번 말하세요 (예: 이건 출처에 실린 소식이야).
 - 끝에서 둘째 장면: 갑자기 끝내지 말고 천천히 정리하세요. 오늘 가장 신기했던 사실을 한 문장으로 다시 짚고,
@@ -135,8 +141,10 @@ def _text(data: dict) -> str:
 
 
 def _recent_lines(history: list[dict]) -> str:
+    news = [h for h in history if not str(h.get("link", "")).startswith("script:")]
     return "\n".join(
-        f"- {h.get('date', '')}: {h.get('topic', '')} ({h.get('source', '사이언스데일리')})" for h in history[-10:]
+        f"- {h.get('date', '')}: [{h.get('category') or '과학'}] {h.get('topic', '')} | {h.get('title', '')} ({h.get('source', '')})"
+        for h in news[-15:]
     ) or "- 없음"
 
 
@@ -144,7 +152,8 @@ def pick_article(candidates: list[dict], history: list[dict], category: str | No
     """Returns the chosen article, or None when a category was requested
     and no candidate fits it (the caller then tells a story instead)."""
     cand_lines = "\n".join(
-        f"[{i}] {c['source']} | {c['title']} | {c['description'][:160]}" for i, c in enumerate(candidates)
+        f"[{i}] {c.get('category', '')} | {c.get('date', '')} | {c['source']} | {c['title']} | {c['description'][:160]}"
+        for i, c in enumerate(candidates)
     )
     user = f"최근 다룬 주제:\n{_recent_lines(history)}\n\n"
     if category:
@@ -158,8 +167,8 @@ def pick_article(candidates: list[dict], history: list[dict], category: str | No
         if 0 <= idx < len(candidates):
             print("picked:", candidates[idx]["title"], "|", choice.get("reason", ""))
             return candidates[idx]
-        if category and idx == -1:
-            print("no news fits the requested category:", choice.get("reason", ""))
+        if idx == -1:
+            print("no news fits:", choice.get("reason", ""))
             return None
         print("picker returned an out-of-range index, falling back:", raw)
     except Exception as exc:  # noqa: BLE001 -- picking must never block the morning run
@@ -179,7 +188,7 @@ def rewrite_for_kids(
             f"출처: {article['source']}\n"
             f"뉴스 제목: {article['title']}\n"
             f"뉴스 요약: {article['description']}\n\n"
-            "위 뉴스로 아침 과학 이야기를 써주세요. 둘째 장면에서 출처를 위 이름 그대로 말해주세요."
+            "위 뉴스로 아침 이야기를 써주세요. 둘째 장면에서 출처를 위 이름 그대로 말해주세요."
         )
     else:
         user = (
@@ -283,8 +292,11 @@ def build_todays_story(repo_slug: str, github_token: str, narrator: str = NARRAT
     history = read_history(repo_slug, github_token)
     used_links = {h.get("link") for h in history}
 
-    pool = fetch_all_candidates()
-    candidates = [c for c in pool if c["link"] not in used_links] or pool
+    used_titles = {re.sub(r"\W", "", h.get("title", ""))[:30] for h in history}
+    # 라온이의 관심사(레고, 바다, 놀이) 뉴스가 먼저; 검색이 막힌 날만 예전 과학 뉴스로.
+    pool = fetch_interest_candidates() or fetch_all_candidates()
+    candidates = [c for c in pool if c["link"] not in used_links
+                  and re.sub(r"\W", "", c["title"])[:30] not in used_titles] or pool
     if not candidates:
         raise RuntimeError("No science news candidates from any feed")
 
@@ -293,8 +305,14 @@ def build_todays_story(repo_slug: str, github_token: str, narrator: str = NARRAT
         print("requested category for today:", category)
 
     article = pick_article(candidates, history, category)
+    if article is None and not category:
+        # 알맞은 소식이 없는 날: 라온이가 좋아하는 것의 탄생 이야기로.
+        category = "라온이가 좋아하는 레고, 바다 생물, 놀이기구 중 최근에 덜 다룬 것"
     if article:
         print(f"source article: [{article['source']}] {article['title']}\n{article['link']}")
+        body = article_body(article)
+        if len(body) > len(article["description"]):
+            article = {**article, "description": body}
     else:
         print("telling a category story instead of a news article")
 
@@ -310,6 +328,7 @@ def build_todays_story(repo_slug: str, github_token: str, narrator: str = NARRAT
             "title": article["title"] if article else f"{category} 이야기",
             "link": article["link"] if article else f"story:{topic}",
             "topic": topic,
+            "category": article.get("category", "") if article else "",
         },
     )
     return topic, story, "news"
