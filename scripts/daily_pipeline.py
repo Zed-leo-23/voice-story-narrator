@@ -246,6 +246,14 @@ def release_tag(kind: str, today_iso: str) -> str:
     return f"story-{os.path.splitext(named)[0]}" if named else f"story-{today_iso}"
 
 
+def story_label() -> str | None:
+    named = os.environ.get("STORY_SCRIPT", "").strip()
+    if not named:
+        return None
+    from episode_name import episode_filename
+    return episode_filename(os.path.splitext(named)[0])
+
+
 def resolve_voice(search_dirs: list[str], cfg: dict, wanted: str | None) -> tuple[str, str, str | None]:
     """Pick the recording for the wanted voice (엄마/아빠).
 
@@ -436,6 +444,9 @@ def run_once(
         title=title,
         asset_path=wav_path,
         token=os.environ["GITHUB_TOKEN"],
+        # The file stays full_story.wav (video tools read that); the release page shows
+        # the friendly name, e.g. 엉뚱한동화극장_메뚜기 점쟁이편.wav.
+        label=story_label(),
     )
     print("backup link:", backup_link)
     timeline_path = os.path.join(outdir, "timeline.json")

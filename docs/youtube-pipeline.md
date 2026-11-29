@@ -66,6 +66,11 @@ gh api -H "Accept: application/octet-stream" \
   repos/Zed-leo-23/voice-story-narrator/releases/assets/<id> > full_story.wav
 ```
 
+- **파일 이름 규칙**: 받은 녹음은 `엉뚱한동화극장_<편 이름>편.wav` 로 저장한다(예: `엉뚱한동화극장_메뚜기 점쟁이편.wav`).
+  `python3 scripts/download_story.py fake-fortune` 가 `recordings/<id>/` 에 이 이름으로 받아 준다.
+  편 이름은 `automation_state/episode_names.json`(없으면 대본의 `주제:`). 새 이야기를 만들면 여기에 한 줄 추가한다.
+  Release 안의 파일 자체는 영상 도구가 읽도록 `full_story.wav` 그대로 두고, Release 화면에만 이 이름이 표시된다.
+
 ### timeline.json 형식 (영상 싱크의 기준)
 
 ```json

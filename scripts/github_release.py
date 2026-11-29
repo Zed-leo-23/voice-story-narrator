@@ -13,7 +13,9 @@ import requests
 API = "https://api.github.com"
 
 
-def upload_release_asset(repo: str, tag: str, title: str, asset_path: str, token: str) -> str:
+def upload_release_asset(repo: str, tag: str, title: str, asset_path: str, token: str,
+                         label: str | None = None) -> str:
+    """label: name shown on the release page (any characters); the file keeps asset_path's name."""
     headers = {
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
@@ -58,7 +60,7 @@ def upload_release_asset(repo: str, tag: str, title: str, asset_path: str, token
         up = requests.post(
             upload_url,
             headers={**headers, "Content-Type": content_type or "application/octet-stream"},
-            params={"name": filename},
+            params={"name": filename, **({"label": label} if label else {})},
             data=f,
             timeout=120,
         )
