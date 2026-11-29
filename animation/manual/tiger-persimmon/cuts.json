@@ -1,0 +1,19 @@
+{
+  "opening": {"channel": "shot_0-finish.png", "title": "shot_01-02.png"},
+  "shots": {
+    "1": "shot_01-02.png",
+    "2": "shot_01-02.png",
+    "3": "shot_03-04.png",
+    "4": "shot_03-04.png",
+    "5": "shot_05.png",
+    "6": "shot_06.png",
+    "7": ["shot_07.png", "shot_09.png"],
+    "8": "shot_08.png",
+    "9": "shot_10.png",
+    "10": "shot_11.png",
+    "11": "shot_12.png",
+    "12": "shot_13.png",
+    "13": "shot_14.png",
+    "14": "shot_0-finish.png"
+  }
+}

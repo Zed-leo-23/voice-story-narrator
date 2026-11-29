@@ -84,9 +84,14 @@ def text_card(lines, font_path: str):
         y += b[3] - b[1] + gap
     shadow = Image.new("RGBA", (w, h))
     shadow.putalpha(text.getchannel("A").point(lambda a: a * 0.45).filter(ImageFilter.GaussianBlur(8)))
-    out = Image.new("RGBA", (w + 12, h + 12))
-    out.alpha_composite(shadow, (12, 12))
-    out.alpha_composite(text, (0, 0))
+    # A soft see-through band behind the words, so they read on any picture.
+    pad = 40
+    out = Image.new("RGBA", (w + 2 * pad, h + 2 * pad))
+    band = Image.new("RGBA", out.size)
+    ImageDraw.Draw(band).rounded_rectangle((0, 0, out.width - 1, out.height - 1), radius=60, fill=(40, 28, 20, 120))
+    out.alpha_composite(band.filter(ImageFilter.GaussianBlur(6)))
+    out.alpha_composite(shadow, (pad + 12, pad + 12))
+    out.alpha_composite(text, (pad, pad))
     return out
 
 
@@ -218,6 +223,29 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     f"{{\\fad(120,120)}}{wrap(text)}\n")
 
 
+# ---------- which picture goes where ----------
+
+def load_plan(cuts: str, data: dict) -> dict:
+    """cuts.json in the cuts folder says which picture(s) each shot uses, e.g.
+        {"opening": {"channel": "a.png", "title": "b.png"},
+         "shots": {"1": "shot_01-02.png", "2": "shot_01-02.png", "7": ["shot_07.png", "shot_09.png"]}}
+    Shots not listed use shot_NN.png. Two shots on the same picture play as one long move;
+    a list splits the shot between the pictures at a sentence end."""
+    path = os.path.join(cuts, "cuts.json")
+    given = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    shots = {}
+    for s in data["shots"]:
+        p = given.get("shots", {}).get(str(s["shot"]), f"shot_{s['shot']:02d}.png")
+        shots[s["shot"]] = p if isinstance(p, list) else [p]
+    last, first = shots[data["shots"][-1]["shot"]][-1], shots[data["shots"][0]["shot"]][0]
+    opening = {"channel": "opening_channel.png", "title": "opening_title.png"}
+    opening.update(given.get("opening", {}))
+    for k, fallback in (("channel", last), ("title", first)):
+        if not os.path.exists(os.path.join(cuts, opening[k])):
+            opening[k] = fallback
+    return {"shots": shots, "opening": opening}
+
+
 # ---------- main ----------
 
 def main() -> None:
@@ -238,14 +266,30 @@ def main() -> None:
     os.makedirs(os.path.dirname(out), exist_ok=True)
     wanted = {int(s) for s in args.shots.split(",") if s.strip()}
     shots = [s for s in data["shots"] if not wanted or s["shot"] in wanted]
-    pic = lambda n: os.path.join(cuts, f"shot_{n:02d}.png")
-    missing = [s["shot"] for s in shots if not os.path.exists(pic(s["shot"]))]
+    plan = load_plan(cuts, data)
+    missing = sorted({p for s in shots for p in plan["shots"][s["shot"]]} | set(plan["opening"].values()))
+    missing = [p for p in missing if not os.path.exists(os.path.join(cuts, p))]
     if missing:
-        raise SystemExit(f"missing cuts {missing} in {cuts}")
+        raise SystemExit(f"missing pictures {missing} in {cuts}")
     gaps = pauses(args.audio)
 
-    # Pieces of the video: (picture, motion, from, to, text card, card height) on the narration clock.
-    pieces = [(pic(s["shot"]), s["motion"], s["start"], s["end"], None, 0.5) for s in shots]
+    # Pieces of the video: [picture, motion, from, to, text card, card height] on the narration clock.
+    pieces = []
+    for s in shots:
+        pics = plan["shots"][s["shot"]]
+        # Several pictures for one shot: change picture at the sentence ends nearest to equal parts.
+        marks = [s["start"]]
+        units = subtitles(s["lines"], gaps)
+        for k in range(1, len(pics)):
+            goal = s["start"] + (s["end"] - s["start"]) * k / len(pics)
+            ends = [u[1] for u in units if marks[-1] + 2 < u[1] < s["end"] - 2] or [goal]
+            marks.append(min(ends, key=lambda e: abs(e - goal)))
+        marks.append(s["end"])
+        for k, picture in enumerate(pics):
+            if pieces and pieces[-1][0] == picture and abs(pieces[-1][3] - marks[k]) < 1.5:
+                pieces[-1][3] = marks[k + 1]  # same picture as before: keep the camera going, no fade
+            else:
+                pieces.append([picture, s["motion"], marks[k], marks[k + 1], None, 0.5])
     lead, title_end = 0.0, 0.0
     first = data["shots"][0]
     if shots[0] is first:
@@ -256,17 +300,16 @@ def main() -> None:
             lead = args.lead
             channel_end = time_at(line, c_at + len(args.channel) + 1, gaps)
             title_end = time_at(line, t_at + len(title) + 1, gaps)
-            opening_channel = os.path.join(cuts, "opening_channel.png")
-            opening_title = os.path.join(cuts, "opening_title.png")
-            last = pic(data["shots"][-1]["shot"])
-            pieces[0] = (pieces[0][0], pieces[0][1], title_end, pieces[0][3], None, 0.5)
+            pieces[0][2] = title_end
             pieces[:0] = [
-                (opening_channel if os.path.exists(opening_channel) else last, "slow zoom in", -lead, channel_end,
-                 text_card([(args.channel, 150, (255, 196, 64))], TITLE_FONT), 0.42),
-                (opening_title if os.path.exists(opening_title) else pic(1), "gentle zoom in", channel_end, title_end,
-                 text_card([("오늘의 이야기", 70, (255, 250, 235)), (title, 132, (255, 250, 235))], TITLE_FONT), 0.74),
+                [plan["opening"]["channel"], "slow zoom in", -lead, channel_end,
+                 text_card([(args.channel, 150, (255, 196, 64))], TITLE_FONT), 0.2],
+                [plan["opening"]["title"], "gentle zoom in", channel_end, title_end,
+                 text_card([("오늘의 이야기", 70, (255, 250, 235)), (title, 132, (255, 250, 235))], TITLE_FONT), 0.8],
             ]
             print(f"opening: channel card until {channel_end:.2f}s, title card until {title_end:.2f}s (voice clock)")
+    for p in pieces:
+        p[0] = os.path.join(cuts, p[0])
 
     tmp = tempfile.mkdtemp()
     clips = []
