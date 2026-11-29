@@ -1,13 +1,6 @@
 [
   {
     "date": "2026-11-23",
-    "source": "보내준 스크립트",
-    "title": "사만이와 백년 해골 이야기",
-    "link": "script:2026-11-23",
-    "topic": "사만이와 백년 해골"
-  },
-  {
-    "date": "2026-11-23",
     "source": "사이언스 뉴스 익스플로어스",
     "title": "Meet Swiftiephylus, a group of insects named after Taylor Swift",
     "link": "https://www.snexplores.org/article/new-taylor-swift-insects",
@@ -210,5 +203,12 @@
     "link": "https://sports.donga.com/life/article/all/20261128/135107934/1",
     "topic": "레고",
     "category": "레고"
+  },
+  {
+    "date": "2026-11-29",
+    "source": "보내준 스크립트",
+    "title": "돌기둥을 재판한 원님 이야기",
+    "link": "script:2026-11-29",
+    "topic": "돌기둥을 재판한 원님"
   }
 ]
