@@ -1,13 +1,6 @@
 [
   {
     "date": "2026-11-27",
-    "source": "사이언스 뉴스 익스플로어스",
-    "title": "Hydrogels could help stop wildfires from reigniting, teens find",
-    "link": "https://www.snexplores.org/article/hydrogels-stop-wildfire-reigniting-jic",
-    "topic": "불"
-  },
-  {
-    "date": "2026-11-27",
     "source": "보내준 스크립트",
     "title": "혹부리 영감과 노래 주머니 이야기",
     "link": "script:2026-11-27",
@@ -211,5 +204,12 @@
     "title": "딱! 개암 소리에 놀란 도깨비들 이야기",
     "link": "script:2026-11-29",
     "topic": "딱! 개암 소리에 놀란 도깨비들"
+  },
+  {
+    "date": "2026-11-29",
+    "source": "보내준 스크립트",
+    "title": "밤새 도깨비와 씨름한 돌쇠 이야기",
+    "link": "script:2026-11-29",
+    "topic": "밤새 도깨비와 씨름한 돌쇠"
   }
 ]
