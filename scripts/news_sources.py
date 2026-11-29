@@ -131,6 +131,8 @@ INTERESTS = {
     "놀이": ["키즈카페 오픈", "키즈카페 새로운", "놀이공원 신규 어트랙션", "놀이기구 신규", "테마파크 개장"],
 }
 BING_RSS = "https://www.bing.com/news/search?q={q}&format=rss&setlang=ko&cc=KR"
+# Never for a child's morning, whatever the picker says.
+_NOT_FOR_KIDS = re.compile(r"사고|사망|숨져|숨진|부상|다쳐|추락|화재|폐사|멸종 위기|망가|오염|실적|주가|매출|영업이익|할인|경품|추첨|선거|의원|논란|소송|구속")
 
 
 def _real_link(link: str) -> str:
@@ -157,7 +159,7 @@ def fetch_interest_candidates(per_query: int = 6) -> list[dict]:
                 title = html.unescape(_clean(item.findtext("title")))
                 link = _real_link((item.findtext("link") or "").strip())
                 key = re.sub(r"\W", "", title)[:30]
-                if not title or not link or link in seen_links or key in seen_titles:
+                if not title or not link or link in seen_links or key in seen_titles or _NOT_FOR_KIDS.search(title):
                     continue
                 source = next((html.unescape(c.text or "") for c in item if c.tag.lower().endswith("source")), "") or "인터넷 뉴스"
                 source = re.sub(r"\s+on MSN$", "", source)

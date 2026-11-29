@@ -159,21 +159,36 @@ def pick_article(candidates: list[dict], history: list[dict], category: str | No
     if category:
         user += f"오늘의 요청 분야: {category}\n\n"
     user += f"후보 기사:\n{cand_lines}"
-    try:
-        raw = _text(_claude(PICK_PROMPT, user, 300))
-        match = re.search(r"\{.*\}", raw, re.S)
-        choice = json.loads(match.group(0)) if match else {}
-        idx = int(choice.get("index", -1))
+    for attempt in (1, 2):
+        try:
+            raw = _text(_claude(PICK_PROMPT, user, 800))
+        except Exception as exc:  # noqa: BLE001 -- picking must never block the morning run
+            print("picker failed:", exc)
+            continue
+        m = re.search(r'"index"\s*:\s*(-?\d+)', raw)
+        reason = re.search(r'"reason"\s*:\s*"([^"]*)', raw)
+        reason = reason.group(1) if reason else ""
+        if not m:
+            print(f"picker answer not understood (try {attempt}):", raw[:300])
+            continue
+        idx = int(m.group(1))
         if 0 <= idx < len(candidates):
-            print("picked:", candidates[idx]["title"], "|", choice.get("reason", ""))
+            print("picked:", candidates[idx]["title"], "|", reason)
             return candidates[idx]
-        if idx == -1:
-            print("no news fits:", choice.get("reason", ""))
+        if idx == -1 and reason:
+            print("no news fits:", reason)
             return None
-        print("picker returned an out-of-range index, falling back:", raw)
-    except Exception as exc:  # noqa: BLE001 -- picking must never block the morning run
-        print("picker failed, falling back:", exc)
-    return None if category else candidates[0]
+        print(f"picker gave index {idx} (try {attempt}):", raw[:300])
+    if category:
+        return None
+    # No usable answer: newest article from the interest least recently told.
+    told = [h.get("category") for h in history if h.get("category")]
+    def staleness(c: dict) -> int:
+        cat = c.get("category", "")
+        return told[::-1].index(cat) if cat in told else len(told) + 1
+    fallback = sorted(candidates, key=lambda c: (staleness(c), c.get("date", "")), reverse=True)[0]
+    print("picker fallback:", fallback["title"])
+    return fallback
 
 
 def rewrite_for_kids(
