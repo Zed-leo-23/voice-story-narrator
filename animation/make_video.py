@@ -18,6 +18,7 @@ opening cards are timed to those words (found from the pauses in the audio).
 Each shot is shown from its start to its end time (stories/<id>.json) with a slow
 camera move picked from its "motion" note, shots cross-fade, and every spoken line
 is shown as a subtitle (narration white, characters' lines yellow).
+The channel logo (animation/brand/logo.png) sits fixed in the top-right corner of every video.
 Writes animation/out/<id>/<id>.mp4 (1920x1080, 30 fps).
 
 The Gemini app puts a small sparkle mark near the bottom-right corner of free
@@ -34,6 +35,9 @@ FONT_DIR = "/usr/share/fonts/truetype/nanum"  # apt install fonts-nanum
 TITLE_FONT = os.path.join(FONT_DIR, "NanumSquareRoundEB.ttf")
 SUB_FONT = "NanumSquareRound ExtraBold"
 NARRATOR = {"해설", "narrator"}
+# Channel logo, always fixed in the top-right corner of every video (the channel owner's rule).
+LOGO = os.path.join(HERE, "brand", "logo.png")
+LOGO_WIDTH, LOGO_MARGIN = 300, 36
 
 
 # ---------- camera ----------
@@ -223,6 +227,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     f"{{\\fad(120,120)}}{wrap(text)}\n")
 
 
+def logo_with_halo(src: str, out: str) -> str:
+    """Logo with a soft white rim, so the teal letters read on dark night skies too."""
+    from PIL import Image, ImageFilter
+
+    logo = Image.open(src).convert("RGBA")
+    pad = 32
+    canvas = Image.new("RGBA", (logo.width + 2 * pad, logo.height + 2 * pad))
+    rim = Image.new("L", canvas.size)
+    rim.paste(logo.getchannel("A").point(lambda a: 255 if a > 40 else 0), (pad, pad))
+    rim = rim.filter(ImageFilter.MaxFilter(29)).filter(ImageFilter.GaussianBlur(5)).point(lambda a: int(a * 0.85))
+    canvas.paste(Image.new("RGBA", canvas.size, (255, 255, 255, 255)), (0, 0), rim)
+    canvas.alpha_composite(logo, (pad, pad))
+    canvas.save(out)
+    return out
+
+
 # ---------- which picture goes where ----------
 
 def load_plan(cuts: str, data: dict) -> dict:
@@ -260,6 +280,7 @@ def main() -> None:
     ap.add_argument("--lead", type=float, default=1.0, help="seconds of channel card before the voice starts")
     ap.add_argument("--channel", default=CHANNEL)
     ap.add_argument("--no-subtitles", action="store_true")
+    ap.add_argument("--no-logo", action="store_true", help="leave out the channel logo (top right)")
     args = ap.parse_args()
 
     data = json.load(open(os.path.join(HERE, "stories", f"{args.story}.json"), encoding="utf-8"))
@@ -352,6 +373,12 @@ def main() -> None:
         chain.append(f"[{last}]subtitles={ass}:fontsdir={FONT_DIR}[vs]")
         last = "vs"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-ss", f"{start}", "-t", f"{length}", "-i", args.audio]
+    if not args.no_logo and os.path.exists(LOGO):
+        # Channel logo fixed in the top-right corner for the whole video.
+        cmd += ["-i", logo_with_halo(LOGO, os.path.join(tmp, "logo.png"))]
+        chain.append(f"[{len(clips) + 1}:v]scale={LOGO_WIDTH}:-1,format=rgba[logo];"
+                     f"[{last}][logo]overlay=W-w-{LOGO_MARGIN}:{LOGO_MARGIN}[vl]")
+        last = "vl"
     audio = f"[{len(clips)}:a]adelay={int(lead * 1000)}:all=1,apad[a]"
     cmd += ["-filter_complex", ";".join(chain + [audio]), "-map", f"[{last}]" if chain else "0:v", "-map", "[a]",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
