@@ -201,7 +201,11 @@ def subtitles(lines: list[dict], gaps: list[float], skip_until: float = 0.0):
     return subs
 
 
-def ass_file(subs, shift: float, path: str) -> None:
+def ass_file(subs, shift: float, path: str, style: dict | None = None) -> None:
+    style = style or {}
+    size = int(style.get("size", 74))
+    bgr = lambda h, d: "&H00" + (h[5:7] + h[3:5] + h[1:3]).upper() if isinstance(h, str) and len(h) == 7 else d
+    narr, talk = bgr(style.get("narr"), "&H00FFFFFF"), bgr(style.get("talk"), "&H0060E6FF")
     def ts(t):
         t = max(0.0, t)
         return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
@@ -214,8 +218,8 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narr,{SUB_FONT},74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,2,2,80,80,56,1
-Style: Talk,{SUB_FONT},74,&H0060E6FF,&H0060E6FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,2,2,80,80,56,1
+Style: Narr,{SUB_FONT},{size},{narr},{narr},&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,2,2,80,80,56,1
+Style: Talk,{SUB_FONT},{size},{talk},{talk},&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,2,2,80,80,56,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -281,6 +285,7 @@ def main() -> None:
     ap.add_argument("--channel", default=CHANNEL)
     ap.add_argument("--no-subtitles", action="store_true")
     ap.add_argument("--no-logo", action="store_true", help="leave out the channel logo (top right)")
+    ap.add_argument("--edits", default="", help="edits saved by the editing page (animation/editor), as JSON")
     args = ap.parse_args()
 
     data = json.load(open(os.path.join(HERE, "stories", f"{args.story}.json"), encoding="utf-8"))
@@ -290,6 +295,12 @@ def main() -> None:
     wanted = {int(s) for s in args.shots.split(",") if s.strip()}
     shots = [s for s in data["shots"] if not wanted or s["shot"] in wanted]
     plan = load_plan(cuts, data)
+    edits = json.load(open(args.edits, encoding="utf-8")) if args.edits else {}
+    for shot, pics in edits.get("pictures", {}).items():
+        plan["shots"][int(shot)] = [{"image": p["image"] + ".png", "from_unit": p.get("from")} if k else p["image"] + ".png"
+                                    for k, p in enumerate(pics)]
+    for s in data["shots"]:
+        s["motion"] = edits.get("motions", {}).get(str(s["shot"]), s["motion"])
     names = lambda s: [g["image"] if isinstance(g, dict) else g for g in plan["shots"][s["shot"]]]
     missing = sorted({p for s in shots for p in names(s)} | set(plan["opening"].values()))
     missing = [p for p in missing if not os.path.exists(os.path.join(cuts, p))]
@@ -307,6 +318,11 @@ def main() -> None:
         marks = [s["start"]]
         units = subtitles(s["lines"], gaps)
         for k in range(1, len(pics)):
+            unit = given[k].get("from_unit") if isinstance(given[k], dict) else None
+            if unit:  # from the editing page: start with that subtitle line
+                i = int(unit.rsplit("-", 1)[1])
+                marks.append(units[i][0] if i < len(units) else s["start"])
+                continue
             words = given[k].get("from") if isinstance(given[k], dict) else None
             if words:
                 line = next((l for l in s["lines"] if words in l["text"]), None)
@@ -366,10 +382,15 @@ def main() -> None:
             chain.append(f"[{last}][{i}:v]xfade=transition=fade:duration={FADE}:offset={at:.3f}[v{i}]")
             last = f"v{i}"
     if not args.no_subtitles:
-        lines = [l for s in shots for l in s["lines"]]
         ass = os.path.join(tmp, "subs.ass")
+        subs = []
+        for s in shots:  # per shot, so each line has the id the editing page uses (s<shot>-<n>)
+            for i, (a, b, text, narr) in enumerate(subtitles(s["lines"], gaps)):
+                text = edits.get("subs", {}).get(f"s{s['shot']}-{i}", text).strip()
+                if b > title_end and text:
+                    subs.append((max(a, title_end), b, text, narr))
         # Times are on the voice clock; in the video the voice starts after the lead and the cut starts at `start`.
-        ass_file(subtitles(lines, gaps, skip_until=title_end), lead - start, ass)
+        ass_file(subs, lead - start, ass, edits.get("style"))
         chain.append(f"[{last}]subtitles={ass}:fontsdir={FONT_DIR}[vs]")
         last = "vs"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-ss", f"{start}", "-t", f"{length}", "-i", args.audio]

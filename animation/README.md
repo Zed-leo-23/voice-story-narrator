@@ -173,3 +173,13 @@ SDXL로는 "이 캐릭터가 이 동작을 한다"가 잘 안 되어, 그림은 
 
 `animation/branding/logo.png` (엉뚱한 동화극장 로고)는 앞으로 만드는 **모든 영상의 오른쪽 위에 고정**합니다.
 `make_video.py`가 자동으로 넣습니다(폭 300px, 가장자리 36px, 밤 장면에서도 보이게 흰 테두리). 빼려면 `--no-logo`.
+
+## 휴대폰 편집 페이지 (animation/editor)
+
+이야기 하나마다 claude.ai 페이지(비공개)를 하나 만들어 휴대폰에서 편집합니다. 서버는 필요 없습니다.
+
+1. 재료 만들기: `python3 animation/editor/build_data.py <id> --audio full_story.wav --out <폴더>`
+   (data.json, img/*.jpg, story.mp3, logo.png) → `animation/editor/index.html`과 함께 한 페이지로 올립니다.
+2. 휴대폰에서 장면별 그림·바뀌는 자막·카메라 움직임·자막 글자·자막 크기/색·유튜브 정보를 고치고 저장.
+   저장 내용은 페이지 데이터베이스의 `edits/<id>` 문서에 들어갑니다.
+3. Claude가 그 문서를 edits.json으로 받아 `python3 animation/make_video.py <id> --audio full_story.wav --edits edits.json`.
