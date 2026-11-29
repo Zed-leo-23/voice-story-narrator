@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-27",
-    "source": "보내준 스크립트",
-    "title": "호랑이보다 무서운 곶감 이야기",
-    "link": "script:2026-11-27",
-    "topic": "호랑이보다 무서운 곶감"
-  },
-  {
     "date": "2026-11-28",
     "source": "사이언스 뉴스 익스플로어스",
     "title": "A new flying drone uses touch to perch like a bird",
@@ -211,5 +204,12 @@
     "title": "마블 3 캡틴 아메리카 퍼스트 어벤져 이야기",
     "link": "script:2026-11-29",
     "topic": "마블 3 캡틴 아메리카 퍼스트 어벤져"
+  },
+  {
+    "date": "2026-11-29",
+    "source": "보내준 스크립트",
+    "title": "마블 4 어벤져스 이야기",
+    "link": "script:2026-11-29",
+    "topic": "마블 4 어벤져스"
   }
 ]
