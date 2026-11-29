@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-28",
-    "source": "보내준 스크립트",
-    "title": "호랑이 형님과 꾀보 나무꾼 이야기",
-    "link": "script:2026-11-28",
-    "topic": "호랑이 형님과 꾀보 나무꾼"
-  },
-  {
     "date": "2026-11-29",
     "source": "사이언스 뉴스 익스플로어스",
     "title": "Peru’s penguins are in trouble. A super El Niño could worsen things",
@@ -211,5 +204,12 @@
     "title": "마블 11 블랙 팬서 와칸다 포에버 이야기",
     "link": "script:2026-11-30",
     "topic": "마블 11 블랙 팬서 와칸다 포에버"
+  },
+  {
+    "date": "2026-11-30",
+    "source": "보내준 스크립트",
+    "title": "마블 12 데드풀과 울버린 이야기",
+    "link": "script:2026-11-30",
+    "topic": "마블 12 데드풀과 울버린"
   }
 ]
