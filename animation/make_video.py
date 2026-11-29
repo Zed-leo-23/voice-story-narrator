@@ -230,14 +230,16 @@ def load_plan(cuts: str, data: dict) -> dict:
         {"opening": {"channel": "a.png", "title": "b.png"},
          "shots": {"1": "shot_01-02.png", "2": "shot_01-02.png", "7": ["shot_07.png", "shot_09.png"]}}
     Shots not listed use shot_NN.png. Two shots on the same picture play as one long move;
-    a list splits the shot between the pictures at a sentence end."""
+    a list splits the shot between the pictures at a sentence end, or where the words in
+    {"image": "x.png", "from": "흐흐"} are spoken."""
     path = os.path.join(cuts, "cuts.json")
     given = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     shots = {}
     for s in data["shots"]:
         p = given.get("shots", {}).get(str(s["shot"]), f"shot_{s['shot']:02d}.png")
         shots[s["shot"]] = p if isinstance(p, list) else [p]
-    last, first = shots[data["shots"][-1]["shot"]][-1], shots[data["shots"][0]["shot"]][0]
+    name = lambda g: g["image"] if isinstance(g, dict) else g
+    last, first = name(shots[data["shots"][-1]["shot"]][-1]), name(shots[data["shots"][0]["shot"]][0])
     opening = {"channel": "opening_channel.png", "title": "opening_title.png"}
     opening.update(given.get("opening", {}))
     for k, fallback in (("channel", last), ("title", first)):
@@ -267,7 +269,8 @@ def main() -> None:
     wanted = {int(s) for s in args.shots.split(",") if s.strip()}
     shots = [s for s in data["shots"] if not wanted or s["shot"] in wanted]
     plan = load_plan(cuts, data)
-    missing = sorted({p for s in shots for p in plan["shots"][s["shot"]]} | set(plan["opening"].values()))
+    names = lambda s: [g["image"] if isinstance(g, dict) else g for g in plan["shots"][s["shot"]]]
+    missing = sorted({p for s in shots for p in names(s)} | set(plan["opening"].values()))
     missing = [p for p in missing if not os.path.exists(os.path.join(cuts, p))]
     if missing:
         raise SystemExit(f"missing pictures {missing} in {cuts}")
@@ -276,11 +279,21 @@ def main() -> None:
     # Pieces of the video: [picture, motion, from, to, text card, card height] on the narration clock.
     pieces = []
     for s in shots:
-        pics = plan["shots"][s["shot"]]
-        # Several pictures for one shot: change picture at the sentence ends nearest to equal parts.
+        given = plan["shots"][s["shot"]]
+        pics = [g["image"] if isinstance(g, dict) else g for g in given]
+        # Several pictures for one shot: a picture given as {"image": ..., "from": "words"} starts where
+        # those words are spoken; otherwise change at the sentence ends nearest to equal parts.
         marks = [s["start"]]
         units = subtitles(s["lines"], gaps)
         for k in range(1, len(pics)):
+            words = given[k].get("from") if isinstance(given[k], dict) else None
+            if words:
+                line = next((l for l in s["lines"] if words in l["text"]), None)
+                if line is None:
+                    raise SystemExit(f"shot {s['shot']}: no line says {words!r}")
+                i = line["text"].index(words)
+                marks.append(line["start"] if i == 0 else time_at(line, i, gaps))
+                continue
             goal = s["start"] + (s["end"] - s["start"]) * k / len(pics)
             ends = [u[1] for u in units if marks[-1] + 2 < u[1] < s["end"] - 2] or [goal]
             marks.append(min(ends, key=lambda e: abs(e - goal)))

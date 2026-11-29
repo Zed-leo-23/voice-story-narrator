@@ -1,13 +1,25 @@
 {
-  "opening": {"channel": "shot_0-finish.png", "title": "shot_01-02.png"},
+  "opening": {
+    "channel": "shot_0-finish.png",
+    "title": "shot_01-02.png"
+  },
   "shots": {
     "1": "shot_01-02.png",
     "2": "shot_01-02.png",
     "3": "shot_03-04.png",
-    "4": "shot_03-04.png",
-    "5": "shot_05.png",
+    "4": [
+      "shot_03-04.png",
+      {
+        "image": "shot_05.png",
+        "from": "흐흐, 나를 알아보는군"
+      }
+    ],
+    "5": "shot_05-1.png",
     "6": "shot_06.png",
-    "7": ["shot_07.png", "shot_09.png"],
+    "7": [
+      "shot_07.png",
+      "shot_09.png"
+    ],
     "8": "shot_08.png",
     "9": "shot_10.png",
     "10": "shot_11.png",
