@@ -1,4 +1,4 @@
-"""Make a vertical (1080x1920) short from a story recording + pixel scene GIFs.
+"""Make a vertical (1080x1920) short (or, with "layout": "long", a 1920x1080 video) from a story recording + pixel scene GIFs.
 
     python3 scripts/make_short.py animation/marvel/short-01.json
 
@@ -22,9 +22,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "animation", "fonts")
-W, H = 1080, 1920
-ART_Y, ART_H = 560, 960        # where the pixel scene sits (scaled to 1080 wide, centred in this band)
-SUB_Y = 1560                   # subtitle centre line
+# layouts: "short" = vertical 1080x1920 with a title on top; "long" = 1920x1080, the scene fills the screen
+LAYOUTS = {
+    "short": dict(W=1080, H=1920, ART_Y=560, ART_H=960, SUB_Y=1560, SUB_SIZE=68, SUB_BOX=False),
+    "long": dict(W=1920, H=1080, ART_Y=0, ART_H=1080, SUB_Y=950, SUB_SIZE=58, SUB_BOX=True),
+}
+W, H, ART_Y, ART_H, SUB_Y, SUB_SIZE, SUB_BOX = 1080, 1920, 560, 960, 1560, 68, False
 
 
 def font(name, size):
@@ -43,6 +46,11 @@ def text_center(d, y, parts, f, stroke=8):
 def header_png(plan, path):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    if plan.get("layout") == "long":                 # a small label top-left instead of a big title
+        f = font("NanumGothic-ExtraBold.ttf", 34)
+        d.text((40, 30), plan.get("footer", ""), font=f, fill="#ffffff", stroke_width=4, stroke_fill="#000000")
+        img.save(path)
+        return
     y = 90
     for line in plan["title"]:
         f = font("BlackHanSans-Regular.ttf", line.get("size", 96))
@@ -56,12 +64,16 @@ def header_png(plan, path):
 def subtitle_png(text, path):
     img = Image.new("RGBA", (W, 300), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    f = font("BlackHanSans-Regular.ttf", 68)
-    lines = wrap(text, d, f, W - 120)
-    y = 150 - len(lines) * 42
+    f = font("BlackHanSans-Regular.ttf", SUB_SIZE)
+    lines = wrap(text, d, f, W - (400 if SUB_BOX else 120))
+    step = int(SUB_SIZE * 1.24)
+    y = 150 - len(lines) * step // 2
+    if SUB_BOX:
+        wmax = max(d.textlength(ln, font=f) for ln in lines)
+        d.rounded_rectangle(((W - wmax) / 2 - 30, y - 14, (W + wmax) / 2 + 30, y + len(lines) * step + 10), 18, fill=(0, 0, 0, 150))
     for ln in lines:
-        text_center(d, y, [(ln, "#ffffff")], f, stroke=7)
-        y += 84
+        text_center(d, y, [(ln, "#ffffff")], f, stroke=6)
+        y += step
     img.save(path)
 
 
@@ -97,6 +109,9 @@ def run(cmd):
 
 def main(plan_path):
     plan = json.load(open(plan_path, encoding="utf-8"))
+    global W, H, ART_Y, ART_H, SUB_Y, SUB_SIZE, SUB_BOX
+    L = LAYOUTS[plan.get("layout", "short")]
+    W, H, ART_Y, ART_H, SUB_Y, SUB_SIZE, SUB_BOX = (L[k] for k in ("W", "H", "ART_Y", "ART_H", "SUB_Y", "SUB_SIZE", "SUB_BOX"))
     base = os.path.dirname(os.path.abspath(plan_path))
     rec = os.path.join(ROOT, "recordings", plan["story"])
     tl = json.load(open(os.path.join(rec, "timeline.json"), encoding="utf-8"))

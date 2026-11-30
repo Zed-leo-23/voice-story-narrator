@@ -1,0 +1,24 @@
+{
+  "layout": "long",
+  "story": "marvel-01",
+  "out": "엉뚱한동화극장_마블 01 엑스맨 (영상).mp4",
+  "footer": "엉뚱한 동화극장 · 마블 예습 1편 엑스맨",
+  "scenes": {
+    "1": ["out/scenes/L01_intro.gif"],
+    "2": ["out/scenes/L02_mutants.gif"],
+    "3": ["out/scenes/L03_rogue.gif"],
+    "4": ["out/scenes/L04_bar.gif"],
+    "5": ["out/scenes/L05_sabretooth.gif"],
+    "6": ["out/scenes/L06_school.gif"],
+    "7": ["out/scenes/L07_brotherhood.gif"],
+    "8": ["out/scenes/L08_plan.gif"],
+    "9": ["out/scenes/L09_train.gif"],
+    "10": ["out/scenes/L10_jet.gif", ["자유의 여신상 안에서는", "out/scenes/s04_battle.gif"]],
+    "11": ["out/scenes/L11_top.gif"],
+    "12": ["out/scenes/L12_heal.gif"],
+    "13": ["out/scenes/L13_prison.gif"],
+    "14": ["out/scenes/L14_leave.gif"],
+    "15": ["out/scenes/L15_dna.gif", ["백호랑이", "out/scenes/L15_tiger.gif"], ["우파루파", "out/scenes/L15_axolotl.gif"]],
+    "16": ["out/scenes/L16_outro.gif"]
+  }
+}

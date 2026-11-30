@@ -220,3 +220,147 @@ scene("s05_science", { w: 90, h: 75, bg: "#20304a" }, (c) => {
 scene("s06_outro", { w: 180, h: 150, bg: "z" }, (c) => { STARS(c, 180, 150); LOGO(c, 90, 12); FLOOR(c, 180, 150, 140) },
   ...["professor", "cyclops", "jean"].map((n, i) => stamp(n, 15 + i * 52, 32)),
   ...["wolverine", "storm", "rogue"].map((n, i) => stamp(n, 15 + i * 52, 88)), stamp("magneto", 130, -2, { flip: "x" }))
+
+// ================================================================ 긴 영상 1편용 (가로 192x108 장면 → 10배 = 1920x1080)
+pal({ i: "#e8f4ff", I: "#9fb8d8", j: "#6b4a2a", J: "#3f2a18", x: "#b8864a", X: "#8a6030", a: "#ff9ec4", A: "#d86a9a", t: "#3c7a3c", T: "#25502a" })
+const LW = 192, LH = 108
+
+// 마을 사람 (회색 옷) / 남자아이
+anim("person", { w: W, h: H, frames: FR, fps: 6, outline: "k" }, (c, fi) => {
+  const x0 = 10, by = bob(fi)
+  body(c, x0, by, { suit: "e", suit2: null, arm: "e", glove: "s", legs: "K", boots: "k", belt: "K" })
+  head(c, x0, by); c.ellipse(x0 + 14, 9 + by, 8, 3, "J")
+  c.hline(x0 + 12, 19 + by, 4, "S")
+})
+sprite("person_scared", { base: "person", frame: 0 }, (c) => { c.rect(17, 2, 2, 6, "y"); c.px(17, 9, "y") })   // 놀란 ! 표시
+sprite("boy", { base: "person", frame: 0, swap: { e: "n" } })
+
+// 세이버투스: 덩치 크고 털북숭이, 노란 갈기
+anim("sabretooth", { w: 56, h: H, frames: FR, fps: 6, outline: "k" }, (c, fi) => {
+  const x0 = 12, by = bob(fi)
+  c.rect(x0 + 7, 34, 6, 10, "j"); c.rect(x0 + 17, 34, 6, 10, "j")
+  c.rect(x0 + 5, 20 + by, 20, 16, "j"); c.rect(x0 + 9, 21 + by, 12, 12, "x")
+  c.rect(x0 + 1, 21 + by, 4, 12, "j"); c.rect(x0 + 25, 21 + by, 4, 12, "j")
+  for (let k = 0; k < 3; k++) { c.px(x0 + 1 + k, 33 + by, "W"); c.px(x0 + 26 + k, 33 + by, "W") }   // 손톱
+  c.ellipse(x0 + 15, 12 + by, 9, 8, "x"); c.ellipse(x0 + 15, 13 + by, 6, 6, "s")   // 갈기, 얼굴
+  c.rect(x0 + 12, 11 + by, 2, 2, "y"); c.rect(x0 + 17, 11 + by, 2, 2, "y")
+  c.hline(x0 + 12, 17 + by, 6, "k"); c.px(x0 + 13, 18 + by, "w"); c.px(x0 + 16, 18 + by, "w")   // 송곳니
+})
+
+// 미스틱: 파란 피부, 빨간 머리, 노란 눈
+anim("mystique", { w: W, h: H, frames: FR, fps: 6, outline: "k" }, (c, fi) => {
+  const x0 = 10, by = bob(fi)
+  body(c, x0, by, { suit: "b", suit2: "B", arm: "b", glove: "b", legs: "b", boots: "B", belt: "B" })
+  c.ellipse(x0 + 14, 15 + by, 7, 7, "b"); c.ellipse(x0 + 14, 9 + by, 8, 4, "r"); c.rect(x0 + 6, 9 + by, 3, 12, "r")
+  c.rect(x0 + 11, 15 + by, 2, 1, "y"); c.rect(x0 + 16, 15 + by, 2, 1, "y"); c.hline(x0 + 12, 19 + by, 4, "B")
+  if (fi === 4 || fi === 5) c.ellipse(x0 + 14, 26, 12, 16, "V", true)          // 변신 반짝
+})
+
+// 두꺼비 돌연변이: 초록 얼굴, 긴 혀
+anim("toad", { w: W, h: H, frames: FR, fps: 6, outline: "k" }, (c, fi) => {
+  const x0 = 6, by = bob(fi)
+  body(c, x0, by, { suit: "j", suit2: null, arm: "j", glove: "t", legs: "J", boots: "k", belt: "J" })
+  c.ellipse(x0 + 14, 15 + by, 8, 6, "t"); c.rect(x0 + 9, 11 + by, 3, 3, "y"); c.rect(x0 + 17, 11 + by, 3, 3, "y")
+  c.hline(x0 + 9, 18 + by, 11, "T")
+  const tl = [0, 0, 6, 14, 18, 10, 0, 0][fi]; if (tl) c.rect(x0 + 21, 18 + by, tl, 2, "a")
+})
+
+// 트럭
+sprite("truck", { w: 64, h: 34, outline: "k" },
+  rect(0, 8, 40, 18, "M"), rect(40, 2, 22, 24, "m"), rect(44, 5, 13, 9, "c"), rect(58, 18, 6, 4, "f"),
+  circ(12, 27, 6, "K"), circ(12, 27, 2, "W"), circ(50, 27, 6, "K"), circ(50, 27, 2, "W"))
+// 기차 (두 칸)
+sprite("train", { w: 150, h: 34, outline: "k" }, (c) => {
+  for (const x of [0, 76]) { c.rect(x, 2, 72, 26, "n"); c.hline(x, 10, 72, "B"); for (let k = 0; k < 5; k++) c.rect(x + 5 + k * 14, 4, 10, 6, "c")
+    c.circ(x + 12, 30, 4, "K"); c.circ(x + 60, 30, 4, "K") }
+})
+// 엑스맨 비행기 (까만 제트기)
+sprite("jet", { w: 80, h: 30, outline: "k" },
+  poly([0, 18, 60, 10, 80, 16, 60, 22], "d"), poly([20, 15, 45, 0, 52, 0, 40, 15], "D"), poly([20, 19, 45, 30, 52, 30, 40, 19], "D"),
+  rect(58, 13, 10, 3, "c"), rect(0, 15, 6, 6, "F"))
+// 학교 건물 (큰 저택)
+sprite("mansion", { w: 120, h: 60 },
+  rect(0, 20, 120, 40, "X"), poly([0, 20, 60, 0, 120, 20], "M"), rect(50, 38, 20, 22, "J"),
+  (c) => { for (let r = 0; r < 2; r++) for (let k = 0; k < 8; k++) if (k < 3 || k > 4) c.rect(6 + k * 14, 25 + r * 16, 8, 9, (k + r) % 3 ? "f" : "O") },
+  rect(56, 6, 8, 8, "y"), rect(58, 8, 4, 4, "r"))
+// 투명 플라스틱 감옥
+sprite("cell", { w: 70, h: 80 }, (c) => {
+  c.rect(0, 0, 70, 80, "I"); c.rect(3, 3, 64, 74, "i"); c.rect(0, 74, 70, 6, "W")
+  for (let k = 0; k < 4; k++) c.line(10 + k * 14, 8, 4 + k * 14, 20, "w")
+})
+// 체스판
+sprite("chess", { w: 20, h: 12 }, (c) => {
+  c.rect(0, 8, 20, 4, "j"); for (let k = 0; k < 5; k++) c.rect(k * 4, 6, 4, 2, k % 2 ? "k" : "w")
+  c.rect(3, 2, 2, 4, "w"); c.rect(14, 1, 2, 5, "k")
+})
+// 자유의 여신상 위 기계 (빙글 도는 고리)
+anim("machine", { w: 40, h: 30, frames: FR, fps: 6 }, (c, fi) => {
+  c.rect(16, 14, 8, 14, "e"); c.rect(12, 26, 16, 4, "K")
+  const r = 6 + (fi % 4) * 4
+  c.ellipse(20, 12, r, Math.max(2, r / 3), fi % 2 ? "c" : "V", true); c.circ(20, 12, 3, "C")
+})
+// 우파루파 (분홍 도롱뇽), 아가미 살랑
+anim("axolotl", { w: 50, h: 24, frames: FR, fps: 6, outline: "k" }, (c, fi) => {
+  const t = [0, 1, 1, 0, 0, -1, -1, 0][fi]
+  c.ellipse(22, 14, 14, 5, "a"); c.ellipse(38, 12, 7, 6, "a")
+  c.poly([8, 14, 0, 10 + t, 0, 18 + t], "A")
+  for (const y of [5, 9, 13]) { c.line(34, y + 2, 30, y - 1 + t, "A"); c.line(42, y + 2, 46, y - 1 - t, "A") }
+  c.px(36, 11, "k"); c.px(41, 11, "k"); c.hline(37, 15, 3, "A")
+  c.rect(14, 18, 3, 4, "a"); c.rect(28, 18, 3, 4, "a")
+})
+// 디엔에이 나선 (빙글빙글)
+anim("dna", { w: 40, h: 70, frames: FR, fps: 6 }, (c, fi) => {
+  for (let y = 0; y < 70; y += 2) {
+    const a = y / 9 + (fi / FR) * Math.PI * 2, x1 = Math.round(20 + Math.sin(a) * 12), x2 = Math.round(20 - Math.sin(a) * 12)
+    if (y % 6 === 0) c.hline(Math.min(x1, x2), y, Math.abs(x1 - x2), Math.cos(a) > 0 ? "f" : "a")
+    c.rect(x1, y, 2, 2, Math.cos(a) > 0 ? "c" : "n"); c.rect(x2, y, 2, 2, Math.cos(a) > 0 ? "n" : "c")
+  }
+})
+// 오토바이 탄 울버린 (떠나는 길)
+sprite("bike", { w: 50, h: 26, outline: "k" }, circ(9, 19, 6, "K"), circ(9, 19, 2, "W"), circ(40, 19, 6, "K"), circ(40, 19, 2, "W"),
+  poly([9, 18, 22, 10, 36, 10, 40, 18], "d"), rect(34, 6, 3, 6, "W"), rect(18, 8, 12, 3, "R"))
+
+// 배경 도우미
+const SNOW = (c, fi, w, h) => { for (let k = 0; k < 60; k++) c.px((k * 37 + fi * (k % 3 + 1)) % w, (k * 23 + fi * 4) % h, k % 4 ? "i" : "I") }
+const NIGHT = (c, w, h) => { STARS(c, w, h) }
+const SEA = (c, y) => { c.rect(0, y, LW, LH - y, "B"); for (let k = 0; k < 12; k++) c.hline((k * 29) % LW, y + 3 + (k * 7) % (LH - y - 3), 6, "n") }
+const SNOWGROUND = (c, y) => { c.rect(0, y, LW, LH - y, "i"); c.hline(0, y, LW, "w") }
+const TREES = (c, y) => { for (let k = 0; k < 9; k++) { const x = k * 23 + 4; c.poly([x, y, x + 8, y - 26, x + 16, y], "T"); c.rect(x + 7, y, 2, 4, "J") } }
+const L = (name, bg, draw, ...items) => scene(name, { w: LW, h: LH, bg, frames: FR, fps: 6 }, draw, ...items)
+
+L("L01_intro", "z", (c) => { STARS(c, LW, LH); LOGO(c, 96, 12); FLOOR(c, LW, LH, 98) },
+  ...["professor", "cyclops", "jean", "wolverine", "storm", "rogue"].map((n, i) => stamp(n, -4 + i * 32, 46)))
+L("L02_mutants", "#2a2240", (c) => { STARS(c, LW, LH); FLOOR(c, LW, LH, 98) },
+  stamp("person_scared", 0, 48), stamp("person_scared", 30, 48), stamp("person", 58, 48, { flip: "x" }),
+  stamp("cyclops", 100, 48), stamp("jean", 146, 48))
+L("L03_rogue", "#3a4a6a", (c, fi) => { SNOWGROUND(c, 94); SNOW(c, fi, LW, LH) },
+  stamp("rogue", 40, 44), stamp("boy", 100, 44), (c, fi) => { c.ellipse(100, 70, 14, 14, fi % 2 ? "V" : "v", true) })
+L("L04_bar", "#1c2440", (c, fi) => { NIGHT(c, LW, LH); c.rect(110, 34, 70, 60, "X"); c.rect(120, 50, 14, 14, "f"); c.rect(150, 50, 14, 14, "f"); c.poly([106, 34, 145, 18, 184, 34], "M")
+  SNOWGROUND(c, 94); SNOW(c, fi, LW, LH) },
+  stamp("truck", 4, 64), stamp("wolverine", 64, 44), stamp("rogue", 96, 44))
+L("L05_sabretooth", "#16203a", (c, fi) => { NIGHT(c, LW, LH); TREES(c, 92); SNOWGROUND(c, 94); SNOW(c, fi, LW, LH) },
+  stamp("sabretooth", 70, 44), stamp("wolverine", 30, 46), stamp("cyclops", 0, 46), stamp("storm", 140, 46, { flip: "x" }))
+L("L06_school", "#5a9ad8", (c) => { c.ellipse(170, 14, 8, 8, "f"); c.rect(0, 90, LW, 18, "g"); c.hline(0, 90, LW, "G") },
+  stamp("mansion", 36, 30), stamp("professor", 0, 52), stamp("jean", 150, 46), stamp("cyclops", 124, 46))
+L("L07_brotherhood", "#2a1630", (c) => { STARS(c, LW, LH); FLOOR(c, LW, LH, 98) },
+  stamp("magneto", 70, 40), stamp("mystique", 20, 48), stamp("sabretooth", 112, 46), stamp("toad", 150, 48))
+L("L08_plan", "#1a2a4a", (c) => { STARS(c, LW, LH); SEA(c, 86)
+  for (const x of [8, 140]) { c.rect(x, 78, 40, 8, "W"); c.rect(x + 10, 70, 18, 8, "w"); c.vline(x + 20, 60, 10, "e") } },
+  stamp("liberty", 80, 2), stamp("machine", 77, -6))
+L("L09_train", "#203040", (c) => { NIGHT(c, LW, LH); c.rect(0, 96, LW, 12, "K"); c.hline(0, 97, LW, "W") },
+  stamp("train", 20, 64), stamp("magneto", 130, 6), stamp("wolverine", 70, 10, { flip: "x" }))
+L("L10_jet", "#1a2a4a", (c, fi) => { STARS(c, LW, LH); SEA(c, 92); for (let k = 0; k < 6; k++) c.hline((k * 41 + fi * 12) % LW, 20 + k * 9, 10, "I") },
+  stamp("jet", 20, 40), stamp("liberty", 150, 8))
+L("L11_top", "#1a2040", (c) => { STARS(c, LW, LH); c.rect(60, 70, 72, 38, "q"); c.hline(60, 70, 72, "Q") },
+  stamp("machine", 76, 34), stamp("wolverine", 24, 24), stamp("cyclops", 126, 24, { flip: "x" }), stamp("magneto", 140, -6))
+L("L12_heal", "#1a2040", (c, fi) => { STARS(c, LW, LH); FLOOR(c, LW, LH, 96); c.ellipse(96, 84, 26 + (fi % 4), 10, fi % 2 ? "O" : "f", true) },
+  stamp("rogue", 70, 52), stamp("wolverine", 104, 48, { flip: "x" }))
+L("L13_prison", "#2a2a3a", (c) => { c.rect(0, 96, LW, 12, "K") },
+  stamp("cell", 100, 18), stamp("magneto", 106, 38), stamp("professor", 20, 46), stamp("chess", 78, 84))
+L("L14_leave", "#3a4a6a", (c, fi) => { SNOWGROUND(c, 88); for (let k = 0; k < 7; k++) c.poly([k * 30, 88, k * 30 + 18, 54, k * 30 + 36, 88], "I"); SNOW(c, fi, LW, LH) },
+  stamp("bike", 110, 66), stamp("wolverine", 112, 26), stamp("rogue", 20, 44))
+L("L15_dna", "#14243a", (c) => { STARS(c, LW, LH); c.text(96, 6, "DNA", "c", { align: "c" }) }, stamp("dna", 76, 22))
+L("L15_tiger", "#20304a", (c) => { c.ellipse(170, 14, 8, 8, "f"); c.rect(0, 80, LW, 28, "G"); c.hline(0, 80, LW, "g") }, stamp("white_tiger", 70, 54))
+L("L15_axolotl", "#1d4a6a", (c, fi) => { for (let k = 0; k < 10; k++) c.circ((k * 31) % LW, (k * 17 + 90 - fi * 3 + 108) % 108, 1, "c"); c.rect(0, 96, LW, 12, "x") }, stamp("axolotl", 70, 50))
+L("L16_outro", "z", (c) => { STARS(c, LW, LH); LOGO(c, 96, 12); FLOOR(c, LW, LH, 98) },
+  ...["professor", "cyclops", "jean", "wolverine", "storm", "rogue"].map((n, i) => stamp(n, -4 + i * 32, 46)))
