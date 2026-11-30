@@ -1,0 +1,22 @@
+{
+  "story": "marvel-01-short",
+  "out": "엉뚱한동화극장_마블 쇼츠 01 엑스맨.mp4",
+  "title": [
+    {"size": 104, "parts": [["어벤져스 둠스데이", "#7CFC4A"]]},
+    {"size": 92, "parts": [["보기 전 ", "#FF3B3B"], ["마블 예습!", "#FFFFFF"]]},
+    {"size": 96, "parts": [["1탄 엑스맨 1분 요약", "#FFE033"]]}
+  ],
+  "footer": "엉뚱한 동화극장 · 전체 이야기는 긴 영상에서",
+  "scenes": {
+    "1": ["out/scenes/s01_intro.gif"],
+    "2": ["out/scenes/s01_intro.gif",
+          ["사이클롭스", "out/scenes/s02_cyclops.gif"],
+          ["스톰", "out/scenes/s02_storm.gif"],
+          ["진 그레이", "out/scenes/s02_jean.gif"],
+          ["울버린", "out/scenes/s02_wolverine.gif"]],
+    "3": ["out/scenes/s03_rivals.gif"],
+    "4": ["out/scenes/s04_battle.gif"],
+    "5": ["out/scenes/s05_science.gif"],
+    "6": ["out/scenes/s06_outro.gif"]
+  }
+}
