@@ -93,7 +93,13 @@ def wrap(text, d, f, maxw):
 
 def sentences(text):
     out = []
-    for s in re.split(r"(?<=[.!?])\s+", text.strip()):
+    raw = []
+    for s in re.split(r"(?<=[.!?])\s+", text.strip()):   # "펑! 하고 ..." stays one sentence
+        if raw and (re.match(r"(하고|하며|하는|하면서)\b", s) or len(raw[-1]) < 6):
+            raw[-1] += " " + s
+        else:
+            raw.append(s)
+    for s in raw:
         if len(s) > 34 and "," in s:                 # long: split at the comma nearest the middle
             cuts = [m.start() for m in re.finditer(",", s)]
             c = min(cuts, key=lambda i: abs(i - len(s) / 2))
@@ -183,9 +189,51 @@ def main(plan_path):
         filt += f";[{last}][{i + 2}]overlay=0:{SUB_Y - 150}:enable='between(t,{a:.2f},{b:.2f})'[v{i + 1}]"
         last = f"v{i + 1}"
     out = os.path.join(rec, plan["out"])
-    run(["ffmpeg", "-y", *inputs, "-i", wav, "-filter_complex", filt, "-map", f"[{last}]", "-map", f"{len(subs) + 2}:a",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-shortest", out])
+    vi = len(subs) + 2                                   # the voice's input index
+    audio = ["-i", wav]
+    amap = f"{vi}:a"
+    if plan.get("bgm"):                                  # music far below the voice, ducked further while it talks
+        audio += ["-stream_loop", "-1", "-i", os.path.join(ROOT, plan["bgm"])]
+        vol = plan.get("bgm_volume", 0.12)
+        filt += (f";[{vi}:a]aformat=sample_rates=44100:channel_layouts=mono,asplit=2[vo][sc]"
+                 f";[{vi + 1}:a]aformat=sample_rates=44100:channel_layouts=mono,volume={vol},atrim=0:{duration:.2f}[m]"
+                 f";[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md]"
+                 f";[vo][md]amix=inputs=2:duration=first:normalize=0,afade=t=out:st={duration - 2:.2f}:d=2[a]")
+        amap = "[a]"
+    run(["ffmpeg", "-y", *inputs, *audio, "-filter_complex", filt, "-map", f"[{last}]", "-map", amap,
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-t", f"{duration:.2f}", out])
     print(out)
+    if plan.get("thumbnail"):
+        thumb = os.path.join(rec, os.path.splitext(plan["out"])[0] + " 썸네일.png")
+        thumbnail(plan["thumbnail"], base, thumb)
+        print(thumb)
+
+
+def thumbnail(t, base, path):
+    """1280x720: a pixel scene filling the frame, big outlined title lines on top."""
+    TW, TH = 1280, 720
+    g = Image.open(os.path.join(base, t["scene"]))
+    g.seek(t.get("frame", 0))
+    g = g.convert("RGBA")
+    s = max(TW / g.width, TH / g.height)
+    g = g.resize((round(g.width * s), round(g.height * s)), Image.NEAREST)
+    img = Image.new("RGBA", (TW, TH), "black")
+    img.paste(g, ((TW - g.width) // 2, (TH - g.height) // 2))
+    shade = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
+    ImageDraw.Draw(shade).rectangle((0, 0, TW, 250), fill=(0, 0, 0, 120))
+    img = Image.alpha_composite(img, shade)
+    d = ImageDraw.Draw(img)
+    y = 24
+    for line in t["lines"]:
+        f = font("BlackHanSans-Regular.ttf", line.get("size", 110))
+        parts = line["parts"]
+        widths = [d.textlength(p[0], font=f) for p in parts]
+        x = (TW - sum(widths)) / 2 if line.get("align", "c") == "c" else 40
+        for (txt, col), w in zip(parts, widths):
+            d.text((x, y), txt, font=f, fill=col, stroke_width=10, stroke_fill="#000000")
+            x += w
+        y += line.get("size", 110) + 14
+    img.convert("RGB").save(path)
 
 
 if __name__ == "__main__":

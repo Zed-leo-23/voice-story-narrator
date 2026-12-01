@@ -1,0 +1,20 @@
+{
+  "story": "marvel-02-short",
+  "out": "엉뚱한동화극장_마블 쇼츠 02 엑스맨 2.mp4",
+  "bgm": "animation/music/hero_loop.wav",
+  "bgm_volume": 0.05,
+  "title": [
+    {"size": 104, "parts": [["어벤져스 둠스데이", "#7CFC4A"]]},
+    {"size": 92, "parts": [["보기 전 ", "#FF3B3B"], ["마블 예습!", "#FFFFFF"]]},
+    {"size": 96, "parts": [["2탄 엑스맨 2 1분 요약", "#FFE033"]]}
+  ],
+  "footer": "엉뚱한 동화극장 · 전체 이야기는 긴 영상에서",
+  "scenes": {
+    "1": ["out/scenes/s01_intro.gif"],
+    "2": ["out/scenes/M02_whitehouse.gif", ["나이트크롤러가", "out/scenes/t02_nightcrawler.gif"]],
+    "3": ["out/scenes/t02_stryker.gif", ["울버린의 뼈", "out/scenes/M05_tank.gif"], ["오랜만이구나", "out/scenes/t02_stryker.gif"]],
+    "4": ["out/scenes/M09_alliance.gif", ["댐이 무너지자", "out/scenes/M14_flood.gif"], ["진 그레이가", "out/scenes/M14_jean.gif"]],
+    "5": ["out/scenes/M16_count.gif"],
+    "6": ["out/scenes/M14_phoenix.gif"]
+  }
+}

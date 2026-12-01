@@ -1,0 +1,30 @@
+{
+  "layout": "long",
+  "story": "marvel-02",
+  "out": "엉뚱한동화극장_마블 02 엑스맨 2 (영상).mp4",
+  "footer": "엉뚱한 동화극장 · 마블 예습 2편 엑스맨 2",
+  "bgm": "animation/music/hero_loop.wav",
+  "bgm_volume": 0.05,
+  "thumbnail": {"scene": "out/scenes/M14_jean.gif", "frame": 2, "lines": [
+    {"size": 120, "parts": [["엑스맨 2", "#FFE033"]]},
+    {"size": 80, "parts": [["둠스데이 보기 전 ", "#7CFC4A"], ["마블 예습 2편", "#FFFFFF"]]}]},
+  "scenes": {
+    "1": ["out/scenes/M01_intro.gif", ["매그니토는 플라스틱", "out/scenes/L13_prison.gif"]],
+    "2": ["out/scenes/M02_whitehouse.gif", ["사람들은 돌연변이를", "out/scenes/L02_mutants.gif"]],
+    "3": ["out/scenes/L14_leave.gif", ["학교로 돌아왔어", "out/scenes/M03_school.gif"]],
+    "4": ["out/scenes/M04_church.gif", ["이름은 나이트크롤러", "out/scenes/t02_nightcrawler.gif"], ["스트라이커 대령이라는", "out/scenes/t02_stryker.gif"]],
+    "5": ["out/scenes/M05_stryker.gif", ["울버린의 몸속 뼈", "out/scenes/M05_tank.gif"]],
+    "6": ["out/scenes/M06_attack.gif", ["오랜만이구나", "out/scenes/t02_stryker.gif"], ["로그와 아이스맨", "out/scenes/M06_escape.gif"]],
+    "7": ["out/scenes/M07_captured.gif"],
+    "8": ["out/scenes/M08_breakout.gif"],
+    "9": ["out/scenes/M09_alliance.gif", ["세레브로라는", "out/scenes/M09_cerebro.gif"]],
+    "10": ["out/scenes/M10_dam.gif", ["사이클롭스는 스트라이커에게", "out/scenes/M10_fight.gif"], ["댐 벽에", "out/scenes/M10_dam.gif"]],
+    "11": ["out/scenes/M11_lab.gif", ["여자 부하", "out/scenes/M11_fight.gif"]],
+    "12": ["out/scenes/M12_betray.gif", ["헬리콥터", "out/scenes/t02_magneto.gif"]],
+    "13": ["out/scenes/M13_snow.gif"],
+    "14": ["out/scenes/M14_flood.gif", ["진 그레이가 조용히", "out/scenes/M14_jean.gif"], ["진은 물결 속으로", "out/scenes/t02_jean.gif"], ["불타는 새", "out/scenes/M14_phoenix.gif"]],
+    "15": ["out/scenes/M15_end.gif"],
+    "16": ["out/scenes/M16_cloud.gif", ["구로니까아", "out/scenes/s02_storm.gif"], ["번쩍 하고 빛이", "out/scenes/M16_count.gif"]],
+    "17": ["out/scenes/M17_next.gif"]
+  }
+}
