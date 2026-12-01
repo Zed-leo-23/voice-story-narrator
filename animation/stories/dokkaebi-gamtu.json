@@ -1,0 +1,909 @@
+{
+ "id": "dokkaebi-gamtu",
+ "title": "쓰면 안 보이는 도깨비 감투",
+ "audio": "https://github.com/Zed-leo-23/voice-story-narrator/releases/download/story-dokkaebi-hat/full_story.wav",
+ "timeline": "https://github.com/Zed-leo-23/voice-story-narrator/releases/download/story-dokkaebi-hat/timeline.json",
+ "duration": 690.26,
+ "style": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles.",
+ "negative_prompt": "text, letters, watermark, logo, signature, speech bubble, modern anime, big sparkly anime eyes, harsh gradient, glossy 3D render, CGI, photo, photorealism, realistic, hard shadow, dramatic lighting, painterly, detailed, intricate, hatching, crosshatching, wrinkles, busy background, western house, wooden cabin, chimney, European village, glass windows, Japanese kimono, Japanese house, torii, Chinese clothes, Chinese pagoda, western clothes, scary, horror, blood, gore, extra fingers, extra limbs, deformed hands, blurry, duplicate characters, clones",
+ "cast": {
+  "dolsoe": "총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers",
+  "dokkaebi": "도깨비 둘 (reference animation/reference/dokkaebi.png): two round chubby Korean goblins, one red-skinned with a small yellow horn and a brown patched rag outfit, one green-skinned with a small yellow horn and a blue-grey patched rag outfit, curly dark hair, pointed ears, rope belts, spiked wooden clubs, funny not scary",
+  "rich_man": "대감 (reference animation/reference/rich_man.png): grumpy old Joseon nobleman with a long white beard and bushy white eyebrows, tall black jeongjagwan hat, teal silk robe with a sash, rosy cheeks, round body",
+  "tteok_seller": "떡장수 할아버지: kind old rice-cake seller with a white topknot and short white beard, white jeogori, brown vest, a wooden tray of injeolmi rice cakes"
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "start": 0.0,
+   "end": 21.35,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "엉뚱한 동화극장, 오늘의 이야기는 쓰면 안 보이는 도깨비 감투. 머리에 쓰기만 하면 몸이 감쪽같이 사라지는 신기한 모자가 있었대. 그런데 그 모자에 빨간 헝겊 한 조각을 덧대는 바람에, 아주 엉뚱한 일이 벌어졌다지 뭐야. 무슨 일인지 같이 들어 볼까?",
+     "start": 0.0,
+     "end": 20.45
+    }
+   ],
+   "characters": [],
+   "picture": "an old worn hat floating in the air above a quiet Korean village at night, full moon, nobody under it",
+   "motion": "slow zoom in",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: an old worn hat floating in the air above a quiet Korean village at night, full moon, nobody under it."
+  },
+  {
+   "shot": 2,
+   "scene": 2,
+   "start": 21.35,
+   "end": 40.96,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "옛날 옛날, 어느 산골 마을에 마음씨는 착한데 장난을 아주 좋아하는 총각이 살았어. 총각은 날마다 산에 올라가 나무를 해서, 장날에 내다 팔았지. 그날도 총각은 나무를 한 짐 가득 하고 내려오다가, 그만 날이 저물어 버렸어.",
+     "start": 21.35,
+     "end": 40.56
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "dolsoe carrying a big A-frame load of firewood down a mountain path at sunset, a small thatched village far below",
+   "motion": "slow pan right",
+   "time": "sunset",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: dolsoe carrying a big A-frame load of firewood down a mountain path at sunset, a small thatched village far below."
+  },
+  {
+   "shot": 3,
+   "scene": 2,
+   "start": 40.96,
+   "end": 51.46,
+   "lines": [
+    {
+     "speaker": "총각",
+     "text": "아이고, 벌써 캄캄해졌네. 오늘은 저기 보이는 빈 기와집에서 하룻밤 묵고 가야겠다.",
+     "start": 40.96,
+     "end": 51.06
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "dolsoe at dusk pointing at an old empty tiled-roof house among the trees, relieved face",
+   "motion": "slow push in",
+   "time": "dusk",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: dolsoe at dusk pointing at an old empty tiled-roof house among the trees, relieved face."
+  },
+  {
+   "shot": 4,
+   "scene": 2,
+   "start": 51.46,
+   "end": 72.24,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "총각은 낡은 기와집 다락에 올라가 짚을 깔고 누웠어. 그런데 한밤중이 되자, 아래층에서 와글와글 시끌벅적한 소리가 들려오는 거야. 총각이 다락 틈으로 살짝 내려다보니, 세상에! 뿔 달린 도깨비들이 둥그렇게 모여 앉아 잔치를 벌이고 있었어.",
+     "start": 51.46,
+     "end": 71.84
+    }
+   ],
+   "characters": [
+    "dolsoe",
+    "dokkaebi"
+   ],
+   "picture": "inside the dark empty house at night, dolsoe lying on straw in the attic peeking down through a gap, below the goblins sitting in a circle having a feast",
+   "motion": "slow pan down",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. [dokkaebi] 도깨비 둘 (reference animation/reference/dokkaebi.png): two round chubby Korean goblins, one red-skinned with a small yellow horn and a brown patched rag outfit, one green-skinned with a small yellow horn and a blue-grey patched rag outfit, curly dark hair, pointed ears, rope belts, spiked wooden clubs, funny not scary. Scene: inside the dark empty house at night, dolsoe lying on straw in the attic peeking down through a gap, below the goblins sitting in a circle having a feast."
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "start": 72.24,
+   "end": 89.97,
+   "lines": [
+    {
+     "speaker": "도깨비",
+     "text": "금 나와라, 뚝딱! 은 나와라, 뚝딱! 오늘은 떡도 나와라, 뚝딱뚝딱!",
+     "start": 72.24,
+     "end": 79.72
+    },
+    {
+     "speaker": "해설",
+     "text": "도깨비가 방망이를 두드릴 때마다 금덩이, 은덩이, 시루떡이 와르르 쏟아졌지. 총각은 침을 꼴깍 삼켰어.",
+     "start": 80.12,
+     "end": 89.07
+    }
+   ],
+   "characters": [
+    "dokkaebi"
+   ],
+   "picture": "the goblins swinging their clubs, gold bars, silver lumps and steaming siru rice cakes pouring out with sparkles",
+   "motion": "shake slightly",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dokkaebi] 도깨비 둘 (reference animation/reference/dokkaebi.png): two round chubby Korean goblins, one red-skinned with a small yellow horn and a brown patched rag outfit, one green-skinned with a small yellow horn and a blue-grey patched rag outfit, curly dark hair, pointed ears, rope belts, spiked wooden clubs, funny not scary. Scene: the goblins swinging their clubs, gold bars, silver lumps and steaming siru rice cakes pouring out with sparkles."
+  },
+  {
+   "shot": 6,
+   "scene": 3,
+   "start": 89.97,
+   "end": 106.01,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "그런데 너무 오래 엎드려 있었더니, 총각 배에서 그만 꼬르륵, 소리가 났어. 깜짝 놀란 총각은 배를 꾹 눌렀는데, 이번에는 코가 간질간질하더니 에취! 하고 큰 재채기가 터져 나왔지 뭐야.",
+     "start": 89.97,
+     "end": 105.61
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "dolsoe in the attic holding his growling belly, then sneezing a huge sneeze, straw flying",
+   "motion": "shake slightly",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: dolsoe in the attic holding his growling belly, then sneezing a huge sneeze, straw flying."
+  },
+  {
+   "shot": 7,
+   "scene": 3,
+   "start": 106.01,
+   "end": 114.41,
+   "lines": [
+    {
+     "speaker": "도깨비",
+     "text": "누, 누구냐! 지붕 위에서 천둥이 치는구나! 집이 무너진다, 도망가자!",
+     "start": 106.01,
+     "end": 114.01
+    }
+   ],
+   "characters": [
+    "dokkaebi"
+   ],
+   "picture": "the goblins jumping up in fright, looking at the ceiling, running away in a panic, clubs flying",
+   "motion": "fast pan right",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dokkaebi] 도깨비 둘 (reference animation/reference/dokkaebi.png): two round chubby Korean goblins, one red-skinned with a small yellow horn and a brown patched rag outfit, one green-skinned with a small yellow horn and a blue-grey patched rag outfit, curly dark hair, pointed ears, rope belts, spiked wooden clubs, funny not scary. Scene: the goblins jumping up in fright, looking at the ceiling, running away in a panic, clubs flying."
+  },
+  {
+   "shot": 8,
+   "scene": 3,
+   "start": 114.41,
+   "end": 137.14,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "도깨비들은 걸음아 날 살려라 하고 뿔뿔이 달아났어. 총각이 살금살금 내려와 보니, 도깨비들이 앉았던 자리에 낡은 모자 하나가 덩그러니 떨어져 있었어. 까맣고 쭈글쭈글한 감투였지.",
+     "start": 114.41,
+     "end": 129.41
+    },
+    {
+     "speaker": "총각",
+     "text": "이게 뭐지? 도깨비들이 쓰던 모자인가 보네. 어디, 나도 한번 써 볼까?",
+     "start": 129.81,
+     "end": 136.74
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "dolsoe in the empty room holding up a small black wrinkled old gamtu cap he found on the floor, curious face",
+   "motion": "slow push in",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: dolsoe in the empty room holding up a small black wrinkled old gamtu cap he found on the floor, curious face."
+  },
+  {
+   "shot": 9,
+   "scene": 3,
+   "start": 137.14,
+   "end": 156.54,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "총각이 감투를 머리에 쓰고 물동이에 얼굴을 비춰 보았어. 그런데 물에 아무것도 안 비치는 거야! 손을 들어 봐도 손이 안 보이고, 발을 굴러 봐도 발이 안 보였지.",
+     "start": 137.14,
+     "end": 150.32
+    },
+    {
+     "speaker": "총각",
+     "text": "어라? 내가 어디 갔지? 내 손, 내 발, 내 코가 다 없어졌어!",
+     "start": 150.72,
+     "end": 156.14
+    }
+   ],
+   "characters": [],
+   "picture": "a big earthenware water jar in a moonlit yard, the water reflects nothing but the moon, ripples, a pair of straw sandals with no one in them",
+   "motion": "slow zoom in",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: a big earthenware water jar in a moonlit yard, the water reflects nothing but the moon, ripples, a pair of straw sandals with no one in them."
+  },
+  {
+   "shot": 10,
+   "scene": 3,
+   "start": 156.54,
+   "end": 175.37,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "총각이 깜짝 놀라 감투를 벗자, 다시 손과 발이 짠 하고 나타났어. 다시 쓰니까 또 사라지고, 벗으니까 또 나타나고. 이건 바로 쓰면 몸이 안 보이는 도깨비 감투였던 거야! 과연 총각은 이 신기한 감투로 무엇을 했을까?",
+     "start": 156.54,
+     "end": 174.47
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "dolsoe appearing again with sparkles as he takes off the black gamtu, staring amazed at his own hands",
+   "motion": "gentle zoom in",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: dolsoe appearing again with sparkles as he takes off the black gamtu, staring amazed at his own hands."
+  },
+  {
+   "shot": 11,
+   "scene": 4,
+   "start": 175.37,
+   "end": 196.39,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "다음 날은 마침 장날이었어. 총각은 감투를 쓰고 장터로 갔지. 아무도 총각을 보지 못했어. 총각은 신이 나서 장난을 치기 시작했어. 먼저 총각은 졸고 있는 엿장수 아저씨의 엿판에서 엿가락 하나를 쏙 집어 들고, 아저씨 코앞에서 둥실둥실 흔들었어.",
+     "start": 175.37,
+     "end": 196.39
+    }
+   ],
+   "characters": [],
+   "picture": "a busy Korean market day, stalls with straw awnings, a sleepy yeot candy seller dozing over his yeot board, one yeot stick lifting into the air by itself",
+   "motion": "slow pan right",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: a busy Korean market day, stalls with straw awnings, a sleepy yeot candy seller dozing over his yeot board, one yeot stick lifting into the air by itself."
+  },
+  {
+   "shot": 12,
+   "scene": 4,
+   "start": 196.39,
+   "end": 210.82,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "엿가락이 혼자서 하늘을 날아다니니, 엿장수 아저씨는 눈이 휘둥그레졌지. 그다음 총각은 떡장수 할아버지 앞으로 갔어. 김이 모락모락 나는 인절미가 맛있어 보였거든.",
+     "start": 196.39,
+     "end": 210.42
+    }
+   ],
+   "characters": [],
+   "picture": "the yeot seller wide awake with huge round eyes as a yeot stick floats and wiggles in front of his nose",
+   "motion": "shake slightly",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: the yeot seller wide awake with huge round eyes as a yeot stick floats and wiggles in front of his nose."
+  },
+  {
+   "shot": 13,
+   "scene": 4,
+   "start": 210.82,
+   "end": 231.8,
+   "lines": [
+    {
+     "speaker": "떡장수",
+     "text": "자, 떡 사세요, 떡! 쫄깃쫄깃 인절미가 왔어요! 어? 내 떡이 왜 한 개씩 없어지지? 하나, 둘, 셋… 아까는 열 개였는데 왜 일곱 개야?",
+     "start": 210.82,
+     "end": 224.65
+    },
+    {
+     "speaker": "총각",
+     "text": "냠냠, 쫄깃쫄깃 맛있다. 헤헤, 아무도 나를 못 보는구나!",
+     "start": 225.05,
+     "end": 231.4
+    }
+   ],
+   "characters": [
+    "tteok_seller"
+   ],
+   "picture": "the rice-cake seller counting his injeolmi on a tray, puzzled, one rice cake floating up with a bite taken out of it",
+   "motion": "slow push in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [tteok_seller] 떡장수 할아버지: kind old rice-cake seller with a white topknot and short white beard, white jeogori, brown vest, a wooden tray of injeolmi rice cakes. Scene: the rice-cake seller counting his injeolmi on a tray, puzzled, one rice cake floating up with a bite taken out of it."
+  },
+  {
+   "shot": 14,
+   "scene": 4,
+   "start": 231.8,
+   "end": 252.07,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "떡장수 할아버지는 고개를 갸웃갸웃하며 떡을 세고 또 세었어. 총각은 키득키득 웃으며, 이번엔 소장수 아저씨의 갓을 톡 건드려 벗기고, 닭장 문을 살짝 열어 닭들을 꼬꼬댁 풀어놓았지. 장터는 금세 엉망진창, 뒤죽박죽이 되었어.",
+     "start": 231.8,
+     "end": 251.67
+    }
+   ],
+   "characters": [],
+   "picture": "market chaos: a cattle trader's black gat hat flying off his head, chickens running out of an open coop, people stumbling",
+   "motion": "shake, fast pan",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: market chaos: a cattle trader's black gat hat flying off his head, chickens running out of an open coop, people stumbling."
+  },
+  {
+   "shot": 15,
+   "scene": 4,
+   "start": 252.07,
+   "end": 259.07,
+   "lines": [
+    {
+     "speaker": "떡장수",
+     "text": "큰일 났다! 이 장터에 보이지 않는 귀신이 나타났나 봐!",
+     "start": 252.07,
+     "end": 258.17
+    }
+   ],
+   "characters": [
+    "tteok_seller"
+   ],
+   "picture": "the rice-cake seller shouting in fright with both hands on his cheeks, other market people trembling behind",
+   "motion": "shake slightly",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [tteok_seller] 떡장수 할아버지: kind old rice-cake seller with a white topknot and short white beard, white jeogori, brown vest, a wooden tray of injeolmi rice cakes. Scene: the rice-cake seller shouting in fright with both hands on his cheeks, other market people trembling behind."
+  },
+  {
+   "shot": 16,
+   "scene": 5,
+   "start": 259.07,
+   "end": 282.29,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "그날 밤, 총각은 집에 돌아와 감투를 벗어 놓고 혼자 깔깔 웃었어. 그런데 감투를 살펴보니, 뒤쪽이 손가락만큼 쭉 찢어져 있었어. 닭장 문을 열다가 그만 못에 걸렸던 거야.",
+     "start": 259.07,
+     "end": 273.42
+    },
+    {
+     "speaker": "총각",
+     "text": "아이고, 이걸 어쩌지? 찢어진 채로 쓰면 구멍 난 데로 내 머리카락이 보일지도 몰라.",
+     "start": 273.82,
+     "end": 281.89
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "at night in his small thatched house, dolsoe holding the black gamtu showing a long tear at the back, worried face, oil lamp",
+   "motion": "slow push in",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: at night in his small thatched house, dolsoe holding the black gamtu showing a long tear at the back, worried face, oil lamp."
+  },
+  {
+   "shot": 17,
+   "scene": 5,
+   "start": 282.29,
+   "end": 303.62,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "총각은 할머니께 감투를 보여 드렸어. 바느질 솜씨가 좋은 할머니는 반짇고리를 뒤적이더니, 하필이면 빨간 헝겊 한 조각을 꺼내셨지. 그러고는 찢어진 자리에 빨간 헝겊을 대고, 한 땀 한 땀 꼼꼼하게 꿰매 주셨어. 총각은 고맙다며 넙죽 절을 했지.",
+     "start": 282.29,
+     "end": 303.22
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "a kind grandmother sewing a bright red cloth patch onto the torn black gamtu with needle and thread, dolsoe watching, sewing box open",
+   "motion": "gentle zoom in",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: a kind grandmother sewing a bright red cloth patch onto the torn black gamtu with needle and thread, dolsoe watching, sewing box open."
+  },
+  {
+   "shot": 18,
+   "scene": 5,
+   "start": 303.62,
+   "end": 324.55,
+   "lines": [
+    {
+     "speaker": "총각",
+     "text": "할머니, 감사합니다! 이제 다시 감쪽같이 사라질 수 있겠어요!",
+     "start": 303.62,
+     "end": 310.46
+    },
+    {
+     "speaker": "해설",
+     "text": "그런데 얘들아, 여기서 문제! 도깨비 감투는 원래 감투만 안 보이게 하는 거잖아. 그럼 나중에 덧댄 빨간 헝겊은 어떻게 될까? 과연 빨간 헝겊도 사라질까?",
+     "start": 310.86,
+     "end": 323.65
+    }
+   ],
+   "characters": [],
+   "picture": "close-up of the black gamtu with a bright red square patch sewn on the back, a big question mark feeling, plain warm background",
+   "motion": "slow zoom in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: close-up of the black gamtu with a bright red square patch sewn on the back, a big question mark feeling, plain warm background."
+  },
+  {
+   "shot": 19,
+   "scene": 6,
+   "start": 324.55,
+   "end": 346.86,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "다음 장날, 총각은 빨간 헝겊을 덧댄 감투를 쓰고 다시 장터로 갔어. 몸은 감쪽같이 사라졌지. 그런데 딱 하나, 빨간 헝겊만은 사라지지 않았어! 손바닥만 한 빨간 헝겊 한 조각이, 사람 머리 높이에서 둥실둥실 떠다니는 거야. 하지만 총각은 그걸 전혀 몰랐지.",
+     "start": 324.55,
+     "end": 346.46
+    }
+   ],
+   "characters": [],
+   "picture": "the market again, a small bright red cloth patch floating alone at head height among the stalls, nobody under it",
+   "motion": "slow pan right",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: the market again, a small bright red cloth patch floating alone at head height among the stalls, nobody under it."
+  },
+  {
+   "shot": 20,
+   "scene": 6,
+   "start": 346.86,
+   "end": 359.79,
+   "lines": [
+    {
+     "speaker": "총각",
+     "text": "오늘은 무슨 장난을 칠까? 그래, 떡장수 할아버지 떡을 또 먹어야지!",
+     "start": 346.86,
+     "end": 353.95
+    },
+    {
+     "speaker": "해설",
+     "text": "그때 떡장수 할아버지가 눈을 크게 뜨고 하늘을 가리켰어.",
+     "start": 354.35,
+     "end": 359.39
+    }
+   ],
+   "characters": [
+    "tteok_seller"
+   ],
+   "picture": "the rice-cake seller with wide eyes pointing up at the floating red patch",
+   "motion": "slow push in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [tteok_seller] 떡장수 할아버지: kind old rice-cake seller with a white topknot and short white beard, white jeogori, brown vest, a wooden tray of injeolmi rice cakes. Scene: the rice-cake seller with wide eyes pointing up at the floating red patch."
+  },
+  {
+   "shot": 21,
+   "scene": 6,
+   "start": 359.79,
+   "end": 373.94,
+   "lines": [
+    {
+     "speaker": "떡장수",
+     "text": "저, 저게 뭐야? 빨간 헝겊이 혼자서 날아다닌다! 저번에 떡을 훔쳐 먹은 귀신이 틀림없어! 모두들, 저 빨간 헝겊을 잡아라!",
+     "start": 359.79,
+     "end": 373.54
+    }
+   ],
+   "characters": [
+    "tteok_seller"
+   ],
+   "picture": "the rice-cake seller shouting and waving his arms, calling everyone to catch the floating red patch",
+   "motion": "shake slightly",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [tteok_seller] 떡장수 할아버지: kind old rice-cake seller with a white topknot and short white beard, white jeogori, brown vest, a wooden tray of injeolmi rice cakes. Scene: the rice-cake seller shouting and waving his arms, calling everyone to catch the floating red patch."
+  },
+  {
+   "shot": 22,
+   "scene": 6,
+   "start": 373.94,
+   "end": 392.85,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "사람들이 우르르 몰려들었어. 빨간 헝겊이 이쪽으로 휙 가면 사람들도 이쪽으로 우르르, 저쪽으로 휙 가면 사람들도 저쪽으로 우르르!",
+     "start": 373.94,
+     "end": 385.3
+    },
+    {
+     "speaker": "총각",
+     "text": "아니, 다들 왜 나를 쫓아오지? 내가 보이나? 으아아, 도망가자!",
+     "start": 385.7,
+     "end": 392.45
+    }
+   ],
+   "characters": [],
+   "picture": "a crowd of villagers running after the floating red patch, the patch zipping left, the crowd rushing left",
+   "motion": "fast pan right",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: a crowd of villagers running after the floating red patch, the patch zipping left, the crowd rushing left."
+  },
+  {
+   "shot": 23,
+   "scene": 6,
+   "start": 392.85,
+   "end": 408.91,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "총각은 장터 골목을 이리저리 뛰었어. 엿판을 뛰어넘고, 항아리 사이를 빠져나가고, 빨래 줄 밑으로 쏙 숨었지. 그래도 빨간 헝겊이 둥실둥실 떠다니니, 어디로 도망가도 다 보였어.",
+     "start": 392.85,
+     "end": 408.01
+    }
+   ],
+   "characters": [],
+   "picture": "the red patch fleeing through a narrow market alley, over a yeot board, between onggi jars, under a laundry line",
+   "motion": "slow pan left",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: the red patch fleeing through a narrow market alley, over a yeot board, between onggi jars, under a laundry line."
+  },
+  {
+   "shot": 24,
+   "scene": 7,
+   "start": 408.91,
+   "end": 429.44,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "그때, 마을에서 제일 힘이 세고 무서운 대감 어른이 가마를 타고 장터를 지나가고 있었어. 대감은 시끄러운 소리에 가마 문을 활짝 열었지.",
+     "start": 408.91,
+     "end": 420.48
+    },
+    {
+     "speaker": "대감",
+     "text": "이게 무슨 소란이냐! 감히 내가 지나가는데 이렇게 떠들다니!",
+     "start": 420.88,
+     "end": 429.04
+    }
+   ],
+   "characters": [
+    "rich_man"
+   ],
+   "picture": "the grumpy nobleman opening the door of his wooden palanquin carried by servants, shouting angrily",
+   "motion": "slow push in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [rich_man] 대감 (reference animation/reference/rich_man.png): grumpy old Joseon nobleman with a long white beard and bushy white eyebrows, tall black jeongjagwan hat, teal silk robe with a sash, rosy cheeks, round body. Scene: the grumpy nobleman opening the door of his wooden palanquin carried by servants, shouting angrily."
+  },
+  {
+   "shot": 25,
+   "scene": 7,
+   "start": 429.44,
+   "end": 445.92,
+   "lines": [
+    {
+     "speaker": "떡장수",
+     "text": "대감마님, 저기 빨간 헝겊 귀신이 날아다니며 장터를 엉망으로 만들고 있습니다요!",
+     "start": 429.44,
+     "end": 438.8
+    },
+    {
+     "speaker": "해설",
+     "text": "대감은 눈을 가늘게 뜨고 빨간 헝겊을 노려보았어. 그러더니 껄껄 웃었지.",
+     "start": 439.2,
+     "end": 445.52
+    }
+   ],
+   "characters": [
+    "rich_man",
+    "tteok_seller"
+   ],
+   "picture": "the rice-cake seller bowing to the nobleman and pointing at the red patch, the nobleman squinting at it",
+   "motion": "slow zoom in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [rich_man] 대감 (reference animation/reference/rich_man.png): grumpy old Joseon nobleman with a long white beard and bushy white eyebrows, tall black jeongjagwan hat, teal silk robe with a sash, rosy cheeks, round body. [tteok_seller] 떡장수 할아버지: kind old rice-cake seller with a white topknot and short white beard, white jeogori, brown vest, a wooden tray of injeolmi rice cakes. Scene: the rice-cake seller bowing to the nobleman and pointing at the red patch, the nobleman squinting at it."
+  },
+  {
+   "shot": 26,
+   "scene": 7,
+   "start": 445.92,
+   "end": 465.83,
+   "lines": [
+    {
+     "speaker": "대감",
+     "text": "귀신이라니, 말도 안 된다. 귀신이 왜 헝겊을 머리에 달고 다니겠느냐? 저건 분명히 사람 머리 위에 붙은 헝겊이다. 자, 헝겊 바로 아래를 붙잡아라!",
+     "start": 445.92,
+     "end": 465.43
+    }
+   ],
+   "characters": [
+    "rich_man"
+   ],
+   "picture": "the nobleman laughing and pointing firmly at the spot just below the floating red patch",
+   "motion": "slow push in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [rich_man] 대감 (reference animation/reference/rich_man.png): grumpy old Joseon nobleman with a long white beard and bushy white eyebrows, tall black jeongjagwan hat, teal silk robe with a sash, rosy cheeks, round body. Scene: the nobleman laughing and pointing firmly at the spot just below the floating red patch."
+  },
+  {
+   "shot": 27,
+   "scene": 7,
+   "start": 465.83,
+   "end": 484.86,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "사람들이 빨간 헝겊 바로 아래를 덥석 붙잡았어. 그랬더니 아무것도 없는 허공에서 꽉 붙잡히는 느낌이 들었지. 깜짝 놀란 총각이 몸부림을 치다가, 감투가 그만 툭 벗겨졌어. 그러자 총각의 모습이 짠 하고 나타났지!",
+     "start": 465.83,
+     "end": 484.46
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "villagers grabbing the empty air under the red patch, the gamtu popping off, dolsoe suddenly appearing with sparkles, startled",
+   "motion": "shake slightly",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: villagers grabbing the empty air under the red patch, the gamtu popping off, dolsoe suddenly appearing with sparkles, startled."
+  },
+  {
+   "shot": 28,
+   "scene": 7,
+   "start": 484.86,
+   "end": 494.89,
+   "lines": [
+    {
+     "speaker": "총각",
+     "text": "아이고, 잘못했습니다! 제가 떡도 먹고, 엿도 흔들고, 닭도 풀어놓은 범인이에요!",
+     "start": 484.86,
+     "end": 493.99
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "dolsoe bowing deeply with both hands together, apologising, sweat drops",
+   "motion": "slow zoom in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: dolsoe bowing deeply with both hands together, apologising, sweat drops."
+  },
+  {
+   "shot": 29,
+   "scene": 8,
+   "start": 494.89,
+   "end": 519.74,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "장터 사람들은 화가 머리끝까지 났어. 그런데 총각이 무릎을 꿇고 울먹이며 말했지.",
+     "start": 494.89,
+     "end": 502.09
+    },
+    {
+     "speaker": "총각",
+     "text": "처음엔 그냥 재미있어서 그랬어요. 그런데 사람들이 놀라고 속상해하는 걸 보니, 제 마음이 하나도 안 즐거웠어요. 먹은 떡값은 나무를 열 짐 해서 꼭 갚을게요.",
+     "start": 502.49,
+     "end": 519.34
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "angry market people with puffed cheeks around dolsoe who kneels on the ground, teary eyes, sincere",
+   "motion": "slow push in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: angry market people with puffed cheeks around dolsoe who kneels on the ground, teary eyes, sincere."
+  },
+  {
+   "shot": 30,
+   "scene": 8,
+   "start": 519.74,
+   "end": 544.55,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "대감은 수염을 쓰다듬으며 감투를 이리저리 살펴보았어.",
+     "start": 519.74,
+     "end": 524.05
+    },
+    {
+     "speaker": "대감",
+     "text": "이 감투는 사람이 가지고 있으면 욕심이 생기는 물건이로구나. 원래 주인에게 돌려주는 게 좋겠다. 오늘 밤 그 빈 기와집에 다시 가져다 두어라.",
+     "start": 524.45,
+     "end": 544.15
+    }
+   ],
+   "characters": [
+    "rich_man"
+   ],
+   "picture": "the nobleman stroking his long white beard while examining the black gamtu with the red patch",
+   "motion": "gentle zoom in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [rich_man] 대감 (reference animation/reference/rich_man.png): grumpy old Joseon nobleman with a long white beard and bushy white eyebrows, tall black jeongjagwan hat, teal silk robe with a sash, rosy cheeks, round body. Scene: the nobleman stroking his long white beard while examining the black gamtu with the red patch."
+  },
+  {
+   "shot": 31,
+   "scene": 8,
+   "start": 544.55,
+   "end": 563.02,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "그날 밤, 총각은 감투를 들고 그 빈 기와집으로 갔어. 그리고 다락 아래에 감투를 살며시 내려놓았지.",
+     "start": 544.55,
+     "end": 552.77
+    },
+    {
+     "speaker": "총각",
+     "text": "도깨비님들, 감투를 몰래 써서 죄송합니다. 찢어진 데는 빨간 헝겊으로 꿰매 두었어요.",
+     "start": 553.17,
+     "end": 562.62
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "at night in the old empty tiled-roof house, dolsoe gently putting the gamtu down under the attic, bowing",
+   "motion": "slow push in",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: at night in the old empty tiled-roof house, dolsoe gently putting the gamtu down under the attic, bowing."
+  },
+  {
+   "shot": 32,
+   "scene": 8,
+   "start": 563.02,
+   "end": 568.9,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "그러자 어둠 속에서 도깨비가 불쑥 나타나 감투를 집어 들었어.",
+     "start": 563.02,
+     "end": 568.5
+    }
+   ],
+   "characters": [
+    "dokkaebi"
+   ],
+   "picture": "the red goblin popping out of the darkness and snatching up the gamtu, grinning",
+   "motion": "slow zoom in",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dokkaebi] 도깨비 둘 (reference animation/reference/dokkaebi.png): two round chubby Korean goblins, one red-skinned with a small yellow horn and a brown patched rag outfit, one green-skinned with a small yellow horn and a blue-grey patched rag outfit, curly dark hair, pointed ears, rope belts, spiked wooden clubs, funny not scary. Scene: the red goblin popping out of the darkness and snatching up the gamtu, grinning."
+  },
+  {
+   "shot": 33,
+   "scene": 8,
+   "start": 568.9,
+   "end": 595.02,
+   "lines": [
+    {
+     "speaker": "도깨비",
+     "text": "오호, 내 감투를 돌려주다니 정직한 녀석이로구나. 그런데 이 빨간 헝겊은 뭐냐? 아하, 그래서 네가 붙잡혔구나! 껄껄껄! 정직한 상으로 이 방망이를 한 번 두드려 주마. 떡 나와라, 뚝딱!",
+     "start": 568.9,
+     "end": 590.55
+    },
+    {
+     "speaker": "해설",
+     "text": "그러자 시루떡이 한 시루 가득 나왔어.",
+     "start": 590.95,
+     "end": 594.12
+    }
+   ],
+   "characters": [
+    "dokkaebi",
+    "dolsoe"
+   ],
+   "picture": "the goblin laughing loudly pointing at the red patch, swinging his club, a big steaming siru rice cake pot appearing for dolsoe",
+   "motion": "shake slightly",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dokkaebi] 도깨비 둘 (reference animation/reference/dokkaebi.png): two round chubby Korean goblins, one red-skinned with a small yellow horn and a brown patched rag outfit, one green-skinned with a small yellow horn and a blue-grey patched rag outfit, curly dark hair, pointed ears, rope belts, spiked wooden clubs, funny not scary. [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: the goblin laughing loudly pointing at the red patch, swinging his club, a big steaming siru rice cake pot appearing for dolsoe."
+  },
+  {
+   "shot": 34,
+   "scene": 9,
+   "start": 595.02,
+   "end": 615.41,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "다음 날, 총각은 도깨비가 준 시루떡을 들고 장터로 갔어. 그리고 떡장수 할아버지와 엿장수 아저씨, 소장수 아저씨, 장터 사람들에게 한 조각씩 나누어 주며 고개를 숙였지.",
+     "start": 595.02,
+     "end": 609.08
+    },
+    {
+     "speaker": "총각",
+     "text": "그동안 장난쳐서 정말 죄송했습니다. 이건 사과의 떡이에요.",
+     "start": 609.48,
+     "end": 615.01
+    }
+   ],
+   "characters": [
+    "dolsoe",
+    "tteok_seller"
+   ],
+   "picture": "the next day at the market, dolsoe bowing and handing out pieces of siru rice cake to the rice-cake seller, the yeot seller and others",
+   "motion": "slow pan right",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. [tteok_seller] 떡장수 할아버지: kind old rice-cake seller with a white topknot and short white beard, white jeogori, brown vest, a wooden tray of injeolmi rice cakes. Scene: the next day at the market, dolsoe bowing and handing out pieces of siru rice cake to the rice-cake seller, the yeot seller and others."
+  },
+  {
+   "shot": 35,
+   "scene": 9,
+   "start": 615.41,
+   "end": 627.33,
+   "lines": [
+    {
+     "speaker": "떡장수",
+     "text": "허허, 떡장수한테 떡을 주다니! 그래도 마음이 고마우니 맛있게 먹으마. 이 떡, 내 떡보다 더 쫄깃하구나!",
+     "start": 615.41,
+     "end": 626.93
+    }
+   ],
+   "characters": [
+    "tteok_seller"
+   ],
+   "picture": "the rice-cake seller laughing happily while chewing the rice cake, thumbs up",
+   "motion": "gentle zoom in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [tteok_seller] 떡장수 할아버지: kind old rice-cake seller with a white topknot and short white beard, white jeogori, brown vest, a wooden tray of injeolmi rice cakes. Scene: the rice-cake seller laughing happily while chewing the rice cake, thumbs up."
+  },
+  {
+   "shot": 36,
+   "scene": 9,
+   "start": 627.33,
+   "end": 645.52,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "그 뒤로 총각은 다시는 남을 몰래 놀리지 않았어. 날마다 부지런히 나무를 해서 떡값도 다 갚았지. 그리고 사람들은 장터에서 빨간 헝겊만 보면, 껄껄 웃으며 이렇게 말했대. 저기 빨간 헝겊 귀신이 또 온다!",
+     "start": 627.33,
+     "end": 644.62
+    }
+   ],
+   "characters": [
+    "dolsoe"
+   ],
+   "picture": "dolsoe happily carrying firewood through the market, villagers laughing and pointing playfully at a red cloth patch on a child's head",
+   "motion": "slow pan right",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. Scene: dolsoe happily carrying firewood through the market, villagers laughing and pointing playfully at a red cloth patch on a child's head."
+  },
+  {
+   "shot": 37,
+   "scene": 10,
+   "start": 645.52,
+   "end": 663.15,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "얘들아, 여기서 과학 한 스푼! 우리는 어떻게 물건을 볼 수 있을까? 해님이나 전등에서 나온 빛이 물건에 부딪혀 튕겨 나와서, 우리 눈으로 쏙 들어오기 때문이야. 그래서 빛이 하나도 없는 깜깜한 밤에는 아무것도 안 보이지.",
+     "start": 645.52,
+     "end": 663.15
+    }
+   ],
+   "characters": [],
+   "picture": "a cute simple science picture: sunlight rays bouncing off a red apple into a child's eye, dotted arrows, no labels",
+   "motion": "slow zoom in",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: a cute simple science picture: sunlight rays bouncing off a red apple into a child's eye, dotted arrows, no labels."
+  },
+  {
+   "shot": 38,
+   "scene": 10,
+   "start": 663.15,
+   "end": 684.62,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "그런데 유리창처럼 투명한 물건은 빛이 대부분 그냥 통과해 버려서, 잘 안 보여. 물속에 사는 해파리나 유리 개구리처럼, 몸이 거의 투명해서 숨어 지내는 동물도 진짜로 있대. 하지만 아무리 투명한 해파리도 빨간 헝겊을 달면 바로 들키겠지?",
+     "start": 663.15,
+     "end": 683.72
+    }
+   ],
+   "characters": [],
+   "picture": "a cute underwater picture: a nearly transparent jellyfish and a glass frog, one jellyfish wearing a little red cloth patch and easily spotted",
+   "motion": "slow pan right",
+   "time": null,
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Scene: a cute underwater picture: a nearly transparent jellyfish and a glass frog, one jellyfish wearing a little red cloth patch and easily spotted."
+  },
+  {
+   "shot": 39,
+   "scene": 11,
+   "start": 684.62,
+   "end": 690.26,
+   "lines": [
+    {
+     "speaker": "해설",
+     "text": "엉뚱한 동화극장, 다음에 또 만나요! 안녕",
+     "start": 684.62,
+     "end": 688.26
+    }
+   ],
+   "characters": [
+    "dolsoe",
+    "dokkaebi"
+   ],
+   "picture": "dolsoe and the two goblins waving goodbye together in front of a thatched village under a starry sky",
+   "motion": "slow zoom out",
+   "time": "night",
+   "image_prompt": "Very simple cute Korean folktale cartoon for a YouTube children's channel, thick clean black outlines, simple round shapes, flat colors with a light soft sense of volume, rosy blush on the cheeks, a soft round shadow on the ground under each character, big round heads, small round dot eyes, clear funny expressions, plain simple backgrounds made of a few shapes. Joseon-era Korean countryside (round thatched choga houses, hanbok). Wide 16:9 frame, safe and friendly for young children. No text, no letters, no captions, no watermark, no speech bubbles. Characters: [dolsoe] 총각 돌쇠 (reference animation/reference/dolsoe.png): kind playful young Joseon bachelor, messy black hair tied with a cream headband, round face with rosy cheeks, worn beige jeogori with stitched patches and dirt marks, grey baggy trousers. [dokkaebi] 도깨비 둘 (reference animation/reference/dokkaebi.png): two round chubby Korean goblins, one red-skinned with a small yellow horn and a brown patched rag outfit, one green-skinned with a small yellow horn and a blue-grey patched rag outfit, curly dark hair, pointed ears, rope belts, spiked wooden clubs, funny not scary. Scene: dolsoe and the two goblins waving goodbye together in front of a thatched village under a starry sky."
+  }
+ ]
+}
