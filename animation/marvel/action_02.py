@@ -18,7 +18,9 @@ from make_short import sentences  # 원본과 같은 문장 나누기
 
 REC = os.path.join(ROOT, "recordings", "marvel-02-short")
 VOICE = os.path.join(REC, "엉뚱한동화극장_마블 쇼츠 02 엑스맨 2편.wav")
-OUT = os.path.join(REC, "엉뚱한동화극장_마블 쇼츠 02 엑스맨 2_액션.mp4")
+# v3: 컷 전환 휘프 소리만 뺐다 (v2 파일은 그대로 둔다)
+OUT = os.path.join(REC, "엉뚱한동화극장_마블 쇼츠 02 엑스맨 2_액션_v3.mp4")
+WHOOSH = False
 SCENES = os.path.join(HERE, "out", "scenes")
 FONTS = os.path.join(ROOT, "animation", "fonts")
 BGM = os.path.join(ROOT, "animation", "music", "hero_loop.wav")
@@ -366,7 +368,8 @@ def mix_audio(path):
     def add(snd, at, g=1.0):
         i = int(at * SR)
         if 0 <= i < n: sfx[i:i + len(snd)] += snd[: n - i] * g
-    for c in CUT_T[1:]: add(whoosh(), c - 0.18, 0.9)
+    if WHOOSH:
+        for c in CUT_T[1:]: add(whoosh(), c - 0.18, 0.9)
     for st, amp, _ in SHAKE: add(impact(), st, 0.5 + 0.12 * amp)
     add(bamf(), T("펑!"), 1.1)
     add(thunder(), T("번쩍"), 0.9)

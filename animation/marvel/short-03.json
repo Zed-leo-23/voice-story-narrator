@@ -1,0 +1,22 @@
+{
+  "story": "marvel-03-short",
+  "voice": "엉뚱한동화극장_마블 쇼츠 03 캡틴 아메리카편.wav",
+  "out": "엉뚱한동화극장_마블 쇼츠 03 캡틴 아메리카.mp4",
+  "title": [[98, [["어벤져스 둠스데이", "#7CFC4A"]]], [86, [["보기 전 ", "#FF3B3B"], ["마블 예습!", "#FFFFFF"]]], [90, [["3탄 캡틴 아메리카 1분 요약", "#FFE033"]]]],
+  "_shots": "start: 초 또는 그 단어가 나오는 순간. events: [장면 루프 안의 프레임, 효과음]. 장면은 12fps 루프.",
+  "shots": [
+    {"start": 0.0, "scene": "c01_intro", "events": [[13, "ting"]]},
+    {"start": 6.5, "scene": "c02_steve", "events": []},
+    {"start": 11.98, "scene": "c03_getup", "events": [[6, "boing"], [18, "pop"]]},
+    {"start": 16.46, "scene": "c04_serum", "events": [[15, "power"], [21, "pop"]]},
+    {"start": "별 방패", "scene": "c05_rescue", "events": [[10, "clang"], [10, "bonk"], [24, "pop"]]},
+    {"start": 24.8, "scene": "c06_skull", "events": []},
+    {"start": 30.3, "scene": "c07_skull_line", "events": []},
+    {"start": 35.72, "scene": "c08_battle", "events": [[6, "pew"], [14, "ting"], [28, "bonk"], [34, "bonk"], [44, "clang"]]},
+    {"start": "칠십 년", "scene": "c09_ice", "events": []},
+    {"start": 43.22, "scene": "c10_frog", "events": [[18, "boing"], [30, "pop"]]},
+    {"start": 51.16, "scene": "c11_outro", "events": [[20, "clang"]]}
+  ],
+  "keywords": ["둠스데이", "마블 예습", "세 번째", "캡틴 아메리카", "스티브 로저스", "용감한", "다시 일어날", "슈퍼 솔저", "별 방패", "버키",
+               "레드 스컬", "파란 상자", "강한 자", "방패로", "끝까지", "얼음 바다", "칠십 년", "과학 한 스푼", "나무개구리", "꽁꽁", "폴짝", "긴 영상"]
+}
