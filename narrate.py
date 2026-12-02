@@ -297,6 +297,7 @@ def main() -> None:
         return p
 
     stats = {"lines": 0, "flagged": 0, "still": 0}
+    english = args.language.lower().startswith("en")
 
     def make(name: str, text: str):
         cfg = voices[name][2]
@@ -306,7 +307,9 @@ def main() -> None:
             voice_clone_prompt=prompt_for(name),
             num_step=int(cfg["num_step"]),
             guidance_scale=float(cfg["guidance_scale"]),
-            speed=float(cfg.get("speed", args.speed)),  # a voice may read slower or faster
+            # A voice may read slower or faster. English is read a bit slower still:
+            # the Korean voice samples otherwise rush English sentences together.
+            speed=float(cfg.get("speed", args.speed)) * (0.85 if english else 1.0),
             # Pieces are already split by sentence (pieces_of): the engine
             # must not split them again, or a whisper or stray sound inside
             # one of its own chunks slips past the per-piece check.
@@ -430,15 +433,20 @@ def main() -> None:
         peak = float(np.abs(wav).max())
         return wav * (0.97 / peak) if peak > 0.97 else wav
 
-    piece_gap = np.zeros(int(0.35 * model.sampling_rate), dtype=np.float32)
+    # English: one sentence (or "..." phrase) per piece with a longer breath between,
+    # so "Once upon a time... (pause) on a snowy night" is heard as written.
+    piece_gap = np.zeros(int((0.6 if english else 0.35) * model.sampling_rate), dtype=np.float32)
 
     def speak(name: str, text: str) -> np.ndarray:
         """A line in pieces of whole sentences (about chunk_seconds each),
         each made and checked on its own, joined by a short pause."""
         out: list[np.ndarray] = []
         # English is read at about 14 letters a second, Korean at about 5 syllables.
-        rate = 14.0 if args.language.lower().startswith("en") else 5.0
-        for k, piece in enumerate(pieces_of(text, float(voices[name][2]["chunk_seconds"]), rate=rate)):
+        if english:
+            parts = pieces_of(text, 4.0, rate=14.0, min_seconds=0.7)
+        else:
+            parts = pieces_of(text, float(voices[name][2]["chunk_seconds"]))
+        for k, piece in enumerate(parts):
             wav = speak_piece(name, piece)
             fade = min(len(wav) // 4, int(0.01 * model.sampling_rate))
             if fade:
