@@ -2,20 +2,6 @@
   {
     "date": "2026-11-29",
     "source": "보내준 스크립트",
-    "title": "딱! 개암 소리에 놀란 도깨비들 이야기",
-    "link": "script:2026-11-29",
-    "topic": "딱! 개암 소리에 놀란 도깨비들"
-  },
-  {
-    "date": "2026-11-29",
-    "source": "보내준 스크립트",
-    "title": "밤새 도깨비와 씨름한 돌쇠 이야기",
-    "link": "script:2026-11-29",
-    "topic": "밤새 도깨비와 씨름한 돌쇠"
-  },
-  {
-    "date": "2026-11-29",
-    "source": "보내준 스크립트",
     "title": "세상에서 제일 센 쥐 사위 찾기 이야기",
     "link": "script:2026-11-29",
     "topic": "세상에서 제일 센 쥐 사위 찾기"
@@ -219,5 +205,12 @@
     "link": "https://www.cineplay.co.kr/ko-kr/articles/31111",
     "topic": "고래",
     "category": "바다"
+  },
+  {
+    "date": "2026-12-03",
+    "source": "보내준 스크립트",
+    "title": "The Dried Persimmon Scarier Than a Tiger 이야기",
+    "link": "script:2026-12-03",
+    "topic": "The Dried Persimmon Scarier Than a Tiger"
   }
 ]
