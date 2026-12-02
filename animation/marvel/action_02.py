@@ -23,8 +23,8 @@ SCENES = os.path.join(HERE, "out", "scenes")
 FONTS = os.path.join(ROOT, "animation", "fonts")
 BGM = os.path.join(ROOT, "animation", "music", "hero_loop.wav")
 W, H, FPS, SR = 1080, 1920, 30, 44100
-ART = (0, 470, 1080, 1000)            # 그림 영역 x, y, w, h
-SUB_Y = 1600                          # 자막 중심
+ART = (0, 390, 1080, 1200)            # 그림 영역 x, y, w, h (화면 높이의 62%)
+SUB_Y = 1690                          # 자막 중심
 YEL, ORG, INK = "#FFE033", "#FF8A1A", "#1b1630"
 
 tl = json.load(open(os.path.join(REC, "timeline.json"), encoding="utf-8"))
@@ -54,10 +54,10 @@ def T(word, nth=0):
 # ---------------------------------------------------------------- 편집 계획
 # 컷: (시작, 장면, 초점 x·y(0~1), 종류) — 와이드 → 클로즈업/디테일 → 와이드
 CUTS = [
-    (0.0, "M01_intro", (0.5, 0.55), "wide"),
+    (0.0, "s01_intro", (0.5, 0.5), "wide"),
     (6.94, "M02_whitehouse", (0.55, 0.6), "wide"),
     (T("나이트크롤러가"), "t02_nightcrawler", (0.5, 0.45), "close"),
-    (T("그런데 누군가"), "M04_church", (0.6, 0.6), "wide"),
+    (T("그런데 누군가"), "A04_church", (0.5, 0.6), "wide"),
     (18.76, "M05_stryker", (0.5, 0.6), "wide"),
     (T("울버린의 뼈"), "M05_tank", (0.45, 0.55), "detail"),
     (T("오랜만이구나"), "t02_stryker", (0.5, 0.4), "close"),
@@ -67,7 +67,7 @@ CUTS = [
     (T("댐이 무너지자"), "M14_flood", (0.5, 0.6), "wide"),
     (T("진 그레이가"), "t02_jean", (0.5, 0.45), "close"),
     (T("친구들을 지켜"), "M14_jean", (0.45, 0.6), "wide"),
-    (46.03, "M16_cloud", (0.5, 0.45), "wide"),
+    (46.03, "A16_storm", (0.5, 0.5), "wide"),
     (52.69, "M14_phoenix", (0.5, 0.55), "wide"),
 ]
 # 펀치인 (1.0→1.25, 0.25초) · 흔들림 (세기 px, 프레임 수) · 효과음
@@ -76,7 +76,7 @@ PUNCH = [T("두 번째"), T("펑!"), T("나이트크롤러가"), T("스트라이
 C1 = T("셋을"); COUNT = [C1, C1 + 0.45, C1 + 0.9]   # 1·2·3 카운트다운 (번개까지 세기)
 SHAKE = [(T("펑!"), 5, 5), (T("나이트크롤러가"), 4, 4), (T("스트라이커 대령"), 4, 4), (T("오랜만이구나"), 5, 5),
          (T("댐이 무너지자") + 0.2, 5, 5), (T("번쩍"), 5, 5)] + [(c, 3 + i, 3 + i) for i, c in enumerate(COUNT)]
-FLASH_EXTRA = [(T("펑!"), "#c9a6ff", 3), (T("번쩍"), "#ffffff", 3), (T("댐이 무너지자") + 0.2, "#ffffff", 3)]
+FLASH_EXTRA = [(T("펑!"), "#c9a6ff", 2), (T("번쩍"), "#ffffff", 2), (T("댐이 무너지자") + 0.2, "#ffffff", 2)]
 RISERS = [T("댐이 무너지자") + 0.2, T("진 그레이가")]   # 이 순간에 끝나는 라이저
 KEYWORDS = ["둠스데이", "마블 예습", "두 번째", "엑스맨 투", "하얀 집", "펑!", "순간이동", "나이트크롤러", "조종",
             "스트라이커 대령", "울버린의 뼈", "오랜만이구나", "내 작품", "매그니토", "댐", "무너지자", "진 그레이",
@@ -105,17 +105,54 @@ def gif_at(name, t):
         t -= d
     return 0, fr[0]
 
-_bg = {}
-def backdrop(name, i, src):
-    """그림 영역 뒤를 채우는 어두운 확대본 (같은 그림의 픽셀 그대로)."""
+def edge_color(src, rows):
+    a = np.asarray(src)[rows].reshape(-1, 3)
+    v, c = np.unique(a, axis=0, return_counts=True)
+    return v[c.argmax()].astype(float)
+
+_stage = {}
+def stage(name, i, src):
+    """장면을 화면 폭에 맞추고, 위는 하늘색·아래는 땅색으로 이어 칠한다 (가장자리는 검정으로 스며듦)."""
     key = (name, i)
-    if key not in _bg:
-        s = max(ART[2] / src.width, ART[3] / src.height) * 1.05
-        b = src.resize((int(src.width * s), int(src.height * s)), Image.NEAREST)
-        b = b.crop(((b.width - ART[2]) // 2, (b.height - ART[3]) // 2, (b.width - ART[2]) // 2 + ART[2], (b.height - ART[3]) // 2 + ART[3]))
-        b = b.filter(ImageFilter.GaussianBlur(10))          # 뒤 배경은 흐리고 어둡게: 앞 그림과 겹쳐 보이지 않게
-        _bg[key] = Image.blend(b, Image.new("RGB", b.size, "#0b0814"), 0.78)
-    return _bg[key]
+    if key not in _stage:
+        s = ART[2] / src.width; sh = round(src.height * s)
+        free = max(0, ART[3] - sh)
+        oy = free - min(free // 2, 170)            # 와이드 장면은 땅이 조금 더 이어지게 살짝 아래로
+        top, bot = edge_color(src, slice(0, 3)), edge_color(src, slice(-2, None))
+        arr = np.zeros((ART[3], ART[2], 3), np.float32)
+        if oy > 0:
+            e = np.clip(np.arange(oy) / (oy * 0.75), 0, 1)[:, None, None] ** 0.8
+            arr[:oy] = top * e
+        nb = ART[3] - oy - sh
+        if nb > 0:
+            e = np.clip(1 - np.arange(nb) / (nb * 0.8), 0, 1)[:, None, None] ** 0.8
+            arr[oy + sh:] = bot * e
+        img = Image.fromarray(arr.astype(np.uint8))
+        img.paste(src.resize((ART[2], sh), Image.NEAREST), (0, oy))
+        _stage[key] = (img, s, oy)
+    return _stage[key]
+
+BBOX_OVERRIDE = {"M10_dam": (0, 0, 104, 64), "M05_tank": (70, 22, 172, 96), "M14_flood": (60, 8, 186, 90),
+                 "M14_phoenix": (52, 34, 140, 84)}   # 디테일 컷: 이 부분만 담는다
+_bbox = {}
+def content_bbox(name):
+    """인물·소품이 있는 범위 (원본 픽셀). 별·눈송이 같은 외딴 점과 바닥·물처럼 화면 폭을 채운 줄은 뺀다."""
+    if name in BBOX_OVERRIDE: return BBOX_OVERRIDE[name]
+    if name not in _bbox:
+        fr, _ = gif_frames(name); box = None
+        for im in fr:
+            a = np.asarray(im).astype(int); bg = edge_color(im, slice(None)).astype(int)
+            m = np.any(a != bg, axis=2)
+            m[m.mean(1) > 0.85] = False
+            p = np.pad(m, 1).astype(int)
+            nb = sum(p[1 + dy:p.shape[0] - 1 + dy, 1 + dx:p.shape[1] - 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)) - m
+            m &= nb >= 2
+            ys, xs = np.nonzero(m)
+            if len(xs):
+                b = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+                box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+        _bbox[name] = box or (0, 0, fr[0].width, fr[0].height)
+    return _bbox[name]
 
 
 # ---------------------------------------------------------------- 카메라
@@ -149,13 +186,13 @@ def shake(fi):
 def F(size, name="BlackHanSans-Regular.ttf"): return ImageFont.truetype(os.path.join(FONTS, name), size)
 
 def header():
-    img = Image.new("RGBA", (W, 440), (0, 0, 0, 0)); d = ImageDraw.Draw(img); y = 70
-    for size, parts in [(104, [("어벤져스 둠스데이", "#7CFC4A")]), (92, [("보기 전 ", "#FF3B3B"), ("마블 예습!", "#FFFFFF")]),
-                        (96, [("2탄 엑스맨 2 1분 요약", YEL)])]:
+    img = Image.new("RGBA", (W, 380), (0, 0, 0, 0)); d = ImageDraw.Draw(img); y = 34
+    for size, parts in [(98, [("어벤져스 둠스데이", "#7CFC4A")]), (86, [("보기 전 ", "#FF3B3B"), ("마블 예습!", "#FFFFFF")]),
+                        (90, [("2탄 엑스맨 2 1분 요약", YEL)])]:
         f = F(size); x = (W - sum(f.getlength(p) for p, _ in parts)) / 2
         for p, c in parts:
             d.text((x, y), p, font=f, fill=c, stroke_width=9, stroke_fill="#000000"); x += f.getlength(p)
-        y += size + 24
+        y += size + 18
     return img
 
 def colored_runs(text):
@@ -224,19 +261,23 @@ def render(fi):
     name, focus = CUTS[ci][1], CUTS[ci][2]
     gi, src = gif_at(name, t - CUTS[ci][0])
     frame = Image.new("RGBA", (W, H), "#000000")
-    # 그림 영역: 어두운 배경 + 카메라가 움직이는 그림
+    # 그림 영역: 화면 폭에 맞춘 장면 + 이어 칠한 하늘·땅, 카메라는 인물·소품 범위를 넘지 않게
     sx, sy = shake(fi)
-    frame.paste(backdrop(name, gi, src), (ART[0] + sx // 2, ART[1] + sy // 2))
-    fit = min(ART[2] / src.width, ART[3] / src.height)
-    fw, fh = int(src.width * fit), int(src.height * fit)
+    canvas, sc, oy = stage(name, gi, src)
+    bx0, by0, bx1, by1 = content_bbox(name)
+    m = 10
+    bx0, bx1 = max(0, bx0 * sc - m), min(ART[2], bx1 * sc + m)
+    by0, by1 = max(0, by0 * sc + oy - m), min(ART[3], by1 * sc + oy + m)
     z, px, py = camera(t, ci)
-    cw, ch = src.width / z, src.height / z
-    cx = min(max(focus[0] * src.width + px * src.width, cw / 2), src.width - cw / 2)
-    cy = min(max(focus[1] * src.height + py * src.height, ch / 2), src.height - ch / 2)
-    if z <= 1.0001: cx, cy = src.width / 2, src.height / 2
-    crop = src.crop((int(round(cx - cw / 2)), int(round(cy - ch / 2)), int(round(cx + cw / 2)), int(round(cy + ch / 2))))
-    fg = crop.resize((fw, fh), Image.NEAREST)
-    frame.paste(fg, (ART[0] + (ART[2] - fw) // 2 + sx, ART[1] + (ART[3] - fh) // 2 + sy))
+    z = max(1.0, min(z, ART[2] / (bx1 - bx0), ART[3] / (by1 - by0)))
+    cw, ch = ART[2] / z, ART[3] / z
+    cx = bx0 + (bx1 - bx0) * focus[0] + px * ART[2]
+    cy = by0 + (by1 - by0) * focus[1] + py * ART[3]
+    cx = min(max(cx, bx1 - cw / 2, cw / 2), bx0 + cw / 2, ART[2] - cw / 2)
+    cy = min(max(cy, by1 - ch / 2, ch / 2), by0 + ch / 2, ART[3] - ch / 2)
+    view = canvas.crop((int(round(cx - cw / 2)), int(round(cy - ch / 2)), int(round(cx + cw / 2)), int(round(cy + ch / 2))))
+    view = view.resize((ART[2], ART[3]), Image.NEAREST)
+    frame.paste(view, (ART[0] + sx, ART[1] + sy))
     # 카운트다운 1·2·3
     for n, ct in enumerate(COUNT, 1):
         nxt = COUNT[n] if n < 3 else ct + 0.9
@@ -244,25 +285,26 @@ def render(fi):
             k = (t - ct) / 0.15
             s = 1.6 - 0.6 * ease_out(min(1, k)); a = 1.0 if n < 3 or t < ct + 0.6 else max(0, 1 - (t - ct - 0.6) / 0.3)
             paste_scaled(frame, count_img(n), W / 2 + sx, ART[1] + ART[3] / 2 + sy, s, a)
-    # 컷 전환 플래시 (2~3프레임, 흰색·노랑 번갈아) + 액션 비트 플래시
-    flashes = [(c, "#ffffff" if k % 2 else "#fff3a0", 3) for k, c in enumerate(CUT_T[1:])] + FLASH_EXTRA
+    # 컷 전환 플래시 (2프레임, 흰색·노랑 번갈아) + 액션 비트 플래시
+    flashes = [(c, "#ffffff" if k % 2 else "#fff3a0", 2) for k, c in enumerate(CUT_T[1:])] + FLASH_EXTRA
     for st, col, n in flashes:
         f0 = round(st * FPS)
         if f0 <= fi < f0 + n:
             a = int(230 * (1 - (fi - f0) / n))
             frame.alpha_composite(Image.new("RGBA", (ART[2], ART[3]), Image.new("RGB", (1, 1), col).getpixel((0, 0)) + (a,)), (ART[0], ART[1]))
     # 상단 배너: 시작할 때 한 번 슬라이드 인
-    hy = -440 + 440 * ease_back(min(1, t / 0.45), 1.3)
-    frame.alpha_composite(HEAD, (0, int(hy))) if hy > -440 else None
+    hy = -380 + 380 * ease_back(min(1, t / 0.45), 1.3)
+    if hy > -380: frame.alpha_composite(HEAD, (0, int(hy)))
     # 자막 팝
     for a, b, text in SENTS:
         if a <= t < (b if b - a > 0.3 else a + 0.3):
             k = (t - a) / 0.15
             s = 1.0 + 0.12 * math.sin(math.pi * min(1, k)) if k < 1 else 1.0
             img = subtitle(text)
-            paste_scaled(frame, img, W / 2, SUB_Y, s, min(1, 0.4 + k))
+            cy = min(SUB_Y, H - 128 - img.height / 2)          # 세 줄이어도 아래 표시와 안 겹치게
+            paste_scaled(frame, img, W / 2, cy, s, min(1, 0.4 + k))
             break
-    frame.alpha_composite(FOOT, (0, H - 160))
+    frame.alpha_composite(FOOT, (0, H - 120))
     return frame.convert("RGB")
 
 
@@ -345,6 +387,7 @@ def mix_audio(path):
     vpk = np.max(np.abs(voice))
     out = voice / vpk * 0.9 + bus * 0.9 * 0.55
     out = np.tanh(out * 1.05) / np.tanh(1.05)              # 부드러운 리미터
+    out *= 10 ** (-1.5 / 20) / np.max(np.abs(out))         # 피크 -1.5 dBFS
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes())

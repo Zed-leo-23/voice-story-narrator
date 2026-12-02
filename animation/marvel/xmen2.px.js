@@ -128,3 +128,12 @@ L("M17_next", "z", (c) => { STARS(c, LW, LH); FLOOR(c, LW, LH, 98) }, stamp("shi
 
 // ---------------------------------------------------------------- 쇼츠 장면 (90x75 클로즈업)
 for (const n of ["nightcrawler", "stryker", "jean", "magneto"]) scene("t02_" + n, { w: 90, h: 75, bg: "z" }, (c) => { STARS(c, 90, 75); FLOOR(c, 90, 75, 68) }, stamp(n, 20, 19))
+
+// ---------------------------------------------------------------- 쇼츠 액션 v2용 재배치 (기존 캐릭터·소품만, 화면 안에 온전히)
+sprite("nc_still", { base: "nightcrawler", frame: 0 })                 // 연기 없이 서 있는 나이트크롤러
+L("A04_church", "#2a1a30", (c) => { NIGHT(c, LW, LH); FLOOR(c, LW, LH, 98) },
+  stamp("church", 78, 18), stamp("storm", 0, 48), stamp("jean", 30, 48), stamp("nc_still", 140, 48))
+L("A16_storm", "#2a3448", (c) => {
+  c.rect(0, 92, LW, 16, "G"); c.hline(0, 92, LW, "g")
+  for (const x of [104, 124, 168]) { c.poly([x, 92, x + 8, 66, x + 16, 92], "T"); c.rect(x + 7, 92, 2, 3, "J") }
+}, stamp("cloud", 64, 2), stamp("storm", 2, 44), stamp("house_tiny", 146, 72))
