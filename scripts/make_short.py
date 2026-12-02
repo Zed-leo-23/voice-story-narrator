@@ -159,6 +159,8 @@ def main(plan_path):
     for i, sh in enumerate(shots):           # each shot lasts until the next one
         sh[1] = shots[i + 1][0] if i + 1 < len(shots) else duration
     shots[0][0] = 0.0
+    if plan.get("shots_out"):                           # 장면 시간표를 남긴다 (효과음 맞추기·확인용)
+        json.dump(shots, open(os.path.join(rec, plan["shots_out"]), "w", encoding="utf-8"), ensure_ascii=False)
 
     tmp = tempfile.mkdtemp(prefix="short_")
     header = os.path.join(tmp, "header.png")
