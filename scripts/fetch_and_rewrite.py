@@ -16,7 +16,7 @@ import requests
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kst  # noqa: E402
-from news_sources import article_body, fetch_all_candidates, fetch_interest_candidates  # noqa: E402
+from news_sources import INTERESTS, article_body, fetch_all_candidates, fetch_interest_candidates, same_story  # noqa: E402
 from topic_history import append_history, read_history  # noqa: E402
 
 MODEL = "claude-haiku-5-5"
@@ -209,7 +209,9 @@ def rewrite_for_kids(
             f"출처: {article['source']}\n"
             f"뉴스 제목: {article['title']}\n"
             f"뉴스 요약: {article['description']}\n\n"
-            "위 뉴스로 아침 이야기를 써주세요. 둘째 장면에서 출처를 위 이름 그대로 말해주세요."
+            "위 뉴스로 아침 이야기를 써주세요. 둘째 장면에서 출처를 말해주세요."
+            " 출처나 기사가 영어면 출처 이름은 한글로 읽기 쉽게 적고 외국 소식이라고 말해주세요."
+            " 영어 제품 이름은 아이가 아는 한국 이름으로 바꾸세요 (예: 닌자고, 드림즈, 원피스)."
         )
     else:
         user = (
@@ -314,10 +316,25 @@ def build_todays_story(repo_slug: str, github_token: str, narrator: str = NARRAT
     used_links = {h.get("link") for h in history}
 
     used_titles = {re.sub(r"\W", "", h.get("title", ""))[:30] for h in history}
+    news_history = [h for h in history if not str(h.get("link", "")).startswith("script:")]
+    told_titles = [h.get("title", "") for h in news_history[-14:]]
     # 라온이의 관심사(레고, 바다, 놀이) 뉴스가 먼저; 검색이 막힌 날만 예전 과학 뉴스로.
     pool = fetch_interest_candidates() or fetch_all_candidates()
-    candidates = [c for c in pool if c["link"] not in used_links
-                  and re.sub(r"\W", "", c["title"])[:30] not in used_titles] or pool
+    fresh = [c for c in pool if c["link"] not in used_links
+             and re.sub(r"\W", "", c["title"])[:30] not in used_titles
+             and not same_story(c["title"], told_titles)]
+    print(f"{len(pool)} candidates, {len(fresh)} not told before")
+    candidates = fresh or pool
+    # Take turns: today's interest is the one told longest ago (never told comes first).
+    if not todays_requested_category():
+        last_told = {cat: max((i for i, h in enumerate(news_history) if h.get("category") == cat), default=-1)
+                     for cat in INTERESTS}
+        for cat in sorted(last_told, key=last_told.get):
+            in_cat = [c for c in candidates if c.get("category") == cat]
+            if in_cat:
+                print(f"today's interest: {cat} ({len(in_cat)} candidates)")
+                candidates = in_cat
+                break
     if not candidates:
         raise RuntimeError("No science news candidates from any feed")
 

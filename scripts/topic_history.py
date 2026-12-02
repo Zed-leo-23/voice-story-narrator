@@ -11,7 +11,7 @@ import requests
 
 API = "https://api.github.com"
 HISTORY_PATH = "automation_state/topic_history.json"
-KEEP_LAST = 30
+KEEP_LAST = 150  # stories are logged here too; keep enough news to see which interest was told when
 
 
 def _headers(token: str) -> dict:

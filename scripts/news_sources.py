@@ -3,6 +3,7 @@ pool. A feed that's down or malformed is skipped, not fatal -- one bad
 outlet shouldn't cost the whole morning's narration.
 """
 
+import datetime
 import email.utils
 import html
 import re
@@ -126,13 +127,26 @@ def article_body(article: dict, max_chars: int = 1800) -> str:
 
 # 라온이가 좋아하는 세 가지. 매일 아침 뉴스는 이 안에서만 고른다.
 INTERESTS = {
-    "레고": ["레고 닌자고", "레고 드림즈", "레고 원피스", "레고 신제품", "레고랜드"],
-    "바다": ["해양생물 발견", "바다 생물 신종", "고래 돌고래", "해양 환경 보호", "아쿠아리움 새로운"],
-    "놀이": ["키즈카페 오픈", "키즈카페 새로운", "놀이공원 신규 어트랙션", "놀이기구 신규", "테마파크 개장"],
+    "레고": [("레고 닌자고", "ko"), ("레고 드림즈", "ko"), ("레고 원피스", "ko"), ("레고 신제품", "ko"),
+             ("LEGO Ninjago", "en"), ("LEGO DREAMZzz", "en"), ("LEGO One Piece", "en"),
+             ("LEGO new sets", "en"), ("LEGO SMART Brick", "en")],
+    "바다": [("해양생물 발견", "ko"), ("바다 생물 신종", "ko"), ("고래 돌고래", "ko"),
+             ("new deep sea species", "en"), ("marine animal discovery", "en"), ("whale dolphin scientists", "en")],
+    "놀이": [("키즈카페 오픈", "ko"), ("놀이공원 신규 어트랙션", "ko"), ("테마파크 개장", "ko"),
+             ("new theme park ride", "en"), ("LEGOLAND new attraction", "en"), ("new water park ride", "en")],
 }
-BING_RSS = "https://www.bing.com/news/search?q={q}&format=rss&setlang=ko&cc=KR"
-# Never for a child's morning, whatever the picker says.
-_NOT_FOR_KIDS = re.compile(r"사고|사망|숨져|숨진|부상|다쳐|추락|화재|폐사|멸종 위기|망가|오염|실적|주가|매출|영업이익|할인|경품|추첨|선거|의원|논란|소송|구속")
+BING_RSS = {
+    "ko": "https://www.bing.com/news/search?q={q}&format=rss&setlang=ko&cc=KR",
+    "en": "https://www.bing.com/news/search?q={q}&format=rss&setlang=en&cc=US",
+}
+# Never for a child's morning, whatever the picker says: harm, money talk, ads and promotions.
+_NOT_FOR_KIDS = re.compile(
+    r"사고|사망|숨져|숨진|부상|다쳐|추락|화재|폐사|멸종 위기|망가|오염|실적|주가|매출|영업이익|할인|경품|추첨|선거|의원|논란|소송|구속"
+    r"|이벤트|선물|증정|프로모션|사은품|보따리|특가|세일|최저가|예약 판매"
+    r"|\b(deals?|sale|discount|black friday|cyber monday|lowest|coupon|leak(ed|s)?|lawsuit|dies|died|death|injur\w*|accident|crash|killed|stock|earnings)\b",
+    re.I,
+)
+MAX_AGE_DAYS = 120
 
 
 def _real_link(link: str) -> str:
@@ -146,10 +160,11 @@ def fetch_interest_candidates(per_query: int = 6) -> list[dict]:
     and each item carries a short lead). Older items are kept too -- the
     picker prefers recent ones and skips anything already told."""
     pool, seen_links, seen_titles = [], set(), set()
+    oldest = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
     for category, queries in INTERESTS.items():
-        for query in queries:
+        for query, lang in queries:
             try:
-                resp = requests.get(BING_RSS.format(q=urllib.parse.quote(query)), headers=_UA, timeout=20)
+                resp = requests.get(BING_RSS[lang].format(q=urllib.parse.quote(query)), headers=_UA, timeout=20)
                 resp.raise_for_status()
                 root = ET.fromstring(resp.content)
             except Exception as exc:  # noqa: BLE001 -- one failed search just drops that search
@@ -167,9 +182,27 @@ def fetch_interest_candidates(per_query: int = 6) -> list[dict]:
                     date = email.utils.parsedate_to_datetime(item.findtext("pubDate")).date().isoformat()
                 except Exception:  # noqa: BLE001
                     date = ""
+                if (date and date < oldest) or source.lower() in ("youtube", "tiktok", "instagram"):
+                    continue
                 seen_links.add(link)
                 seen_titles.add(key)
-                pool.append({"source": source, "title": title, "category": category, "date": date,
+                pool.append({"source": source, "title": title, "category": category, "date": date, "lang": lang,
                              "description": html.unescape(_clean(item.findtext("description")))[:400], "link": link})
     print(f"collected {len(pool)} interest articles")
     return pool
+
+
+_GENERIC = {"레고", "lego", "새로운", "신제품", "공개", "출시", "new", "sets", "set", "the", "and", "with", "for", "from",
+            "this", "that", "your", "into", "will", "first", "바다", "해양", "놀이", "theme", "park", "ride"}
+
+
+def _words(text: str) -> set[str]:
+    words = {w.lower() for w in re.findall(r"[0-9A-Za-z가-힣]+", text or "")}
+    return {w for w in words if len(w) >= (2 if re.search("[가-힣]", w) else 4) and w not in _GENERIC}
+
+
+def same_story(title: str, told_titles: list[str]) -> bool:
+    """Two or more telling words shared with something told recently means the
+    same event ('레고랜드 크리스마스 선물…' vs '레고랜드 크리스마스 이벤트…')."""
+    mine = _words(title)
+    return any(len(mine & _words(t)) >= 2 for t in told_titles)
