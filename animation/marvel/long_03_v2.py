@@ -19,8 +19,10 @@ import action_03 as A                      # 만화 효과음
 sys.argv = _argv
 
 REC = os.path.join(ROOT, "recordings", "marvel-03")
-OUT = os.path.join(REC, "엉뚱한동화극장_마블 03 캡틴 아메리카 (영상)_v2.1.mp4" if os.environ.get("V21", "1") == "1" else "엉뚱한동화극장_마블 03 캡틴 아메리카 (영상)_v2.mp4")
-V21 = os.environ.get("V21", "1") == "1"
+OUT = os.path.join(REC, {"22": "엉뚱한동화극장_마블 03 캡틴 아메리카 (영상)_v2.2.mp4", "21": "엉뚱한동화극장_마블 03 캡틴 아메리카 (영상)_v2.1.mp4"}.get(
+    os.environ.get("VER", "22"), "엉뚱한동화극장_마블 03 캡틴 아메리카 (영상)_v2.mp4"))
+V22 = os.environ.get("VER", "22") == "22"
+V21 = True
 SPR = os.path.join(HERE, "out", "sprites")
 W, H, FPS, SR, PX = 1920, 1080, 30, 44100, 10
 tl = json.load(open(os.path.join(REC, "timeline.json"), encoding="utf-8"))
@@ -369,6 +371,35 @@ SPECS = [
       sfx=[(0.1, "pop"), (0.75, "clang")]),
 ]
 
+# ---------------------------------------------------------------- V2.2: 길게 끌던 4곳만 컷으로 프레이밍을 바꾼다 (카메라 이동 아님, 컷 안에서는 고정)
+# 컷 번호 → [(바뀌는 문장의 첫머리 또는 None(컷 시작), 배율, 중심 x, 중심 y)]. 배율 1 = 와이드, 1.6~2.4 = 미디엄·반응샷·인서트
+FRAMES = {
+    8:  [(None, 1.6, 104, 62)],                                              # 버키 등장 미디엄
+    9:  [(None, 1.0, 96, 54), ("스티브도 친구처럼", 1.8, 66, 62)],            # 와이드 → 스티브 반응 미디엄
+    12: [(None, 1.0, 96, 54), ("박사는 스티브에게", 1.8, 128, 60)],            # 와이드 → 박사 미디엄
+    13: [(None, 1.8, 128, 60), ("스티브는 이렇게", 1.8, 74, 62)],              # 박사 질문 → 스티브 대답
+    14: [(None, 1.4, 100, 62), ("박사는 고개를", 2.0, 128, 58)],               # 둘 → 끄덕이는 박사
+    29: [(None, 1.0, 96, 54), ("이름하여", 1.8, 98, 44)],                     # 무대 와이드 → 캡틴 미디엄
+    30: [(None, 1.6, 98, 46), ("속으로는", 2.2, 98, 40)],                     # 춤 미디엄 → 답답한 얼굴
+    43: [(None, 1.0, 96, 54), ("하워드 스타크는", 1.8, 146, 62)],              # 와이드 → 상자를 든 하워드
+    44: [(None, 2.4, 120, 82), ("이 방패는", 1.5, 96, 62)],                    # 방패 인서트 → 두 사람 미디엄
+}
+def framing(ci, T):
+    if not V22 or ci not in FRAMES: return None
+    c = CUTS[ci]; cur = None
+    for word, z, cx, cy in FRAMES[ci]:
+        at = c["a"] if word is None else next(x[1] for x in c["s"] if x[3].startswith(word))
+        if T + 1e-6 >= at: cur = (z, cx, cy)
+    return cur
+def frame_big(T, size=(W, H)):
+    small = frame_small(T)
+    ci = max(i for i, c in enumerate(CUTS) if c["a"] <= T + 1e-6); fr = framing(ci, T)
+    if fr and fr[0] != 1.0:
+        z, cx, cy = fr; w, h = 192 / z, 108 / z
+        x0 = min(max(cx - w / 2, 0), 192 - w); y0 = min(max(cy - h / 2, 0), 108 - h)
+        small = small.crop((round(x0), round(y0), round(x0 + w), round(y0 + h)))
+    return small.resize(size, Image.NEAREST)
+
 # ---------------------------------------------------------------- 그리기
 _bg = {}
 AMB = {"bg_title": "stars", "bg_night": "stars", "bg_sky": "stars", "bg_micro": "stars", "bg_next": "stars", "bg_science": "stars",
@@ -424,7 +455,7 @@ def main():
     if "--measure" in sys.argv:                            # 영상 없이 같은 잣대로 미리 재기 (4fps, 480x270)
         prev = None; still = []; ch = []
         for i in range(int(DUR * 4)):
-            T = i / 4; a = np.asarray(frame_small(T).resize((480, 270), Image.BOX).convert("RGB")).astype(int)
+            T = i / 4; a = np.asarray(frame_big(T, (1920, 1080)).resize((480, 270), Image.BOX).convert("RGB")).astype(int)
             if prev is not None: ch.append((np.abs(a - prev).max(axis=2) > 10).mean())
             prev = a
         ch = np.array(ch); low = ch < 0.004; runs = []; st = None
@@ -436,7 +467,7 @@ def main():
         return
     if "--frames" in sys.argv:
         od = os.environ.get("OUTDIR", "."); ts = [float(x) for x in sys.argv[sys.argv.index("--frames") + 1:]]
-        for t in ts: frame_small(t).resize((W, H), Image.NEAREST).convert("RGB").save(os.path.join(od, f"v2_{t}.png"))
+        for t in ts: frame_big(t).convert("RGB").save(os.path.join(od, f"v2_{t}.png"))
         return
     # 자막·라벨: 1·2편 긴 영상과 같은 모양 (make_short 의 long 레이아웃)
     L = make_short.LAYOUTS["long"]
@@ -475,7 +506,7 @@ def main():
                           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", video], stdin=subprocess.PIPE)
     for fi in range(nf):
         T = fi / FPS
-        big = frame_small(T).resize((W, H), Image.NEAREST)
+        big = frame_big(T)
         big.alpha_composite(HEAD)
         for i, s in enumerate(S):
             if s[1] <= T < s[2]: big.alpha_composite(SUBS[i], (0, make_short.LAYOUTS["long"]["SUB_Y"] - 150)); break
