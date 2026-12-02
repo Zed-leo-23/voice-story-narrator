@@ -19,7 +19,8 @@ import action_03 as A                      # 만화 효과음
 sys.argv = _argv
 
 REC = os.path.join(ROOT, "recordings", "marvel-03")
-OUT = os.path.join(REC, "엉뚱한동화극장_마블 03 캡틴 아메리카 (영상)_v2.mp4")
+OUT = os.path.join(REC, "엉뚱한동화극장_마블 03 캡틴 아메리카 (영상)_v2.1.mp4" if os.environ.get("V21", "1") == "1" else "엉뚱한동화극장_마블 03 캡틴 아메리카 (영상)_v2.mp4")
+V21 = os.environ.get("V21", "1") == "1"
 SPR = os.path.join(HERE, "out", "sprites")
 W, H, FPS, SR, PX = 1920, 1080, 30, 44100, 10
 tl = json.load(open(os.path.join(REC, "timeline.json"), encoding="utf-8"))
@@ -73,8 +74,14 @@ COL = {"k": "#1b1630", "w": "#f4f0ff", "W": "#c9c3dc", "y": "#f4c430", "f": "#ff
        "x": "#b8864a", "X": "#8a6030", "a": "#ff9ec4", "m": "#c0283c", "o": "#ff7b2e", "s": "#f2c79a", "z": "#141024", "t": "#3c7a3c"}
 def C(k): return COL.get(k, k)
 
-def stamp(cv, name, x, y, flip=False, rot=0):
+_big = {}
+def stamp(cv, name, x, y, flip=False, rot=0, live=None):
     im = img(name)
+    if V21 and im.size == (50, 50):                     # V2.1: 인물을 1.2배로 (발은 같은 자리)
+        if name not in _big: _big[name] = im.resize((60, 60), Image.NEAREST)
+        im = _big[name]; x -= 5; y -= 10
+        if live is not None:                             # 숨쉬기 1~2px + 좌우로 살짝
+            T, ph = live; y += round(math.sin(T * 2 * math.pi * 0.9 + ph) * 1.2); x += round(math.sin(T * 2 * math.pi * 0.35 + ph * 1.7) * 1.4)
     if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
     if rot: im = im.rotate(rot, expand=True)
     cv.alpha_composite(im, (int(round(x)), int(round(y))))
@@ -98,7 +105,7 @@ def actor(cv, T, k, keys):
         elif kind == "lie": stamp(cv, who, x, y + 12, flip, 90 if not flip else -90); return
         else: name = who
     else: name = pose
-    stamp(cv, name, x, y, flip)
+    stamp(cv, name, x, y, flip, live=(T, (hash(name) % 7) * 0.9 + keys[0][1] * 0.05))
 
 # ---------------------------------------------------------------- 소품·효과 (모두 그 자리에서만 그린다: 화면 플래시 없음)
 def burst(d, x, y, r, col="f"):
@@ -364,11 +371,44 @@ SPECS = [
 
 # ---------------------------------------------------------------- 그리기
 _bg = {}
+AMB = {"bg_title": "stars", "bg_night": "stars", "bg_sky": "stars", "bg_micro": "stars", "bg_next": "stars", "bg_science": "stars",
+       "bg_city": "city", "bg_street": "city", "bg_modern": "city", "bg_lab": "lab", "bg_base": "lab", "bg_cells": "lab", "bg_bomber": "lab",
+       "bg_office": "dust", "bg_cinema": "dust", "bg_stage": "dust", "bg_tent": "dust", "bg_radio": "lab", "bg_airfield": "stars",
+       "bg_field": "day", "bg_spring": "day", "bg_train": "snow", "bg_icesea": "snow", "bg_winter": "snow", "bg_frog": "snow"}
+def ambient(cv, d, bg, T):
+    """V2.1: 배경이 늘 조금씩 살아 있게 (별 반짝임·먼지·불빛·새·구름·눈)."""
+    kind = AMB.get(bg, "dust")
+    if kind in ("stars",):
+        for j in range(30):
+            x, y = (j * 53 + 11) % 192, (j * 29 + 5) % 70
+            if (int(T * 3 + j * 1.7)) % 4 == 0: twinkle(d, x, y, "w" if j % 2 else "f")
+            else: d.point((x, y), fill=C("e"))
+        for j in range(3):                                   # 높이 흘러가는 구름 띠
+            x = ((j * 80 + T * 6) % 260) - 40; d.ellipse((x, 6 + j * 7, x + 34, 12 + j * 7), fill=C("K"))
+    if kind in ("city", "day"):
+        for j in range(4):                                   # 날아가는 새
+            x = ((j * 61 + T * (14 + j * 3)) % 230) - 20; y = 10 + j * 6 + round(math.sin(T * 3 + j) * 2); w = 2 if int(T * 6 + j) % 2 else 1
+            d.line((x - 3, y - w, x, y), fill=C("k")); d.line((x, y, x + 3, y - w), fill=C("k"))
+        for j in range(3):
+            x = ((j * 90 + T * 4) % 280) - 50; d.ellipse((x, 4 + j * 5, x + 40, 12 + j * 5), fill=C("w" if kind == "day" else "K"))
+    if kind in ("lab", "dust", "city"):
+        for j in range(26):                                  # 떠다니는 먼지·불티
+            x = (j * 37 + math.sin(T * 0.7 + j) * 6) % 192; y = (j * 23 - T * (4 + j % 4)) % 96
+            d.rectangle((x, y, x + 1, y + 1), fill=C("V" if kind == "lab" else "W"))
+    if kind == "lab":
+        for j in range(8): d.rectangle((6 + j * 23, 22, 11 + j * 23, 25), fill=C("g" if (int(T * 2) + j) % 3 else "r"))
+    if kind == "snow":
+        for j in range(50): d.rectangle(((j * 37 + T * (5 + j % 4) * 4) % 192, (j * 23 + T * 20) % 108, (j * 37 + T * (5 + j % 4) * 4) % 192 + (j % 2), (j * 23 + T * 20) % 108), fill=C("w"))
+    if kind == "day":
+        for j in range(16):
+            x = (j * 41 + T * 8) % 192; y = 80 + (j * 7) % 14; d.point((x, y + round(math.sin(T * 4 + j))), fill=C("G"))
+
 def frame_small(T):
     ci = max(i for i, c in enumerate(CUTS) if c["a"] <= T + 1e-6); c = CUTS[ci]; sp = SPECS[ci]
     k = (T - c["a"]) / (c["b"] - c["a"])
     if sp["bg"] not in _bg: _bg[sp["bg"]] = img(sp["bg"])
     cv = _bg[sp["bg"]].copy(); d = ImageDraw.Draw(cv)
+    if V21: ambient(cv, d, sp["bg"], T)
     for e in sp["fx"]:
         if e[0] in ("prop",) or e[0] in ("clouds",): fx(cv, d, T, k, e, c["a"], c["b"])
     for keys in sp["a"]: actor(cv, T, k, keys)
@@ -380,6 +420,19 @@ def main():
     assert len(SPECS) == len(CUTS), (len(SPECS), len(CUTS))
     if "--list" in sys.argv:
         for i, c in enumerate(CUTS): print(i, round(c["a"], 2), round(c["b"] - c["a"], 2), SPECS[i]["bg"], " | ".join(s[3][:24] for s in c["s"]))
+        return
+    if "--measure" in sys.argv:                            # 영상 없이 같은 잣대로 미리 재기 (4fps, 480x270)
+        prev = None; still = []; ch = []
+        for i in range(int(DUR * 4)):
+            T = i / 4; a = np.asarray(frame_small(T).resize((480, 270), Image.BOX).convert("RGB")).astype(int)
+            if prev is not None: ch.append((np.abs(a - prev).max(axis=2) > 10).mean())
+            prev = a
+        ch = np.array(ch); low = ch < 0.004; runs = []; st = None
+        for i, v in enumerate(low):
+            if v and st is None: st = i
+            if (not v or i == len(low) - 1) and st is not None: runs.append(((st + 1) / 4, (i - st + (1 if v else 0)) / 4)); st = None
+        long_ = [r for r in runs if r[1] >= 2]; win = np.convolve(ch, np.ones(20) / 20, "valid")
+        print("still>=2s:", len(long_), "total still s:", round(low.sum() / 4, 1), "5s windows <0.002:", int((win < 0.002).sum()), "worst:", sorted(long_, key=lambda r: -r[1])[:5])
         return
     if "--frames" in sys.argv:
         od = os.environ.get("OUTDIR", "."); ts = [float(x) for x in sys.argv[sys.argv.index("--frames") + 1:]]
