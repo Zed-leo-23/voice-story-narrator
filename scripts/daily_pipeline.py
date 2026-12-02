@@ -246,6 +246,13 @@ def release_tag(kind: str, today_iso: str) -> str:
     return f"story-{os.path.splitext(named)[0]}" if named else f"story-{today_iso}"
 
 
+def story_language(text: str) -> str:
+    """English when the script is mostly Latin letters (an English edition), else Korean."""
+    hangul = len(re.findall(r"[가-힣]", text))
+    latin = len(re.findall(r"[A-Za-z]", text))
+    return "English" if latin > 3 * hangul else "Korean"
+
+
 def story_label() -> str | None:
     named = os.environ.get("STORY_SCRIPT", "").strip()
     if not named:
@@ -409,7 +416,7 @@ def run_once(
         "--voices", json.dumps(table, ensure_ascii=False),
         "--default_voice", voice,
         "--aliases", json.dumps(aliases, ensure_ascii=False),
-        "--language", "Korean",
+        "--language", story_language(story_text),
         "--outdir", outdir,
         # Keep the recording's own pace: changing it made the clone sound
         # less like the real person.

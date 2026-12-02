@@ -69,7 +69,8 @@ _SENT = re.compile(r"(?<=[.!?…])\s+")
 
 
 def _bare(text: str) -> str:
-    return re.sub(r"[^\w]", "", text or "")
+    # Lower case so an English line's check ignores capitals ("Tiger" heard as "tiger").
+    return re.sub(r"[^\w]", "", text or "").lower()
 
 
 def match_hint(heard: str, hint: str, threshold: float = 0.9) -> tuple[str | None, float]:
@@ -435,7 +436,9 @@ def main() -> None:
         """A line in pieces of whole sentences (about chunk_seconds each),
         each made and checked on its own, joined by a short pause."""
         out: list[np.ndarray] = []
-        for k, piece in enumerate(pieces_of(text, float(voices[name][2]["chunk_seconds"]))):
+        # English is read at about 14 letters a second, Korean at about 5 syllables.
+        rate = 14.0 if args.language.lower().startswith("en") else 5.0
+        for k, piece in enumerate(pieces_of(text, float(voices[name][2]["chunk_seconds"]), rate=rate)):
             wav = speak_piece(name, piece)
             fade = min(len(wav) // 4, int(0.01 * model.sampling_rate))
             if fade:
