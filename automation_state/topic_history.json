@@ -2,13 +2,6 @@
   {
     "date": "2026-11-29",
     "source": "보내준 스크립트",
-    "title": "무 한 개와 소 한 마리 이야기",
-    "link": "script:2026-11-29",
-    "topic": "무 한 개와 소 한 마리"
-  },
-  {
-    "date": "2026-11-29",
-    "source": "보내준 스크립트",
     "title": "딱! 개암 소리에 놀란 도깨비들 이야기",
     "link": "script:2026-11-29",
     "topic": "딱! 개암 소리에 놀란 도깨비들"
@@ -211,5 +204,12 @@
     "title": "The Dried Persimmon Scarier Than a Tiger 이야기",
     "link": "script:2026-12-02",
     "topic": "The Dried Persimmon Scarier Than a Tiger"
+  },
+  {
+    "date": "2026-12-02",
+    "source": "보내준 스크립트",
+    "title": "마블 쇼츠 3 캡틴 아메리카 이야기",
+    "link": "script:2026-12-02",
+    "topic": "마블 쇼츠 3 캡틴 아메리카"
   }
 ]
