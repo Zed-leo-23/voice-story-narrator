@@ -24,6 +24,7 @@ L3.V21 = True; L3.V22 = False
 
 ENGINE_VERSION = "4.0"
 FPS, SR = 30, 44100
+MOUTH = {"hlk": (29, 21, 8), "thn": (31, 22, 7), "hbk": (31, 22, 6), "rkt": (23, 28, 4), "grt": (23, 16, 4)}   # 큰 틀·특별한 인물의 입 위치 (x, y, 폭)
 SAFE_TOP, SAFE_BOTTOM = 290, 1500          # 쇼츠 세이프존 (유튜브 채널 그리드 3:4 크롭 = y 240~1680)
 CROP34 = (240, 1680)
 FONTS = os.path.join(ROOT, "animation", "fonts")
@@ -73,6 +74,9 @@ class Episode:
         self.cuts = cuts(self) if callable(cuts) else make_cuts(self.S, self.dur, group=group)
         self.specs = specs; self.preview = False
         self._rms = None
+        self.sway = True        # False: 인물 숨쉬기·좌우 흔들림 없음 (5편부터)
+        self.logo = False       # True: 긴 영상 오른쪽 위에 '엉뚱한 동화극장' 로고 고정
+        self.rev = ""           # 에피소드별 그림 규칙이 바뀌면 바꿔서 캐시를 새로 만든다
 
     # ---- 크기
     def size(self):
@@ -127,7 +131,8 @@ class Episode:
             elif kind == "run": name = ("cap_run1" if int(T * 8) % 2 else "cap_run2") if moving else "cap_stand"; flip = flip or (moving and x1 < x0)
             elif kind == "tum": name = who; rot = [90, 180, 270, 0][int(T * 10) % 4]
             elif kind == "lie": name = who; rot = 90 if not flip else -90; y += 12
-            elif kind == "fly": name = who; y += round(math.sin(T * 5) * 2)
+            elif kind == "fly": name = who; y += 0 if not self.sway else round(math.sin(T * 5) * 2)
+            elif kind in ("dust1", "dust2", "dust3"): name = who        # 사라지는 단계 (정지 단계 3개)
             else: name = who
         else: name = pose
         ph = (hash(name) % 7) * 0.9 + keys[0][1] * 0.05
@@ -135,9 +140,11 @@ class Episode:
         bx, by = x, y
         if w0 == 50 and h0 == 50: bx, by = x - 5, y - 10; sc = 1.2
         else: sc = 1.0
-        if not rot:
+        if not rot and self.sway:
             by += round(math.sin(T * 2 * math.pi * 0.9 + ph) * 1.2); bx += round(math.sin(T * 2 * math.pi * 0.35 + ph * 1.7) * 1.4)
-        L3.stamp(cv, name, x, y, flip, rot, live=(T, ph) if not rot else None)
+        if ":" in pose and pose.split(":")[0].startswith("dust"):
+            self.dust(cv, d, name, x, y, flip, int(pose.split(":")[0][-1]), T); return
+        L3.stamp(cv, name, x, y, flip, rot, live=(T, ph) if (not rot and self.sway) else None)
         if rot: return
         a = (np.asarray(L3._big.get(name, im)).astype(int)[..., 3] > 0) if sc != 1 else (np.asarray(im)[..., 3] > 0)
         ys, xs = np.nonzero(a)
@@ -147,12 +154,27 @@ class Episode:
         # 입모양 (말하는 자세, 또는 "~")
         if (talk or name.endswith("_t")) and self.mouth(T) > 0:
             lvl = self.mouth(T)
-            if name.startswith("hlk"): mx, my, mw = 29, 21, 8
+            mt = next((v for k_, v in MOUTH.items() if name.startswith(k_)), None)
+            if mt: mx, my, mw = mt
             else: mx, my, mw = 23 * sc, 19.5 * sc, 4
             mx = (a.shape[1] - mx - mw) if flip else mx
             ax, ay = round(bx + mx), round(by + my)
             if lvl == 1: d.rectangle((ax, ay, ax + mw - 1, ay + 1), fill=L3.C("k"))
             else: d.rectangle((ax, ay - 1, ax + mw - 1, ay + 2), fill=L3.C("k")); d.rectangle((ax + 1, ay + 1, ax + mw - 2, ay + 2), fill=L3.C("R"))
+
+    def dust(self, cv, d, name, x, y, flip, stage, T):
+        """반짝이 가루가 되어 사라지는 단계: 1=조금 흐려지고 가루, 2=반쯤, 3=가루만. 단계마다 정지 그림(모양이 이어서 변하지 않음)."""
+        im = L3.img(name)
+        if im.size == (50, 50): im = im.resize((60, 60), Image.NEAREST); x -= 5; y -= 10
+        if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        a = np.asarray(im).copy(); keep = {1: 0.75, 2: 0.4, 3: 0.0}[stage]
+        h = a.shape[0]; cut = int(h * (1 - keep))                    # 위에서부터 사라짐 (단계마다 고정)
+        a[:cut, :, 3] = 0; a[cut:, :, 3] = (a[cut:, :, 3] * (0.85 if stage == 1 else 0.6)).astype(np.uint8)
+        cv.alpha_composite(Image.fromarray(a), (int(round(x)), int(round(y))))
+        w = a.shape[1]
+        for j in range(18 + stage * 6):                               # 위로 날아가는 반짝이 (모양은 그대로, 위치만 천천히)
+            px = x + (j * 7) % w + ((T * 6 + j * 3) % 10); py = y + cut - ((T * 10 + j * 5) % (cut + 12)) + 4
+            d.point((round(px), round(py)), fill=L3.C("f" if j % 3 else "o"))
 
     # ---- 한 프레임 (출력 크기)
     def framing(self, ci, T):
@@ -178,6 +200,7 @@ class Episode:
             make_short.W, make_short.H, make_short.SUB_SIZE, make_short.SUB_BOX = L["W"], L["H"], L["SUB_SIZE"], L["SUB_BOX"]
             tmp = tempfile.mkdtemp(); p = os.path.join(tmp, "h.png"); make_short.header_png({"layout": "long", "footer": self.label}, p)
             self._ov["head"] = Image.open(p).convert("RGBA")
+            if self.logo: self._ov["head"].alpha_composite(logo_badge(), (1920 - logo_badge().width - 36, 26))
             for i, x in enumerate(self.S):
                 q = os.path.join(tmp, f"s{i}.png"); make_short.subtitle_png(x[3], q); self._ov["subs"][i] = Image.open(q).convert("RGBA")
             if s != 1:
@@ -255,7 +278,7 @@ class Episode:
     def cut_key(self, ci):
         c = self.cuts[ci]
         blob = json.dumps([ENGINE_VERSION, self.layout, self.preview, round(c["a"], 3), round(c["b"], 3), [x[3] for x in c["s"]], repr(self.specs[ci]),
-                           repr(self.frames.get(ci)), self.title, self.label, self.keywords], ensure_ascii=False)
+                           repr(self.frames.get(ci)), self.title, self.label, self.keywords] + ([self.rev, self.sway, self.logo] if self.rev else []), ensure_ascii=False)
         return hashlib.sha1(blob.encode()).hexdigest()[:16]
     def seg_path(self, ci):
         d = os.path.join(self.rec, ".segcache", f"{self.layout}{'_pv' if self.preview else ''}"); os.makedirs(d, exist_ok=True)
@@ -328,6 +351,17 @@ class Episode:
         return {"still>=2s": len([r for r in runs if r[1] >= 2]), "still_total_s": round(low.sum() / 4, 1), "low_5s_windows": int((win < 0.002).sum()),
                 "cuts": len(self.cuts), "cut_avg": round(sum(L) / len(L), 2), "cut_max": round(max(L), 2), "cuts_over_15s": sum(1 for x in L if x > 15),
                 "overlap_frames": len(overl), "overlap_examples": overl[:6]}
+
+def logo_badge(scale=1.0):
+    """'엉뚱한 동화극장' 로고 배지 (보라 띠 + 노란 테두리 + 별)."""
+    f = F(round(50 * scale)); txt = "엉뚱한 동화극장"; tw = f.getlength(txt); w, h = int(tw + 150 * scale), round(78 * scale)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((2, 2, w - 3, h - 3), radius=h // 2 - 3, fill="#3B1C7A", outline="#FFE033", width=max(2, round(5 * scale)))
+    for cx in (h / 2 + 1, w - h / 2 - 1):
+        pts = [(cx + (22 * scale if k % 2 == 0 else 9 * scale) * math.sin(k * math.pi / 5), h / 2 - (22 * scale if k % 2 == 0 else 9 * scale) * math.cos(k * math.pi / 5)) for k in range(10)]
+        d.polygon(pts, fill="#FFE033")
+    d.text((w / 2, h / 2 + 2), txt, font=f, fill="#FFFFFF", stroke_width=max(2, round(4 * scale)), stroke_fill="#1a0a3d", anchor="mm")
+    return im
 
 def still_from_video(path):
     """사용자와 같은 방법: ffmpeg fps=4, 480x270 으로 줄여 연속 프레임 변화."""
