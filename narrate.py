@@ -340,6 +340,49 @@ def main() -> None:
             return 0.0
         return float(np.percentile(np.sqrt(np.mean(arr[: n * frame].reshape(n, frame) ** 2, axis=1)), 90))
 
+    # Shouts: a sudden loud word ("그래!", "됐다!", a villain's yell) hurts the
+    # ears next to the even narration. Measured over 50+ finished stories, the
+    # loudest 0.2 s of normal speech sits at most ~7 dB above the common level
+    # (target_level); the painful ones were +8.5 to +17 dB. A piece louder than
+    # SHOUT_RETRY_DB is made again, and whatever is still above SHOUT_CAP_DB
+    # after the retries is turned down smoothly to that level.
+    SHOUT_RETRY_DB, SHOUT_CAP_DB = 8.5, 7.5
+
+    def loud_windows(arr: np.ndarray, sr: int, win: float = 0.2, hop: float = 0.01) -> np.ndarray:
+        w, h = int(win * sr), int(hop * sr)
+        n = max(0, (len(arr) - w) // h + 1)
+        if n == 0:
+            return np.zeros(0, dtype=np.float32)
+        sq = np.concatenate([[0.0], np.cumsum(arr.astype(np.float64) ** 2)])
+        idx = np.arange(n) * h
+        return np.sqrt((sq[idx + w] - sq[idx]) / w).astype(np.float32)
+
+    def shout_db(arr: np.ndarray) -> float:
+        """How far the loudest 0.2 s rises above the piece's own level (dB)."""
+        lv = level(arr)
+        env = loud_windows(arr, model.sampling_rate)
+        if lv <= 1e-5 or len(env) == 0:
+            return 0.0
+        return float(20 * np.log10(env.max() / lv + 1e-9))
+
+    def tame_shouts(name: str, wav: np.ndarray) -> np.ndarray:
+        """Turn down only the parts louder than SHOUT_CAP_DB above target_level,
+        with a smooth gain (no clicks), leaving the rest of the piece untouched."""
+        sr = model.sampling_rate
+        cap = target_level * 10 ** (SHOUT_CAP_DB / 20)
+        env = loud_windows(wav, sr)
+        if len(env) == 0 or env.max() <= cap:
+            return wav
+        g = np.minimum(1.0, cap / np.maximum(env, 1e-9))
+        k = 20  # hold the lowest gain over 0.2 s, then ease it over 0.1 s
+        g = np.lib.stride_tricks.sliding_window_view(np.pad(g, (k // 2, k - k // 2 - 1), mode="edge"), k).min(axis=1)
+        g = np.convolve(np.pad(g, (5, 4), mode="edge"), np.ones(10) / 10, mode="valid")
+        h = int(0.01 * sr)
+        t = np.arange(len(g)) * h + int(0.1 * sr)
+        gain = np.interp(np.arange(len(wav)), t, g).astype(wav.dtype)
+        logging.info("  %s: turned down a shout by %.1f dB", name, -20 * np.log10(float(g.min())))
+        return wav * gain
+
     def judge(name: str, text: str, wav) -> dict | None:
         """Listen to a made line. Flags: a stray word at its start/end (a
         sample's leftover "습니다"), stray syllables inside it (a fragment
@@ -356,9 +399,11 @@ def main() -> None:
              "quiet": len(levels.get(name, [])) >= 2 and level(wav) < 0.35 * float(np.median(levels[name]))}
         arr = wav.squeeze().detach().cpu().float().numpy() if torch.is_tensor(wav) else wav
         r["squeal"] = len(squeal_spans(arr, model.sampling_rate))
-        r["bad"] = lead >= 1 or trail >= 1 or r["extra"] >= 3 or r["cover"] < 0.6 or r["quiet"] or r["squeal"] > 0
+        r["shout"] = shout_db(arr) > SHOUT_RETRY_DB
+        r["bad"] = (lead >= 1 or trail >= 1 or r["extra"] >= 3 or r["cover"] < 0.6 or r["quiet"] or r["squeal"] > 0
+                    or r["shout"])
         r["score"] = (lead + trail + r["extra"] + (20 if r["cover"] < 0.6 else 0) + (20 if r["quiet"] else 0)
-                      + 15 * r["squeal"])
+                      + 15 * r["squeal"] + (10 if r["shout"] else 0))
         return r
 
     def speak_piece(name: str, text: str) -> np.ndarray:
@@ -382,7 +427,8 @@ def main() -> None:
                 stats["flagged"] += 1
             logging.info("  %s: retry %d -- stray before %d / after %d / inside %d syllables, heard %.0f%%%s",
                          name, attempt + 1, r["lead"], r["trail"], r["extra"], 100 * r["cover"],
-                         (", whispered" if r["quiet"] else "") + (", whistle" if r["squeal"] else ""))
+                         (", whispered" if r["quiet"] else "") + (", whistle" if r["squeal"] else "")
+                         + (", shout" if r["shout"] else ""))
         wav = best.squeeze().detach().cpu().float().numpy()
         if best_r is None:
             return even_out(name, wav)
@@ -429,7 +475,7 @@ def main() -> None:
         levels.setdefault(name, []).append(lv)
         if lv <= 1e-5:
             return wav
-        wav = wav * min(15.0, max(0.25, target_level / lv))
+        wav = tame_shouts(name, wav * min(15.0, max(0.25, target_level / lv)))
         peak = float(np.abs(wav).max())
         return wav * (0.97 / peak) if peak > 0.97 else wav
 
