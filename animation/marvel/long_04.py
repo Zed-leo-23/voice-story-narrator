@@ -135,7 +135,7 @@ SPECS = [
  # 14장면 뉴욕 대결전
  dict(bg="bg_nyc", a=[[(0, 0, G, "cap_stand")], [(0.15, 46, G, "irn_s")], [(0.3, 92, G, "thr_s")], [(0.45, 138, G, "wid_s")]], fx=[("pow", 0.15, 70, 92, "W"), ("pow", 0.3, 116, 92, "W"), ("pow", 0.45, 162, 92, "W")], sfx=[(0.15, "pop"), (0.3, "pop"), (0.45, "pop")]),
  dict(bg="bg_nyc", a=[[(0, 0, G, "cap_stand"), (0.3, 0, G, "cap_hero")], [(0, 46, G, "irn_s")], [(0, 92, G, "thr_s")], [(0, 138, G, "wid_s"), (0.5, 138, G, "wid_u")]], fx=[("tw", 0.3, 16, 34), ("tw", 0.7, 150, 34)], sfx=[(0.3, "ting")]),
- dict(bg="bg_nyc", a=[[(0, 40, 4, "hwk_s"), (0.4, 40, 4, "hwk_u")], [(0.2, 120, 10, "fly:irn_fly"), (1, 170, 0, "fly:irn_fly")]], fx=[("proj", 0.45, 0.7, 70, 30, 150, 20, "ray", 0), ("prop", 0.2, 1, "jetflame", 130, 50)], sfx=[(0.45, "pew")]),
+ dict(bg="bg_nyc", a=[[(0, 40, 4, "hwk_s"), (0.4, 40, 4, "hwk_u")], [(0.2, 120, 10, "fly:irn_fly"), (1, 130, 0, "fly:irn_fly")]], fx=[("proj", 0.45, 0.7, 70, 30, 150, 20, "ray", 0), ("prop", 0.2, 1, "jetflame", 130, 50)], sfx=[(0.45, "pew")]),
  dict(bg="bg_nyc", a=[[(0, 20, G, "thr_u")], [(0, 120, G, "wid_s!"), (0.5, 120, G, "wid_u!")]], fx=[("prop", 0.2, 1, "bolt", 32, 30, 0), ("prop", 0.2, 1, "portal", 150, 14, 18)], sfx=[(0.2, "power")]),
  dict(bg="bg_nyc", a=[[(0, 20, G, "cap_t~"), (0.5, 20, G, "cap_s")], [(0, 100, HY, "hlk_s!"), (0.75, 100, HY, "hlk_t!")]], fx=[("bubble", 0.3, 0.7, 10, 20, "SMASH OK!")], sfx=[(0.75, "pop")]),
  dict(bg="bg_nycsky", a=[[(0, 20, HY, "hlk_t~"), (0.5, 20, HY, "hlk_u~")]], fx=[("prop", 0, 0.6, "whale", 90, 30, 0), ("pow", 0.6, 100, 34, "f"), ("stars", 0.65, 1, 120, 30)], sfx=[(0.6, "bonk")]),
