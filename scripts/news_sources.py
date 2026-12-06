@@ -125,28 +125,46 @@ def article_body(article: dict, max_chars: int = 1800) -> str:
     return " ".join(paras)[:max_chars]
 
 
-# 라온이가 좋아하는 세 가지. 매일 아침 뉴스는 이 안에서만 고른다.
+# 라온이의 관심사. 매일 아침 뉴스는 이 안에서만 고른다.
+# 판매·행사 소식보다 실제로 새로 알아낸 사실(발견)이 중심: 바다 생물 발견과
+# 지금 화제인 과학 발견이 레고·놀이보다 두 배 자주 나온다 (CATEGORY_WEIGHT).
 INTERESTS = {
-    "레고": [("레고 닌자고", "ko"), ("레고 드림즈", "ko"), ("레고 원피스", "ko"), ("레고 신제품", "ko"),
+    "바다": [("해양생물 발견", "ko"), ("바다 생물 신종", "ko"), ("심해 생물 발견", "ko"), ("고래 연구 밝혀", "ko"),
+             ("new deep sea species", "en"), ("marine animal discovery", "en"),
+             ("scientists discover ocean creature", "en"), ("whale dolphin study finds", "en")],
+    "발견": [("과학자들 새로운 발견", "ko"), ("신종 발견", "ko"), ("공룡 화석 발견", "ko"), ("우주 새로운 발견", "ko"),
+             ("scientists discover", "en"), ("new species discovered", "en"), ("dinosaur fossil discovery", "en"),
+             ("NASA discovery", "en"), ("animal study surprising finding", "en")],
+    "레고": [("레고 닌자고", "ko"), ("레고 기네스 기록", "ko"), ("레고 거대 작품", "ko"),
              ("LEGO Ninjago", "en"), ("LEGO DREAMZzz", "en"), ("LEGO One Piece", "en"),
-             ("LEGO new sets", "en"), ("LEGO SMART Brick", "en")],
-    "바다": [("해양생물 발견", "ko"), ("바다 생물 신종", "ko"), ("고래 돌고래", "ko"),
-             ("new deep sea species", "en"), ("marine animal discovery", "en"), ("whale dolphin scientists", "en")],
-    "놀이": [("키즈카페 오픈", "ko"), ("놀이공원 신규 어트랙션", "ko"), ("테마파크 개장", "ko"),
-             ("new theme park ride", "en"), ("LEGOLAND new attraction", "en"), ("new water park ride", "en")],
+             ("LEGO world record", "en"), ("largest LEGO build", "en"), ("LEGO science engineering", "en")],
+    "놀이": [("세계 최초 놀이기구", "ko"), ("놀이공원 신규 어트랙션", "ko"), ("키즈카페 새로운", "ko"),
+             ("world record roller coaster", "en"), ("new theme park ride technology", "en"), ("LEGOLAND new attraction", "en")],
 }
+CATEGORY_WEIGHT = {"바다": 2, "발견": 2, "레고": 1, "놀이": 1}
+# Outlets that report actual research findings, read straight from their feeds.
+DISCOVERY_FEEDS = [
+    ("바다", "사이언스데일리", "https://www.sciencedaily.com/rss/plants_animals/marine_biology.xml"),
+    ("발견", "사이언스데일리", "https://www.sciencedaily.com/rss/plants_animals.xml"),
+    ("발견", "사이언스데일리", "https://www.sciencedaily.com/rss/fossils_ruins.xml"),
+    ("발견", "사이언스데일리", "https://www.sciencedaily.com/rss/space_time.xml"),
+    ("발견", "사이언스데일리", "https://www.sciencedaily.com/rss/strange_offbeat.xml"),
+    ("발견", "라이브 사이언스", "https://www.livescience.com/feeds/all"),
+]
 BING_RSS = {
     "ko": "https://www.bing.com/news/search?q={q}&format=rss&setlang=ko&cc=KR",
     "en": "https://www.bing.com/news/search?q={q}&format=rss&setlang=en&cc=US",
 }
 # Never for a child's morning, whatever the picker says: harm, money talk, ads and promotions.
 _NOT_FOR_KIDS = re.compile(
-    r"사고|사망|숨져|숨진|부상|다쳐|추락|화재|폐사|멸종 위기|망가|오염|실적|주가|매출|영업이익|할인|경품|추첨|선거|의원|논란|소송|구속"
-    r"|이벤트|선물|증정|프로모션|사은품|보따리|특가|세일|최저가|예약 판매"
-    r"|\b(deals?|sale|discount|black friday|cyber monday|lowest|coupon|leak(ed|s)?|lawsuit|dies|died|death|injur\w*|accident|crash|killed|stock|earnings)\b",
+    r"사고|사망|숨져|숨진|사체|죽은|부상|다쳐|추락|화재|폐사|멸종 위기|망가|오염|실적|주가|매출|영업이익|할인|경품|추첨|선거|의원|논란|소송|구속"
+    r"|이벤트|선물|증정|프로모션|사은품|보따리|특가|세일|최저가|예약 판매|사전 예약|판매 시작|구매|가격"
+    r"|\b(deals?|sale|discount|price[sd]?|pre-?orders?|buy|shopping|black friday|cyber monday|lowest|coupon|leak(ed|s)?|lawsuit|dies|died|death|dead|carcass|injur\w*|accident|crash|killed|stock|earnings)\b",
     re.I,
 )
 MAX_AGE_DAYS = 120
+# A discovery is news while it is fresh; LEGO and rides change more slowly.
+MAX_AGE = {"발견": 30, "바다": 45}
 
 
 def _real_link(link: str) -> str:
@@ -160,8 +178,9 @@ def fetch_interest_candidates(per_query: int = 6) -> list[dict]:
     and each item carries a short lead). Older items are kept too -- the
     picker prefers recent ones and skips anything already told."""
     pool, seen_links, seen_titles = [], set(), set()
-    oldest = (datetime.date.today() - datetime.timedelta(days=MAX_AGE_DAYS)).isoformat()
+    today = datetime.date.today()
     for category, queries in INTERESTS.items():
+        oldest = (today - datetime.timedelta(days=MAX_AGE.get(category, MAX_AGE_DAYS))).isoformat()
         for query, lang in queries:
             try:
                 resp = requests.get(BING_RSS[lang].format(q=urllib.parse.quote(query)), headers=_UA, timeout=20)
@@ -188,12 +207,50 @@ def fetch_interest_candidates(per_query: int = 6) -> list[dict]:
                 seen_titles.add(key)
                 pool.append({"source": source, "title": title, "category": category, "date": date, "lang": lang,
                              "description": html.unescape(_clean(item.findtext("description")))[:400], "link": link})
+    for category, source, url in DISCOVERY_FEEDS:
+        oldest = (today - datetime.timedelta(days=MAX_AGE.get(category, MAX_AGE_DAYS))).isoformat()
+        try:
+            resp = requests.get(url, headers=_UA, timeout=20)
+            resp.raise_for_status()
+            items = list(ET.fromstring(resp.content).iter("item"))[:12]
+        except Exception as exc:  # noqa: BLE001
+            print(f"skipping feed {url}: {exc}")
+            continue
+        for item in items:
+            title = html.unescape(_clean(item.findtext("title")))
+            link = (item.findtext("link") or "").strip()
+            key = re.sub(r"\W", "", title)[:30]
+            if not title or not link or link in seen_links or key in seen_titles or _NOT_FOR_KIDS.search(title):
+                continue
+            try:
+                date = email.utils.parsedate_to_datetime(item.findtext("pubDate")).date().isoformat()
+            except Exception:  # noqa: BLE001
+                date = ""
+            if date and date < oldest:
+                continue
+            seen_links.add(link)
+            seen_titles.add(key)
+            pool.append({"source": source, "title": title, "category": category, "date": date, "lang": "en",
+                         "description": html.unescape(_clean(item.findtext("description")))[:400], "link": link})
+    mark_buzz(pool)
     print(f"collected {len(pool)} interest articles")
     return pool
 
 
+def mark_buzz(pool: list[dict]) -> None:
+    """How many other outlets report the same thing: a finding many outlets
+    are writing about right now is the one people are talking about."""
+    words = [_words(c["title"]) for c in pool]
+    for i, c in enumerate(pool):
+        others = {pool[j]["source"] for j in range(len(pool))
+                  if j != i and pool[j]["source"] != c["source"] and len(words[i] & words[j]) >= 2}
+        c["buzz"] = len(others)
+
+
 _GENERIC = {"레고", "lego", "새로운", "신제품", "공개", "출시", "new", "sets", "set", "the", "and", "with", "for", "from",
-            "this", "that", "your", "into", "will", "first", "바다", "해양", "놀이", "theme", "park", "ride"}
+            "this", "that", "your", "into", "will", "first", "바다", "해양", "놀이", "theme", "park", "ride",
+            "scientists", "discover", "discovered", "discovery", "species", "study", "finds", "found", "researchers",
+            "과학자", "과학자들", "발견", "신종", "연구", "연구진", "새로운", "밝혀"}
 
 
 def _words(text: str) -> set[str]:

@@ -16,27 +16,28 @@ import requests
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kst  # noqa: E402
-from news_sources import INTERESTS, article_body, fetch_all_candidates, fetch_interest_candidates, same_story  # noqa: E402
+from news_sources import CATEGORY_WEIGHT, article_body, fetch_all_candidates, fetch_interest_candidates, same_story  # noqa: E402
 from topic_history import append_history, read_history  # noqa: E402
 
 MODEL = "claude-haiku-5-5"
 
 PICK_PROMPT = """당신은 7~10살 아이 라온이에게 매일 아침 들려줄 소식을 고르는 편집자입니다.
-라온이가 좋아하는 것은 딱 세 가지예요. 이 세 가지 안에서만 고르세요.
-  1) 레고: 닌자고, 드림즈, 원피스 레고 같은 레고 시리즈와 신제품, 레고랜드 소식
-  2) 바다: 해양생물(고래, 돌고래, 상어, 해파리, 신기한 바다 생물), 바다 환경을 지키는 소식
-  3) 놀이: 새로 생긴 키즈카페, 놀이공원과 놀이기구, 눈썰매장 같은 아이 놀이터의 새 소식
+라온이에게 들려줄 소식은 아래 네 분야 안에서만 고르세요.
+  1) 바다: 새로 발견된 바다 생물, 고래·돌고래·상어·문어 같은 해양동물에 대해 과학자들이 새로 알아낸 사실
+  2) 발견: 지금 많이 보도되는 과학 발견 (새로 찾은 동물과 곤충, 공룡 화석, 우주, 동물의 신기한 행동)
+  3) 레고: 닌자고, 드림즈, 원피스 레고, 세계 기록이나 거대한 레고 작품, 레고로 만든 신기한 발명
+  4) 놀이: 세계 최초이거나 새로운 원리의 놀이기구, 새로 생긴 아이 놀이터
 
 고르는 기준 (위에 있을수록 중요):
 1. 빼야 할 것: 사고, 다침, 사망, 재난, 질병, 범죄, 정치, 선거, 주식과 실적, 회사 경영 이야기,
    어른 수집가용 비싼 제품, 할인 광고나 경품 이벤트만 있는 기사, 망가지거나 슬픈 내용,
    동물이 다치거나 죽는 내용. 이런 기사는 아무리 관련 있어도 고르지 마세요.
-2. 최근 다룬 소식과 같은 일을 다룬 기사는 고르지 마세요 (같은 제품, 같은 행사, 같은 장소).
-3. 최근 다룬 분야와 다른 분야를 고르세요. 어제 레고였다면 오늘은 바다나 놀이처럼 돌아가며요.
-4. 아이가 듣자마자 우와 하고, 가 보고 싶거나 만들어 보고 싶어지는 소식을 고르세요.
-5. 인터뷰, 영화·책·전시 소개, 칼럼보다 '진짜 새 소식'을 고르세요: 새로 발견된 바다 생물, 새로 나온 레고 세트,
-   새로 문을 연 놀이기구처럼요. 해외 소식(영어 기사)도 한국 소식과 똑같이 좋아요.
-6. 날짜가 최근인 소식을 우선하되, 아직 다루지 않은 좋은 소식이면 조금 지난 것도 괜찮아요.
+2. 판매 정보(신제품 출시, 가격, 예약)와 행사 정보(축제, 개장 행사, 시즌 이벤트)보다
+   실제로 새로 알아낸 사실을 고르세요: 새로 발견된 생물, 과학자들이 새로 밝혀낸 사실, 세계 최초나 세계 기록.
+   인터뷰, 영화·책·전시 소개, 칼럼도 새 사실이 아니니 피하세요.
+3. 같은 발견이면 여러 곳에서 보도된 것(보도 N곳의 숫자가 큰 것), 날짜가 최근인 것이 지금 화제인 소식이에요.
+4. 최근 다룬 소식과 같은 일을 다룬 기사는 고르지 마세요 (같은 동물, 같은 발견, 같은 제품, 같은 장소).
+5. 아이가 듣자마자 우와 하고 놀랄 사실이 담긴 소식을 고르세요. 해외 소식(영어 기사)도 한국 소식과 똑같이 좋아요.
 
 출력은 JSON 한 줄만: {"index": 후보 번호, "reason": "고른 이유 한 문장"}
 알맞은 기사가 하나도 없으면 index를 -1로 하세요."""
@@ -84,6 +85,8 @@ __PARENT__가 __CHILD__에게 직접 말하듯, 다정하고 신나는 반말로
 쉽게 쓰는 규칙 (가장 중요해요):
 - 한 문장은 짧게, 한 문장에는 한 가지만 말하세요.
 - 기사 내용을 다 전하려 하지 마세요. 가장 신기한 사실 한두 개에만 집중하세요.
+- 새로 발견되거나 새로 밝혀진 사실을 이야기의 중심에 두세요. 과학자들이 그걸 어떻게 알아냈는지도
+  한 단계로 쉽게 들려주세요 (예: 바닷속 깊이 카메라를 내려보내 찍었대).
 - 어려운 낱말, 전문 용어, 영어 이름, 연구 기관 이름은 되도록 빼세요.
   꼭 필요한 새 낱말은 이야기 전체에서 한두 개만 쓰고, 아이가 아는 것에 빗대어 바로 풀어주세요
   (예: 망원경은 아주 멀리까지 보는 커다란 눈이에요).
@@ -157,7 +160,7 @@ def pick_article(candidates: list[dict], history: list[dict], category: str | No
     """Returns the chosen article, or None when a category was requested
     and no candidate fits it (the caller then tells a story instead)."""
     cand_lines = "\n".join(
-        f"[{i}] {c.get('category', '')} | {c.get('date', '')} | {c['source']} | {c['title']} | {c['description'][:160]}"
+        f"[{i}] {c.get('category', '')} | {c.get('date', '')} | 보도 {c.get('buzz', 0) + 1}곳 | {c['source']} | {c['title']} | {c['description'][:160]}"
         for i, c in enumerate(candidates)
     )
     user = f"최근 다룬 주제:\n{_recent_lines(history)}\n\n"
@@ -327,11 +330,14 @@ def build_todays_story(repo_slug: str, github_token: str, narrator: str = NARRAT
              and not same_story(c["title"], told_titles)]
     print(f"{len(pool)} candidates, {len(fresh)} not told before")
     candidates = fresh or pool
-    # Take turns: today's interest is the one told longest ago (never told comes first).
+    # Take turns, discoveries twice as often: each interest's score is how many
+    # news days ago it was told times its weight (never told comes first).
     if not todays_requested_category():
-        last_told = {cat: max((i for i, h in enumerate(news_history) if h.get("category") == cat), default=-1)
-                     for cat in INTERESTS}
-        for cat in sorted(last_told, key=last_told.get):
+        n = len(news_history)
+        last_told = {cat: max((i for i, h in enumerate(news_history) if h.get("category") == cat), default=-10**6)
+                     for cat in CATEGORY_WEIGHT}
+        score = {cat: (n - last_told[cat]) * w for cat, w in CATEGORY_WEIGHT.items()}
+        for cat in sorted(score, key=lambda c: (score[c], CATEGORY_WEIGHT[c]), reverse=True):
             in_cat = [c for c in candidates if c.get("category") == cat]
             if in_cat:
                 print(f"today's interest: {cat} ({len(in_cat)} candidates)")
@@ -347,7 +353,7 @@ def build_todays_story(repo_slug: str, github_token: str, narrator: str = NARRAT
     article = pick_article(candidates, history, category)
     if article is None and not category:
         # 알맞은 소식이 없는 날: 라온이가 좋아하는 것의 탄생 이야기로.
-        category = "라온이가 좋아하는 레고, 바다 생물, 놀이기구 중 최근에 덜 다룬 것"
+        category = "바다 생물이나 동물에 대해 과학자들이 알아낸 신기한 사실 중 최근에 덜 다룬 것"
     if article:
         print(f"source article: [{article['source']}] {article['title']}\n{article['link']}")
         body = article_body(article)
