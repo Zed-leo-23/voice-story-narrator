@@ -3,6 +3,7 @@
 훅: 첫 3초 '또 다른 로키라네', 5~10초 실비 등장(사건 전환) → 머무는 자·멀티버스 → 시간의 실 → 혼자 버티는 자리 → 진짜 히어로.
 롱폼 유도 문구·엔딩 카드 없음. 끝은 0.6초 여운(소리만 천천히 사라짐). 로고·제목·자막은 y 290~1500 (3:4 크롭 y240~1680 안).
     python3 animation/marvel/highlight_07_v2.py [--frames 1 7 20] [--crop34 ...] [--procs 4]
+    python3 animation/marvel/highlight_07_v2.py --en   → marvel07_short_v2_en_sub.mp4 ('마블 예습' 태그 없음, 영문 훅 + 영어 자막 병기)
 """
 import os, sys, math, json, time, wave, tempfile, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,7 +16,8 @@ from cutengine import A
 
 FPS, SR = 30, 44100
 GAP, TAIL = 0.10, 0.60
-OUT = os.path.join(E.ROOT, "recordings", "marvel-07", "marvel07_short_v2.mp4")
+EN = "--en" in sys.argv          # 영어 병기판: 태그를 빼고 영문 훅 1줄 + 대사마다 영어 자막
+OUT = os.path.join(E.ROOT, "recordings", "marvel-07", "marvel07_short_v2_en_sub.mp4" if EN else "marvel07_short_v2.mp4")
 # (원본 시작, 원본 끝, 자막) — 원본 시각은 marvel07_voice_soft.wav 기준, 앞뒤 무음 경계
 SEGS = [
     (167.70, 172.30, "그런데 그 변종이, 바로 또 다른 로키라네."),                 # 기: 반전 훅 (모비우스)
@@ -29,6 +31,34 @@ SEGS = [
     (506.18, 510.70, "친구들과 모든 우주를 지키기 위해 혼자 영원히 버티는 자리였어."),  # 결: 여운
     (511.64, 514.10, "로키는 드디어 진짜 히어로가 된 거야."),
 ]
+EN_HOOK = "Loki meets another Loki? Saving the universe"
+EN_SUBS = [
+    "But that variant... is another Loki.",
+    "Another me?",
+    "Her name is Sylvie.",
+    "Sylvie was a Loki born on another timeline.",
+    "Sylvie defeated the One Who Remains.",
+    "Then countless branches burst from the river of time.",
+    "Someone had to hold every thread of time.",
+    "He caught the green threads that were about to break.",
+    "Alone, forever, to protect his friends and every universe.",
+    "Loki finally became a real hero.",
+]
+EN_FONT, EN_HOOK_SIZE, EN_SUB_SIZE, EN_COL = "NanumGothic-ExtraBold.ttf", 36, 40, "#ECECEC"   # 한국어 자막 68px 의 약 59%
+
+def en_line_block(text, size, maxw=W - 120, stroke=3):
+    """작은 영어 글줄: 연회색 + 검은 테두리. 폭을 넘으면 낱말 경계에서 2줄로 나눈다."""
+    f = F(size, EN_FONT); lines = [text]
+    if f.getlength(text) > maxw:
+        ws = text.split(); best = None
+        for k in range(1, len(ws)):
+            a, b = " ".join(ws[:k]), " ".join(ws[k:]); m = max(f.getlength(a), f.getlength(b))
+            if best is None or m < best[0]: best = (m, [a, b])
+        lines = best[1]
+    lh = size + 8; im = Image.new("RGBA", (W, lh * len(lines) + 2 * stroke + 4), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k, ln in enumerate(lines): d.text((W / 2, stroke + 2 + k * lh), ln, font=f, fill=EN_COL, anchor="mt", stroke_width=stroke, stroke_fill="#000000")
+    return im.crop(im.getbbox())
+
 TITLE = [[("악당 로키가 ", "#FFFFFF"), ("또 다른 로키", "#7CFC4A"), ("를 만났다?!", "#FFFFFF")],
          [("우주를 지킨 ", "#FFE033"), ("로키의 마지막 선택", "#FFFFFF")]]
 EP.keywords = ["또 다른 로키라네", "또 다른 나라고", "실비", "머무는 자를", "수많은 가지가", "시간의 실을", "시간의 실들을", "모든 우주를", "혼자 영원히", "진짜 히어로가"]   # 낱말 단위로 (줄바꿈이 낱말 가운데서 나지 않게)
@@ -66,8 +96,13 @@ def tag_pill():
 
 def ov():
     if OV: return OV
-    OV["logo"] = H.logo(); OV["tag"] = tag_pill(); OV["title"] = fit_block(TITLE, sizes=(80, 66), gap=10); OV["subs"] = [EP.short_sub(s[2]) for s in SEGS]
-    OV["tag_y"] = LOGO_Y + OV["logo"].height + 8; OV["title_y"] = OV["tag_y"] + OV["tag"].height + 8
+    OV["logo"] = H.logo(); OV["subs"] = [EP.short_sub(s[2]) for s in SEGS]
+    if EN:      # 태그 없음 → 훅은 원래 크기(84/70), 그 아래 작은 영문 훅 1줄
+        OV["title"] = fit_block(TITLE); OV["title_y"] = TITLE_Y; OV["title_min"] = LOGO_Y + OV["logo"].height + 4
+        OV["en_hook"] = en_line_block(EN_HOOK, EN_HOOK_SIZE); OV["en_subs"] = [en_line_block(x, EN_SUB_SIZE) for x in EN_SUBS]
+    else:
+        OV["tag"] = tag_pill(); OV["title"] = fit_block(TITLE, sizes=(80, 66), gap=10)
+        OV["tag_y"] = LOGO_Y + OV["logo"].height + 8; OV["title_y"] = OV["tag_y"] + OV["tag"].height + 8; OV["title_min"] = OV["tag_y"] + OV["tag"].height + 4
     return OV
 
 def karaoke(im, u):
@@ -98,12 +133,16 @@ def frame(t):
     im = karaoke(o["subs"][i], (t - OUTS[i][0]) / max(0.1, OUTS[i][1] - OUTS[i][0]))
     kk = (t - OUTS[i][0]) / 0.15                                        # 대사가 바뀌면 자막이 톡 튀어나오며 이어진다
     if 0 <= kk < 1: sc = 1 + 0.12 * math.sin(math.pi * kk); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.BILINEAR)
-    cy = H.sub_cy(im.height); fr.alpha_composite(im, (round(W / 2 - im.width / 2), round(cy - im.height / 2)))
+    cy = H.sub_cy(im.height); sy = round(cy - im.height / 2); fr.alpha_composite(im, (round(W / 2 - im.width / 2), sy))
+    if EN:      # 영어 자막: 한국어 자막 자리는 그대로, 그 글자 바로 아래 (그림을 가리지 않게 아래로 붙인다)
+        en = o["en_subs"][i]; fr.alpha_composite(en, ((W - en.width) // 2, sy + im.getbbox()[3] + 14))
     # 위에서부터: 로고 → '마블 예습' 태그 줄 → 2줄 훅 (모두 그림 위쪽, 그림을 가리지 않음)
     fr.alpha_composite(o["logo"], ((W - o["logo"].width) // 2, LOGO_Y))
-    fr.alpha_composite(o["tag"], ((W - o["tag"].width) // 2, o["tag_y"]))
-    hy = o["title_y"] - (1 - min(1, t / 0.4)) ** 3 * 60
-    fr.alpha_composite(o["title"], (0, round(max(hy, o["tag_y"] + o["tag"].height + 4))))
+    if not EN: fr.alpha_composite(o["tag"], ((W - o["tag"].width) // 2, o["tag_y"]))
+    hy = round(max(o["title_y"] - (1 - min(1, t / 0.4)) ** 3 * 60, o["title_min"]))
+    fr.alpha_composite(o["title"], (0, hy))
+    if EN:      # 영문 훅: 한국어 훅 글자 바로 아래 (같이 내려온다)
+        fr.alpha_composite(o["en_hook"], ((W - o["en_hook"].width) // 2, hy + o["title"].getbbox()[3] + 8))
     return fr.convert("RGB")
 
 def audio(path):
