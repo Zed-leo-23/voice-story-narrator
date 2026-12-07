@@ -190,25 +190,37 @@ def sched(lst, t):
         if s[0] <= t < s[1]: return s
 
 # ---------------------------------------------------------------- 한 프레임
+def divider_with_gaps(fr, bands):
+    """가운데 금색 구분선: 전폭 글자(자막·큰 문구) 띠가 있는 높이에서는 끊는다 (글자 위로 선이 지나가지 않게)."""
+    d = ImageDraw.Draw(fr); y = ART_Y; ends = ART_Y + ART_H - 1
+    for a, b in sorted(bands) + [(ends + 1, ends + 1)]:
+        if a > y: d.rectangle((HALF - 4, y, HALF + 3, min(a, ends + 1) - 1), fill="#FFE033"); d.rectangle((HALF - 1, y, HALF, min(a, ends + 1) - 1), fill="#000000")
+        y = max(y, b + 1)
+def band(im, x, y, pad=10):
+    bb = im.getbbox()
+    if not bb or x + bb[0] > HALF or x + bb[2] < HALF: return None          # 가운데를 지나지 않는 글자는 그대로
+    return (y + bb[1] - pad, y + bb[3] + pad)
+
 def frame(t):
     o = ov(); fr = Image.new("RGBA", (W, H), "#000000"); caps = None; chips = None
+    divide = False; texts = []                                          # 구분선은 맨 뒤에(글자 띠는 비워서), 전폭 글자는 그 위에
     if t < T_ID:                                                        # ① 후킹: 같은 배우, 다른 인물?
         for side, bg, poses in (("L", "bg_starklab", ["ton_s", "ton_t"]), ("R", "bg_latveria", ["doom2_s", "doom2_t"])):
             cv, d, _ = half_bg(bg, t, "C"); put(cv, poses[0] if t < 2.2 else poses[1], 96, FOOT, flip=(side == "R"))
             fr.paste(panel(cv, 48, t), (0 if side == "L" else HALF, ART_Y))
-        draw_divider(fr)
-        hk = stack([(76, [("같은 배우,", WHT)])] + ([(76, [("다른 운명?", YEL)])] if t >= 1.5 else []), gap=0); fr.alpha_composite(hk, (0, ART_Y + 400))
+        divide = True
+        hk = stack([(76, [("같은 배우,", WHT)])] + ([(76, [("다른 운명?", YEL)])] if t >= 1.5 else []), gap=0); texts.append((hk, (0, ART_Y + 400)))
         caps = ("토니 스타크", "빅터 폰 둠"); chips = (o["L_mcu"], o["R_doom"])
     elif t < T_REVEAL:                                                  # ② 왼쪽 영화 / 오른쪽 공식 설정 → 가설
         for side, lst in (("L", LST), ("R", RST)):
             a, b, bg, poses, _, fxl = sched(lst, t); stage_half(fr, side, bg, poses, (t - a) / (b - a), t, a, b, fxl)
-        draw_divider(fr)
+        divide = True
         if t < T_HYP: facts(fr, t)
         caps = (sched(LST, t)[4], sched(RST, t)[4]); chips = (o["L_mcu"], o["R_off"] if t < T_HYP else o["R_hyp"])
     elif t < T_CARDS:                                                   # 하이라이트: 회전 하강 + 착지
         spin_drop(fr, "L", "bg_redsky", "irn_s", t, *T_IRON, lambda T: ["irn_s", "irn_u", "irn_s", "irn_t"][int(max(0, T - 26.6) / 1.1) % 4] if T > 26.6 else "irn_s")
         spin_drop(fr, "R", "bg_greensky", "doom2_s", t, *T_DOOM, lambda T: ["doom2_s", "doom2_point", "doom2_u", "doom2_t"][int(max(0, T - 30.0) / 1.1) % 4] if T > 30.0 else "doom2_s")
-        draw_divider(fr)
+        divide = True
         big_text(fr, "L", "I am Iron Man", "아임 아이언맨", RED, t, T_IRON[1] + 0.1)
         big_text(fr, "R", "I am Doctor Doom", "아임 닥터 둠", GRN, t, T_DOOM[1] + 0.1)
         caps = ("아이언맨 = 토니 스타크", "닥터 둠 = 빅터 폰 둠")
@@ -218,12 +230,12 @@ def frame(t):
         for side, bg, poses in (("L", "bg_redsky", ["irn_s", "irn_u"]), ("R", "bg_greensky", ["doom2_s", "doom2_u"])):
             cv, d, _ = half_bg(bg, t, "C"); put(cv, poses[int((t - T_OUTRO) // 1.0) % 2], 96, FOOT, flip=(side == "R"))
             fr.paste(panel(cv, 48, t), (0 if side == "L" else HALF, ART_Y))
-        draw_divider(fr)
-        hk = stack([(66, [("정답은 ", WHT), ("둠스데이", GRN), ("에서!", WHT)]), (46, [("어벤져스: 둠스데이 | 2026.12.16", YEL)])], gap=0); fr.alpha_composite(hk, (0, ART_Y + 400))
+        divide = True
+        hk = stack([(66, [("정답은 ", WHT), ("둠스데이", GRN), ("에서!", WHT)]), (46, [("어벤져스: 둠스데이 | 2026.12.16", YEL)])], gap=0); texts.append((hk, (0, ART_Y + 400)))
         if t >= T_CTA:
             pl = Image.new("RGBA", (W, 96), (0, 0, 0, 0)); pd = ImageDraw.Draw(pl); txt = "구독하고 다음 편 보기!"; f = F(48); w = o["hand"].width + 16 + f.getlength(txt); x0 = (W - w) / 2
             pd.rounded_rectangle((x0 - 28, 4, x0 + w + 28, 92), radius=44, fill="#E62117", outline=WHT, width=5); pl.alpha_composite(o["hand"], (round(x0), 48 - o["hand"].height // 2))
-            pd.text((x0 + o["hand"].width + 16, 50), txt, font=f, fill=WHT, anchor="lm", stroke_width=4, stroke_fill="#5a0000"); fr.alpha_composite(pl, (0, ART_Y + 580))
+            pd.text((x0 + o["hand"].width + 16, 50), txt, font=f, fill=WHT, anchor="lm", stroke_width=4, stroke_fill="#5a0000"); texts.append((pl, (0, ART_Y + 580)))
         caps = ("아이언맨 = 토니 스타크", "닥터 둠 = 빅터 폰 둠")
     if chips:
         put_pill(fr, chips[0], "L", ART_Y + 14); put_pill(fr, chips[1], "R", ART_Y + 14)
@@ -234,7 +246,9 @@ def frame(t):
         if a <= t < b:
             im = sub_img(i); kk = (t - a) / 0.15
             if kk < 1: sc = 1 + 0.1 * math.sin(math.pi * kk); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.BILINEAR)
-            cy = min(SUB_CY, SAFE_BOTTOM - im.height / 2 - 6); fr.alpha_composite(im, (round(W / 2 - im.width / 2), round(cy - im.height / 2))); break
+            cy = min(SUB_CY, SAFE_BOTTOM - im.height / 2 - 6); texts.append((im, (round(W / 2 - im.width / 2), round(cy - im.height / 2)))); break
+    if divide: divider_with_gaps(fr, [b_ for b_ in (band(im, x, y) for im, (x, y) in texts) if b_])
+    for im, pos in texts: fr.alpha_composite(im, pos)
     fr.alpha_composite(o["title"], (0, TITLE_Y)); fr.alpha_composite(o["logo"][0], o["logo"][1])
     if t > DUR - FADE: k = (t - (DUR - FADE)) / FADE; fr.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, round(255 * min(1, k)))))
     return fr.convert("RGB")
