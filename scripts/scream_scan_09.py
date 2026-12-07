@@ -5,6 +5,7 @@
   3) excl    : 대본의 느낌표 감탄사(펑! 하하하! 아! 등)가 나오는 시간대에서 평소보다 +11dB 이상 / 300Hz 이상 피크
 check_scream.py·check_loud.py 결과도 함께 보여 준다. 걸린 것이 하나도 없으면 exit 0.
 usage: python3 scripts/scream_scan_09.py <wav|mp4> <timeline.json> [--json out.json] [--offset 초(잘라 낸 쇼츠의 시작)]
+       [--mix <렌더에 쓴 목소리 wav> (완성 영상 소리를 그 목소리 기준으로)] [--sfx sfx_times.json (효과음 시각: 그 자리 피크는 -sfx 로 따로 표시)]
 """
 import sys, os, re, json, io, contextlib
 import numpy as np
@@ -14,9 +15,14 @@ from make_short import sentences
 
 EXCL = re.compile(r"(?:^|(?<=[\s,.?!]))(펑|쾅|쿵|와|아|으악|꺄|하하하|하하|깔깔|에잇|야|헉|앗|잠깐만요|번쩍)!")   # 낱말 하나로 된 감탄사만 ("그곳이야!" 같은 어미는 제외)
 
-def scan(path, tl_path, offset=0.0):
+def scan(path, tl_path, offset=0.0, mix=False, sfx=(), voice=None):
     a = CS.load(path); f0, db = CS.analyze(a); t = np.arange(len(f0)) * 0.01 + 0.02 + offset
-    ref = float(np.median(db[db > -40])); tl = json.load(open(tl_path, encoding="utf-8"))
+    tl = json.load(open(tl_path, encoding="utf-8"))
+    if mix:      # 완성 영상 소리: 렌더에 쓴 목소리 파일(voice)과 프레임별로 맞대어 게인 차이를 재고, 사전 검사와 똑같은 기준(목소리의 평소 말소리)으로 잰다
+        v = CS.load(voice); fv, dv = CS.analyze(v); dv = dv[int(offset * 100):][: len(db)]; n = min(len(dv), len(db))
+        refv = float(np.median(dv[dv > -40])) if not offset else float(np.median(CS.analyze(CS.load(voice))[1][CS.analyze(CS.load(voice))[1] > -40]))
+        m = dv[:n] > refv; gain = float(np.median(db[:n][m] - dv[:n][m])); ref = refv + gain
+    else: ref = float(np.median(db[db > -40]))
     def who(tt):
         for sc in tl["scenes"]:
             for l in sc["lines"]:
@@ -50,10 +56,11 @@ def scan(path, tl_path, offset=0.0):
         r = dict(kind=kind, t0=round(float(t[i]), 2), t1=round(float(t[min(j, len(t) - 1)]), 2), peak_over_db=round(float(db[k] - ref), 1),
                  f0_max=round(float(f0[i:j].max())), voice=l["voice"] if l else "", text=(l["text"][:40] if l else ""))
         if kind.startswith("excl"): r["word"] = h[3]
+        if sfx and min(abs(r["t0"] - x) for x in sfx) < 0.4: r["kind"] += "-sfx"     # 효과음(뽀옹·팅·쿵) 자리: 목소리 비명이 아님
         out.append(r)
     with contextlib.redirect_stdout(io.StringIO()) as buf:
-        n_loud = CL.main(path, tl_path) if not offset else 0
-    cs = CS.main(path, tl_path)["hits"] if not offset else []
+        n_loud = CL.main(path, tl_path) if not (offset or mix) else 0     # 두 옛 검사는 목소리만 있는 녹음용 기준
+    cs = CS.main(path, tl_path)["hits"] if not (offset or mix) else []
     for x in buf.getvalue().strip().splitlines()[:-1]:      # check_loud(0.2초 +14.3dB) 결과도 문제로 센다
         m, sec = x.split()[0].split(":"); tt = int(m) * 60 + float(sec); k = int((tt - offset) * 100)
         out.append(dict(kind="jump", t0=round(tt, 2), t1=round(tt + 0.2, 2), peak_over_db=float(x.split()[1].strip("+dB")), f0_max=0, voice="", text="check_loud"))
@@ -62,11 +69,12 @@ def scan(path, tl_path, offset=0.0):
 
 if __name__ == "__main__":
     a = sys.argv; off = float(a[a.index("--offset") + 1]) if "--offset" in a else 0.0
-    r = scan(a[1], a[2], off)
-    bad = [h for h in r["hits"] if not h["kind"].endswith("-ok")]
-    for h in r["hits"]: print(("  " if h["kind"].endswith("-ok") else "!!"), h)
+    sfx = json.load(open(a[a.index("--sfx") + 1])) if "--sfx" in a else ()
+    r = scan(a[1], a[2], off, mix="--mix" in a, sfx=sfx, voice=a[a.index("--mix") + 1] if "--mix" in a else None)
+    bad = [h for h in r["hits"] if not (h["kind"].endswith("-ok") or h["kind"].endswith("-sfx"))]
+    for h in r["hits"]: print(("!!" if h in bad else "  "), h)
     for x in r["check_loud"]: print("check_loud:", x)
     for x in r["check_scream"]: print("check_scream:", x)
     if "--json" in a: json.dump(r, open(a[a.index("--json") + 1], "w"), ensure_ascii=False, indent=1)
-    print(f"ref {r['ref_db']} dB | 문제 {len(bad)} 곳 | 괜찮은 느낌표 {len(r['hits']) - len(bad)} 곳")
+    print(f"ref {r['ref_db']} dB | 문제 {len(bad)} 곳 | 괜찮은 느낌표 {sum(h['kind'].endswith('-ok') for h in r['hits'])} 곳 | 효과음 자리 {sum(h['kind'].endswith('-sfx') for h in r['hits'])} 곳")
     sys.exit(1 if bad else 0)
