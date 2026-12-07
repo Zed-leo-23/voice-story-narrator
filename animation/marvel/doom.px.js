@@ -34,3 +34,29 @@ BGD("bg_throne", "#1a2a1a", (c) => { c.rect(0, 0, LW3, GY, "#203820"); for (let 
 // 등장용 하늘: 왼쪽 붉은 빛, 오른쪽 초록 빛
 BGD("bg_redsky", "#200810", (c) => { for (let k = 0; k < 8; k++) c.rect(0, k * 12, LW3, 12, ["#200810", "#2a0c14", "#341018", "#40141c", "#4c1820", "#5a1c24", "#6a2028", "#7a242c"][k]); for (let k = 0; k < 30; k++) c.px((k * 61) % 192, (k * 23) % 70, "f"); ground3(c, "d", "r") })
 BGD("bg_greensky", "#081a10", (c) => { for (let k = 0; k < 8; k++) c.rect(0, k * 12, LW3, 12, ["#081a10", "#0c2214", "#102a18", "#14321c", "#183a20", "#1c4224", "#204a28", "#24522c"][k]); for (let k = 0; k < 30; k++) c.px((k * 61) % 192, (k * 23) % 70, "q"); ground3(c, "d", "g") })
+
+// ---------------------------------------------------------------- v2: 금속 마스크 닥터 둠 + 회전용 측면·뒷모습
+// 마스크: 초록 후드 테두리 안에 은빛 금속 면, 사각 눈구멍 2개, 이마 세로 홈, 리벳 점 4개, 아래 호흡구. 몸: 초록 망토 + 회색 갑옷.
+const DOOM2 = { suit: "W", arm: "e", glove: "e", legs: "e", boots: "D", belt: "y",
+  chest: (c, x0) => { c.rect(x0 + 8, 23, 12, 3, "e"); c.vline(x0 + 14, 26, 8, "e"); c.rect(x0 + 12, 29, 4, 2, "y") },
+  face: (c, hx, hy) => { c.ellipse(hx, hy - 1, 9, 9, "T"); c.ellipse(hx, hy - 1, 8, 8, "G")
+    c.rect(hx - 5, hy - 6, 11, 13, "W"); c.vline(hx - 4, hy - 5, 10, "w"); c.hline(hx - 5, hy - 6, 11, "e")
+    c.rect(hx - 4, hy - 2, 3, 2, "k"); c.rect(hx + 2, hy - 2, 3, 2, "k")
+    c.vline(hx, hy - 6, 4, "e"); c.vline(hx, hy, 2, "e")
+    c.px(hx - 5, hy - 5, "K"); c.px(hx + 5, hy - 5, "K"); c.px(hx - 5, hy + 5, "K"); c.px(hx + 5, hy + 5, "K")
+    c.rect(hx - 3, hy + 3, 7, 3, "e"); c.px(hx - 2, hy + 4, "k"); c.px(hx, hy + 4, "k"); c.px(hx + 2, hy + 4, "k") } }
+function doom2(name, extra) { sprite(name, { w: 48, h: 48, outline: "k" }, (c) => { c.poly([13, 20, 33, 20, 38, 46, 8, 46], "G"); c.poly([15, 22, 31, 22, 35, 44, 11, 44], "T"); fig(c, { ...DOOM2, ...extra }) }) }
+doom2("doom2_s", {}); doom2("doom2_t", { front: "fwd" }); doom2("doom2_u", { front: "up" }); doom2("doom2_point", { front: "punch", back: "back" })
+doom2("doom2_magic", { front: "up", deco: greenFire })
+// 둠 뒷모습: 초록 망토가 온몸을 덮고 후드 뒤
+sprite("doom2_back", { w: 48, h: 48, outline: "k" }, (c) => { c.rect(19, 36, 4, 8, "e"); c.rect(25, 36, 4, 8, "e"); c.rect(18, 42, 5, 3, "D"); c.rect(25, 42, 5, 3, "D")
+  c.poly([12, 20, 36, 20, 39, 44, 9, 44], "G"); c.vline(24, 22, 20, "T"); c.rect(10, 24, 4, 10, "e"); c.rect(34, 24, 4, 10, "e"); c.ellipse(24, 14, 9, 9, "G"); c.ellipse(24, 14, 6, 6, "T") })
+// 둠 옆모습: 얇은 몸, 오른쪽을 보는 금속 옆얼굴
+sprite("doom2_side", { w: 48, h: 48, outline: "k" }, (c) => { c.poly([18, 20, 30, 20, 32, 44, 15, 44], "G"); c.rect(21, 36, 5, 8, "e"); c.rect(20, 42, 8, 3, "D"); c.rect(20, 23, 8, 14, "W"); c.rect(21, 25, 3, 10, "e")
+  c.ellipse(24, 14, 8, 9, "G"); c.rect(25, 9, 5, 12, "W"); c.rect(27, 12, 3, 2, "k"); c.rect(26, 17, 4, 2, "e"); c.px(28, 18, "k") })
+// 아이언맨 뒷모습·옆모습
+sprite("irn_back", { w: 48, h: 48, outline: "k" }, (c) => { c.rect(19, 36, 4, 8, "m"); c.rect(25, 36, 4, 8, "m"); c.rect(18, 42, 5, 3, "y"); c.rect(25, 42, 5, 3, "y")
+  c.rect(18, 23, 12, 14, "m"); c.rect(20, 25, 8, 6, "M"); c.hline(18, 34, 12, "Y"); c.rect(14, 24, 4, 10, "m"); c.rect(30, 24, 4, 10, "m"); c.rect(14, 33, 4, 3, "y"); c.rect(30, 33, 4, 3, "y")
+  c.ellipse(24, 15, 7, 7, "m"); c.vline(24, 9, 12, "M") })
+sprite("irn_side", { w: 48, h: 48, outline: "k" }, (c) => { c.rect(21, 36, 5, 8, "m"); c.rect(20, 42, 8, 3, "y"); c.rect(20, 23, 8, 14, "m"); c.rect(26, 26, 2, 3, "c"); c.rect(21, 25, 3, 10, "M"); c.rect(21, 33, 3, 3, "y")
+  c.ellipse(24, 15, 6, 7, "m"); c.rect(26, 11, 4, 10, "y"); c.rect(28, 14, 2, 1, "c") })
