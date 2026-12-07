@@ -317,7 +317,7 @@ def mix(path):
         if kind == "thud": i = int(t * SR); duck[i:i + int(0.8 * SR)] = np.minimum(duck[i:i + int(0.8 * SR)], np.linspace(0.45, 1, int(0.8 * SR))[: n - i])
     out = bgm * 0.5 * duck + fx * 0.55
     fi = int(0.3 * SR); out[:fi] *= np.linspace(0, 1, fi); fo = int(FADE * SR); out[-fo:] *= np.linspace(1, 0, fo)
-    out = np.tanh(out * 1.1) / np.tanh(1.1); out *= 10 ** (-1.8 / 20) / np.max(np.abs(out))
+    out = np.tanh(out * 1.1) / np.tanh(1.1); out *= 10 ** (-2.8 / 20) / np.max(np.abs(out))     # AAC 변환 뒤에도 최고 -1.5dB 아래
     with wave.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
 
 def render_chunk(args):
