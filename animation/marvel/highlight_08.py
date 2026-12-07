@@ -109,7 +109,7 @@ def frame(t):
     nb = band.shape[0] - oy - ART_H; band[oy + ART_H:] = bot * (1 - np.arange(nb) / nb)[:, None, None]
     b = Image.fromarray(band.astype(np.uint8)); b.paste(art, (0, oy)); fr.paste(b, (0, ART_Y - oy))
     for i, s in enumerate(SUBS):
-        if s[1] <= T < s[2]:
+        if s[1] <= T < min(s[2], VOICE_END):            # 자른 끝(VOICE_END) 뒤에는 자막을 내린다 (끝 문구만 남김)
             im = o["subs"][i]; kk = (T - s[1]) / 0.15
             if kk < 1: sc = 1 + 0.12 * math.sin(math.pi * kk); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.BILINEAR)
             cy = sub_cy(im.height); fr.alpha_composite(im, (round(W / 2 - im.width / 2), round(cy - im.height / 2))); break
