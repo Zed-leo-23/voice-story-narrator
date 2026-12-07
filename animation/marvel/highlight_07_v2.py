@@ -54,9 +54,20 @@ def fit_block(lines, sizes=(84, 70), maxw=W - 60, gap=12):
     return H.text_block(out, gap=gap)
 
 OV = {}
+TAG = [("어벤져스: 둠스데이 보기 전 ", "#FFFFFF"), ("마블 예습!", "#7CFC4A")]
+TAG_SIZE = 42
+def tag_pill():
+    """로고 아래 얇은 태그 줄: 반투명 검정 알약 + 노란 테두리 + '마블 예습!' 초록 강조."""
+    f = F(TAG_SIZE); tw = sum(f.getlength(p) for p, _ in TAG); w, h = int(tw + 56), TAG_SIZE + 22
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=(0, 0, 0, 190), outline="#FFE033", width=4); x = 28
+    for p, c in TAG: d.text((x, h / 2 + 1), p, font=f, fill=c, anchor="lm", stroke_width=3, stroke_fill="#000000"); x += f.getlength(p)
+    return im
+
 def ov():
     if OV: return OV
-    OV["logo"] = H.logo(); OV["title"] = fit_block(TITLE); OV["subs"] = [EP.short_sub(s[2]) for s in SEGS]
+    OV["logo"] = H.logo(); OV["tag"] = tag_pill(); OV["title"] = fit_block(TITLE, sizes=(80, 66), gap=10); OV["subs"] = [EP.short_sub(s[2]) for s in SEGS]
+    OV["tag_y"] = LOGO_Y + OV["logo"].height + 8; OV["title_y"] = OV["tag_y"] + OV["tag"].height + 8
     return OV
 
 def karaoke(im, u):
@@ -88,9 +99,11 @@ def frame(t):
     kk = (t - OUTS[i][0]) / 0.15                                        # 대사가 바뀌면 자막이 톡 튀어나오며 이어진다
     if 0 <= kk < 1: sc = 1 + 0.12 * math.sin(math.pi * kk); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.BILINEAR)
     cy = H.sub_cy(im.height); fr.alpha_composite(im, (round(W / 2 - im.width / 2), round(cy - im.height / 2)))
-    hy = TITLE_Y - (1 - min(1, t / 0.4)) ** 3 * 60
+    # 위에서부터: 로고 → '마블 예습' 태그 줄 → 2줄 훅 (모두 그림 위쪽, 그림을 가리지 않음)
     fr.alpha_composite(o["logo"], ((W - o["logo"].width) // 2, LOGO_Y))
-    fr.alpha_composite(o["title"], (0, round(max(hy, LOGO_Y + o["logo"].height + 4))))
+    fr.alpha_composite(o["tag"], ((W - o["tag"].width) // 2, o["tag_y"]))
+    hy = o["title_y"] - (1 - min(1, t / 0.4)) ** 3 * 60
+    fr.alpha_composite(o["title"], (0, round(max(hy, o["tag_y"] + o["tag"].height + 4))))
     return fr.convert("RGB")
 
 def audio(path):
