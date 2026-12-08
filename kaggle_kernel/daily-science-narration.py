@@ -25,7 +25,7 @@ import subprocess
 import sys
 
 REPO_URL = "https://github.com/Zed-leo-23/voice-story-narrator"
-ENGINE_URL = "https://github.com/debpalash/voicestudio"
+ENGINE_URL = "https://github.com/VoiceStudio-Labs/VoiceStudio"
 REPO_DIR = "/kaggle/working/voice-story-narrator"
 ENGINE_DIR = "/kaggle/working/voicestudio"
 # The engine changes almost daily upstream; a new version on 2026-11-22 refused
