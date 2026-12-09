@@ -222,7 +222,7 @@ def sheet34(ts=None, out=None):
     sw = 216; full_h = round(1920 * sw / W); ch = round((CROP34[1] - CROP34[0]) * sw / W); per = 6; rows = math.ceil(len(ts) / per)
     rh = 34 + full_h + 30 + ch + 16
     sheet = Image.new("RGB", (per * (sw + 12) + 12, 48 + rows * rh + 40), "#202020"); d = ImageDraw.Draw(sheet); f = F(20, "NanumGothic-ExtraBold.ttf")
-    d.text((12, 10), f"9편 쇼츠 v2 영어자막 · 3:4 크롭 검증 (y {CROP34[0]}~{CROP34[1]}) · 세이프존 {SAFE_TOP}~{SAFE_BOTTOM} · 길이 {DUR:.2f}s", font=f, fill="#FFE033")
+    d.text((12, 10), f"12편 쇼츠 v2 영어자막 · 3:4 크롭 검증 (y {CROP34[0]}~{CROP34[1]}) · 세이프존 {SAFE_TOP}~{SAFE_BOTTOM} · 길이 {DUR:.2f}s", font=f, fill="#FFE033")
     bad = []; ext = [9999, 0]
     for k, t in enumerate(ts):
         fr = frame(t); x = 12 + (k % per) * (sw + 12); y0 = 48 + (k // per) * rh; g = fr.copy(); gd = ImageDraw.Draw(g)
