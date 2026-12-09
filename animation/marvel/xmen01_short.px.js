@@ -3,8 +3,8 @@
 // 아이용: 맞으면 별·데굴데굴, 피·상처 없음. 쇠 발톱은 발톱 자세(wlv_claw·wlv_slash)에서만 보인다.
 // 소품(기차·기계·장갑·침대 …)은 인물에 붙이지 않고 short_01_v2.py 에서 따로 그린다.
 // 인물 옷 규칙 (모든 컷에서 같게):
-//   로그(rog)   : 초록 옷 + 노란 가슴띠·노란 신발, 갈색 긴 머리 + 앞머리 하얀 줄, 맨손 / rgl = 같은 옷 + 노란 장갑 / rgl_sit = 바닥에 앉음
-//   울버린(wlv) : 노랑·파랑 옷, 뾰족 귀 가면 (11편 끝의 wlv 와 같음) / wlv_bare = 장갑 벗은 맨손
+//   로그(rog)   : 초록 옷 + 노란 가슴띠·노란 신발, 갈색 긴 머리 + 앞머리 하얀 줄, 맨손 / rgl = 같은 옷 + 노란 장갑 / rgl_sit = 바닥에 앉음 / rgl_bedsit_* = 침대에 걸터앉음
+//   울버린(wlv) : 노랑·파랑 옷, 뾰족 귀 가면 (11편 끝의 wlv 와 같음) / wlv_bare = 장갑 벗은 맨손 / wlv_down = 가로로 누움(머리 오른쪽)
 //   매그니토(mag): 빨간 투구(보라 줄) + 빨간 옷 + 보라 망토·장갑·신발
 //   소년(boy)   : 파란 스웨터, 갈색 짧은 머리
 include("wakanda.px.js", { palette: true })
@@ -28,6 +28,19 @@ pose("rog_wow", ROG, { front: "up", back: "up", face: rogWow })
 pose("rgl_sad", RGL, { face: rogSad }); pose("rgl_sleep", RGL, { face: rogSleep }); pose("rgl_awake", RGL, { face: rogWow })
 pose("rgl_tied", RGL, { front: "up", back: "up", face: rogSleep }); pose("rgl_wow", RGL, { front: "up", back: "up", face: rogWow })
 pose("rgl_smile", RGL, { front: "fwd", face: rogSmile })
+// 침대 가장자리에 걸터앉은 로그 (오른쪽을 봄 — 쓸 때 "!" 로 뒤집어 왼쪽의 울버린을 내려다봄): 몸통·머리는 서 있는 자세 그대로,
+// 엉덩이 아랫줄(외곽선 포함 37줄)이 매트리스 위에 닿고, 허벅지는 앞으로, 정강이는 침대 밖으로 늘어뜨림
+const rogWorry = (c, hx, hy) => { rogHair(c, hx, hy); c.line(hx - 4, hy - 3, hx - 2, hy - 2, "k"); c.line(hx + 5, hy - 3, hx + 3, hy - 2, "k")
+  c.rect(hx - 2, hy + 1, 1, 2, "k"); c.rect(hx + 4, hy + 1, 1, 2, "k"); c.hline(hx, hy + 5, 3, "S"); c.px(hx - 1, hy + 4, "S"); c.px(hx + 3, hy + 4, "S") }   // 처진 눈썹 + 아래를 보는 눈 + 걱정 입
+const bedSit = (face) => (c) => { const x0 = 10, o = RGL
+  c.line(x0 + 8, 25, x0 + 5, 34, o.arm, 3); c.rect(x0 + 3, 33, 4, 3, o.glove)                                // 뒤팔: 매트리스 짚음
+  c.rect(x0 + 8, 23, 12, 13, o.suit); c.rect(x0 + 10, 23, 8, 4, "y"); c.hline(x0 + 8, 33, 12, o.belt)
+  c.line(x0 + 12, 34, x0 + 25, 34, o.legs, 4)                                                                // 허벅지 (매트리스 위, 앞으로)
+  c.line(x0 + 26, 34, x0 + 27, 43, o.legs, 4); c.rect(x0 + 25, 43, 7, 3, o.boots)                           // 정강이를 침대 밖으로 늘어뜨림 + 노란 신발
+  c.ellipse(x0 + 14, 15, 7, 7, "s"); c.hline(x0 + 9, 21, 10, "S"); face(c, x0 + 14, 15)
+  c.line(x0 + 19, 25, x0 + 24, 31, o.arm, 3); c.rect(x0 + 23, 30, 3, 3, o.glove) }                          // 앞팔: 무릎 위에 손
+sprite("rgl_bedsit_sad", { w: 48, h: 48, outline: "k" }, bedSit(rogWorry))
+sprite("rgl_bedsit_smile", { w: 48, h: 48, outline: "k" }, bedSit(rogSmile))
 // 앉은 로그 (바닥에 엉덩이를 대고 무릎을 세움, 오른쪽을 봄): 몸통·머리를 6px 내리고, 허벅지는 무릎까지 비스듬히 위로, 정강이는 발까지 아래로
 sprite("rgl_sit", { w: 48, h: 48, outline: "k" }, (c) => { const x0 = 10, o = RGL, dy = 7
   c.line(x0 + 8, 25 + dy, x0 + 5, 41, o.arm, 3); c.rect(x0 + 3, 41, 4, 3, o.glove)                               // 뒤팔: 손으로 바닥 짚음
@@ -52,6 +65,23 @@ pose("wlv_slash", WLV, { stride: 1, front: "punch", back: "back", deco: clawsFwd
 pose("wlv_bare", WLV, { glove: "s", face: wlvSoft }); pose("wlv_touch", WLV, { glove: "s", front: "fwd", face: wlvSoft })
 pose("wlv_sleep", WLV, { glove: "s", face: wlvSleep }); pose("wlv_dizzy", WLV, { glove: "s", stride: 1, front: "up", back: "up", face: wlvSleep })
 sprite("wlvb_t", { w: 48, h: 48, outline: "k" }, (c) => fig(c, { ...WLV, glove: "s", front: "fwd", face: wlvSoft }))     // 맨손으로 일어나 말하기
+// 누운 울버린 (컷 8·9 전용, 회전 대신 따로 그림): 가로 옆모습, 머리는 오른쪽, 얼굴은 하늘을 봄. 뒤통수·등·다리 뒤가 바닥(맨 아랫줄)에 닿고
+// 배와 한쪽 무릎이 살짝 위로. 노란 가면 + 검은 바이저(감은 눈) + 파란 귀, 노란 몸통에 검은 세로줄, 파란 다리·부츠, 맨손 한 짝이 바닥에. 발톱 없음.
+// 다른 인물(48 판을 1.2배로 찍음)과 같은 크기로 보이도록 60x30 판에 그린다 (외곽선 포함 62x32).
+sprite("wlv_down", { w: 60, h: 30, outline: "k" }, (c) => {
+  c.poly([47, 15, 49, 4, 54, 13], "b"); c.poly([53, 17, 59, 9, 57, 20], "b")                                 // 파란 귀 두 개 (머리 꼭대기 = 오른쪽)
+  c.line(18, 27, 6, 27, "#2a4a9c", 4); c.rect(2, 22, 6, 7, "#2a4a9c")                                      // 뒤쪽 다리: 바닥에 쭉 (조금 어두운 파랑) + 부츠
+  c.rect(17, 17, 23, 12, "y"); c.rect(21, 15, 15, 3, "y")                                                   // 노란 몸통 (배가 살짝 볼록)
+  for (const x of [24, 29, 34]) c.rect(x, 16, 2, 7, "#1c1c2c")                                            // 검은 세로줄
+  c.rect(16, 17, 3, 12, "R")                                                                                // 빨간 허리띠
+  c.line(16, 21, 10, 12, "k", 7); c.line(10, 12, 5, 21, "k", 6)                                             // 앞쪽 다리 테두리 (두 다리가 갈라져 보이게)
+  c.line(16, 21, 10, 12, "b", 5); c.line(10, 12, 5, 21, "b", 4); c.rect(1, 17, 6, 5, "b"); c.hline(1, 21, 6, "#2a4a9c")   // 앞쪽 다리: 무릎을 세움 (허벅지 → 무릎 → 정강이) + 부츠
+  c.ellipse(48, 21, 8, 8, "y")                                                                              // 노란 가면 머리 (뒤통수가 바닥 y29)
+  c.rect(42, 13, 10, 4, "#1c1c2c"); c.hline(43, 15, 3, "w"); c.hline(48, 15, 3, "w")                        // 검은 바이저 + 감은 눈 (하얀 짧은 줄)
+  c.rect(38, 17, 5, 5, "s"); c.hline(38, 19, 2, "S")                                                        // 턱·입 (하늘을 보는 얼굴 아래쪽)
+  c.line(37, 20, 27, 26, "k", 5); c.line(37, 20, 27, 26, "y", 3)                                            // 팔 (테두리로 몸통과 구별)
+  c.rect(20, 24, 7, 6, "k"); c.rect(21, 25, 5, 4, "s")                                                      // 바닥에 놓인 맨손
+})
 
 // ---------------------------------------------------------------- 매그니토 (망토는 몸 뒤)
 const cape = (c) => { c.poly([18, 22, 30, 22, 35, 45, 13, 45], "v"); c.poly([20, 24, 28, 24, 31, 44, 17, 44], "#6a3fae") }

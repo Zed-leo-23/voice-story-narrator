@@ -54,6 +54,12 @@ def P_bed01(cv, d, x, y, u, T):
 def P_gloves01(cv, d, x, y, u, T):
     """울버린이 벗어 놓은 파란 장갑 두 짝 (바닥)."""
     for dx in (0, 9): d.rounded_rectangle((x + dx, y, x + dx + 7, y + 4), 2, fill=C("b"), outline=C("k")); d.rectangle((x + dx + 6, y - 1, x + dx + 8, y + 1), fill=C("b"))
+def P_dizzy01(cv, d, x, y, u, T):
+    """어질어질 별 3개 (5px 마름모 별 + 검은 테두리)가 누운 머리 위를 빙글빙글."""
+    for j in range(3):
+        a = T * 5 + j * 2.1; px, py = round(x + math.cos(a) * 9), round(y + math.sin(a) * 3)
+        d.polygon([(px, py - 3), (px + 3, py), (px, py + 3), (px - 3, py)], fill=C("k"))
+        d.polygon([(px, py - 2), (px + 2, py), (px, py + 2), (px - 2, py)], fill=C("f" if j % 2 else "y"))
 def P_hearts01(cv, d, x, y, u, T):
     for j in range(3):
         yy = y - ((T * 6 + j * 7) % 18); xx = x + j * 10; d.ellipse((xx - 3, yy - 2, xx, yy + 1), fill=C("a")); d.ellipse((xx, yy - 2, xx + 3, yy + 1), fill=C("a")); d.polygon([(xx - 3, yy), (xx + 3, yy), (xx, yy + 4)], fill=C("a"))
@@ -79,9 +85,9 @@ VOICE = {3: "아빠"}
 
 # ---------------------------------------------------------------- 그림 (컷 = 대사 한 줄, 정지 단계로 나눔)
 BED = 92                       # 침대 왼쪽 x (로그 머리가 왼쪽 끝)
-WLX, WLY = 0, 50               # 컷 8·9: 누운 울버린 (머리가 오른쪽 = 침대 쪽, 1.2배 몸의 바닥이 서 있는 발과 같은 y≈94)
-RGX, SITX = 100, 55            # 컷 8: 침대에서 일어나 선 로그 x / 컷 9: 울버린 머리 곁에 앉은 로그 x (침대 왼쪽 끝 92 앞에서 멈춤)
-STX, STY = 47, 66              # 누운 울버린 머리 위 어지러움 별
+WLX, WLY = 18, 64              # 컷 8·9: 누운 울버린 wlv_down (62x32, 머리가 오른쪽 = 침대 쪽). 바닥 y95 = 침대 다리 밑동·서 있는 발과 같은 선, 왼쪽 여백 18 (바닥의 장갑 x2~18 과 겹치지 않게)
+RSX, RSY = 80, 42              # 컷 8·9: 침대 왼쪽 가장자리에 걸터앉은 로그 (엉덩이가 매트리스 y76, 다리는 침대 왼쪽으로 늘어뜨림)
+STX, STY = 66, 62              # 누운 울버린 머리 위 어지러움 별 (5px 별 3개)
 SPECS = [
  # 0 로그의 슬픈 힘 (눈 나라, 맨손)
  S("bg_snow01", [[(0, 78, G, "rog_sad")]], [("text", 0.05, 1, 128, 40, "ROGUE", "V")], [(0.05, "ting")]),
@@ -108,12 +114,12 @@ SPECS = [
  # 7 로그가 눈을 번쩍
  S("bg_dawn01", [[(0, 50, G, "wlv_touch")], [(0, BED + 2, 32, "lie:rgl_sleep"), (0.15, BED + 2, 32, "lie:rgl_awake")]],
    [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("tw", 0.15, 100, 60), ("tw", 0.3, 112, 58), ("bubble", 0.15, 1, 104, 40, "!")], [(0.15, "ting")]),
- # 8 대신 울버린이 털썩 (컷 시작부터 바닥에 누움 + 머리 위 어지러움 별), 로그는 침대에서 일어나 걱정 (누운 울버린 머리보다 오른쪽, 겹치지 않게)
- S("bg_dawn01", [[(0, WLX, WLY, "lie:wlv_sleep!")], [(0, BED + 2, 32, "lie:rgl_awake"), (0.45, BED + 2, 32, None)], [(0.45, RGX, G, "rgl_sad!")]],
-   [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("stars", 0, 1, STX, STY)], [(0.0, "boing"), (0.45, "pop")]),
- # 9 자기를 다치게 하면서까지 친구를 구했다 (바닥에 누운 울버린 곁에 로그가 앉아 울버린을 보며 미소)
- S("bg_dawn01", [[(0, WLX, WLY, "lie:wlv_sleep!")], [(0, SITX, G, "rgl_sit!")]],
-   [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("prop", 0.2, 1, "hearts01", 88, 40), ("text", 0.2, 1, 70, 18, "TRUE FRIEND", "f")], [(0.2, "ting")]),
+ # 8 대신 울버린이 털썩 (컷 시작부터 바닥에 누운 wlv_down + 머리 위 어지러움 별), 로그는 침대에서 일어나 가장자리에 걸터앉아 걱정스레 내려다봄
+ S("bg_dawn01", [[(0, WLX, WLY, "wlv_down")], [(0, BED + 2, 32, "lie:rgl_awake"), (0.45, BED + 2, 32, None)], [(0.45, RSX, RSY, "rgl_bedsit_sad!")]],
+   [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("prop", 0, 1, "dizzy01", STX, STY)], [(0.0, "boing"), (0.45, "pop")]),
+ # 9 자기를 다치게 하면서까지 친구를 구했다 (바닥에 누운 울버린을 침대 가장자리에 걸터앉은 로그가 내려다보며 미소)
+ S("bg_dawn01", [[(0, WLX, WLY, "wlv_down")], [(0, RSX, RSY, "rgl_bedsit_smile!")]],
+   [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("prop", 0.2, 1, "hearts01", 70, 62), ("text", 0.2, 1, 70, 18, "TRUE FRIEND", "f")], [(0.2, "ting")]),
 ]
 
 def cuts(ep):
