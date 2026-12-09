@@ -4,7 +4,7 @@
   0~8초  : 로그의 슬픈 힘 (맨손으로 만지면 힘과 기억을 빨아들임)            — 훅
   8~19초 : 울버린 "내가 지켜 줄게." → 매그니토가 로그를 데려감 → 울버린이 기계를 부숨  — 갈등·클라이맥스
   19~31초: 울버린이 장갑을 벗고 로그의 뺨에 손 → 로그가 눈을 뜸 → 울버린이 쓰러짐 → '자기를 다치게 하면서까지 친구를 구한 거야.' — 마무리
-긴 영상 유도 문구·엔딩 카드 없음. 끝은 1.0초 여운(마지막 그림 + 소리만 천천히 사라짐). 컷 전환 효과음 없음.
+긴 영상 유도 문구·엔딩 카드 없음. 끝은 1.35초 여운(마지막 그림 + 소리만 천천히 사라짐). 컷 전환 효과음 없음.
 그림은 8·9·11편과 같은 풀바디 픽셀 몸 틀 (xmen01_short.px.js), 고정 카메라. 1편 본편·기존 1편 쇼츠 파일은 건드리지 않는다.
     node animation/marvel/px_build_08.js animation/marvel/xmen01_short.px.js
     python3 animation/marvel/short_01_v2.py [--plan] [--safe] [--frames 1 7 20] [--sheet34] [--procs 4]
@@ -79,6 +79,9 @@ VOICE = {3: "아빠"}
 
 # ---------------------------------------------------------------- 그림 (컷 = 대사 한 줄, 정지 단계로 나눔)
 BED = 92                       # 침대 왼쪽 x (로그 머리가 왼쪽 끝)
+WLX, WLY = 0, 50               # 컷 8·9: 누운 울버린 (머리가 오른쪽 = 침대 쪽, 1.2배 몸의 바닥이 서 있는 발과 같은 y≈94)
+RGX, SITX = 100, 55            # 컷 8: 침대에서 일어나 선 로그 x / 컷 9: 울버린 머리 곁에 앉은 로그 x (침대 왼쪽 끝 92 앞에서 멈춤)
+STX, STY = 47, 66              # 누운 울버린 머리 위 어지러움 별
 SPECS = [
  # 0 로그의 슬픈 힘 (눈 나라, 맨손)
  S("bg_snow01", [[(0, 78, G, "rog_sad")]], [("text", 0.05, 1, 128, 40, "ROGUE", "V")], [(0.05, "ting")]),
@@ -105,11 +108,11 @@ SPECS = [
  # 7 로그가 눈을 번쩍
  S("bg_dawn01", [[(0, 50, G, "wlv_touch")], [(0, BED + 2, 32, "lie:rgl_sleep"), (0.15, BED + 2, 32, "lie:rgl_awake")]],
    [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("tw", 0.15, 100, 60), ("tw", 0.3, 112, 58), ("bubble", 0.15, 1, 104, 40, "!")], [(0.15, "ting")]),
- # 8 대신 울버린이 털썩 (어질어질 → 바닥에 누움), 로그는 일어나 걱정
- S("bg_dawn01", [[(0, 50, G, "wlv_dizzy"), (0.45, 22, 44, "lie:wlv_sleep")], [(0, BED + 2, 32, "lie:rgl_awake"), (0.45, BED + 2, 32, None)], [(0.45, 100, G, "rgl_sad!")]],
-   [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("stars", 0, 0.45, 74, 40)], [(0.0, "boing"), (0.45, "pop")]),
- # 9 자기를 다치게 하면서까지 친구를 구했다 (금방 낫는 몸 — 다시 서서 로그와 마주 봄)
- S("bg_dawn01", [[(0, 50, G, "wlv_bare")], [(0, 100, G, "rgl_smile!")]],
+ # 8 대신 울버린이 털썩 (컷 시작부터 바닥에 누움 + 머리 위 어지러움 별), 로그는 침대에서 일어나 걱정 (울버린 발끝 오른쪽, 겹치지 않게)
+ S("bg_dawn01", [[(0, WLX, WLY, "lie:wlv_sleep!")], [(0, BED + 2, 32, "lie:rgl_awake"), (0.45, BED + 2, 32, None)], [(0.45, RGX, G, "rgl_sad!")]],
+   [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("stars", 0, 1, STX, STY)], [(0.0, "boing"), (0.45, "pop")]),
+ # 9 자기를 다치게 하면서까지 친구를 구했다 (바닥에 누운 울버린 곁에 로그가 앉아 울버린을 보며 미소)
+ S("bg_dawn01", [[(0, WLX, WLY, "lie:wlv_sleep!")], [(0, SITX, G, "rgl_sit!")]],
    [("prop", 0, 1, "bed01", BED, 76), ("prop", 0, 1, "gloves01", 2, 92), ("prop", 0.2, 1, "hearts01", 88, 40), ("text", 0.2, 1, 70, 18, "TRUE FRIEND", "f")], [(0.2, "ting")]),
 ]
 
@@ -122,7 +125,7 @@ def cuts(ep):
 
 EP = E.Episode(rec="marvel-01", voice="full_story.wav", out="marvel01_short_v2_en_sub.mp4", layout="short", specs=SPECS,
                label="마블 예습 1편 · 엑스맨", cuts=cuts)
-EP.sway, EP.logo, EP.rev = False, False, "1.s2"
+EP.sway, EP.logo, EP.rev = False, False, "1.s3"
 resolve(EP)
 
 # ---------------------------------------------------------------- 쇼츠 화면·소리 (11편 highlight_11_v2 와 같은 틀)
@@ -135,11 +138,11 @@ from highlight_08 import W, ART_Y, ART_H, LOGO_Y, SAFE_TOP, CROP34, F
 from cutengine import A
 
 FPS, SR = 30, 44100
-GAP, TAIL = 0.10, 1.00
+GAP, TAIL = 0.10, 1.35
 OUT = os.path.join(E.ROOT, "recordings", "marvel-01", "marvel01_short_v2_en_sub.mp4")
 SHEET34 = os.path.join(E.ROOT, "recordings", "marvel-01", "marvel01_short_v2_en_sub_crop_3x4.png")
 TITLE = [[("만지면 ", "#FFFFFF"), ("힘을 빼앗는", "#C9A6FF"), (" 소녀", "#FFFFFF")],
-         [("울버린", "#FFE033"), ("은 왜 ", "#FFFFFF"), ("손을 댔을까?", "#FF5A5A")]]
+         [("울버린", "#FFE033"), ("은 왜 ", "#FFFFFF"), ("손을 내밀었을까?", "#FF5A5A")]]
 EN_HOOK = "Her touch drains power. Why did Wolverine reach out?"
 EN_FONT, EN_HOOK_SIZE, EN_SUB_SIZE, EN_COL = "NanumGothic-ExtraBold.ttf", 36, 40, "#ECECEC"   # 한국어 자막 68px 의 약 59%
 LOGO_SCALE, LOGO_MARGIN = 0.78, 36

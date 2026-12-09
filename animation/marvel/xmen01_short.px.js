@@ -3,7 +3,7 @@
 // 아이용: 맞으면 별·데굴데굴, 피·상처 없음. 쇠 발톱은 발톱 자세(wlv_claw·wlv_slash)에서만 보인다.
 // 소품(기차·기계·장갑·침대 …)은 인물에 붙이지 않고 short_01_v2.py 에서 따로 그린다.
 // 인물 옷 규칙 (모든 컷에서 같게):
-//   로그(rog)   : 초록 옷 + 노란 가슴띠·노란 신발, 갈색 긴 머리 + 앞머리 하얀 줄, 맨손 / rgl = 같은 옷 + 노란 장갑
+//   로그(rog)   : 초록 옷 + 노란 가슴띠·노란 신발, 갈색 긴 머리 + 앞머리 하얀 줄, 맨손 / rgl = 같은 옷 + 노란 장갑 / rgl_sit = 바닥에 앉음
 //   울버린(wlv) : 노랑·파랑 옷, 뾰족 귀 가면 (11편 끝의 wlv 와 같음) / wlv_bare = 장갑 벗은 맨손
 //   매그니토(mag): 빨간 투구(보라 줄) + 빨간 옷 + 보라 망토·장갑·신발
 //   소년(boy)   : 파란 스웨터, 갈색 짧은 머리
@@ -28,6 +28,15 @@ pose("rog_wow", ROG, { front: "up", back: "up", face: rogWow })
 pose("rgl_sad", RGL, { face: rogSad }); pose("rgl_sleep", RGL, { face: rogSleep }); pose("rgl_awake", RGL, { face: rogWow })
 pose("rgl_tied", RGL, { front: "up", back: "up", face: rogSleep }); pose("rgl_wow", RGL, { front: "up", back: "up", face: rogWow })
 pose("rgl_smile", RGL, { front: "fwd", face: rogSmile })
+// 앉은 로그 (바닥에 엉덩이를 대고 무릎을 세움, 오른쪽을 봄): 몸통·머리를 6px 내리고, 허벅지는 무릎까지 비스듬히 위로, 정강이는 발까지 아래로
+sprite("rgl_sit", { w: 48, h: 48, outline: "k" }, (c) => { const x0 = 10, o = RGL, dy = 7
+  c.line(x0 + 8, 25 + dy, x0 + 5, 41, o.arm, 3); c.rect(x0 + 3, 41, 4, 3, o.glove)                               // 뒤팔: 손으로 바닥 짚음
+  c.rect(x0 + 7, 38, 12, 6, o.legs)                                                                           // 엉덩이 (바닥에 닿음)
+  c.line(x0 + 14, 40, x0 + 27, 31, o.legs, 4); c.line(x0 + 27, 31, x0 + 30, 42, o.legs, 4)                    // 허벅지 → 세운 무릎 → 정강이
+  c.rect(x0 + 28, 41, 7, 4, o.boots)                                                                          // 노란 신발 (바닥 y44 = 서 있는 자세와 같은 접지선)
+  c.rect(x0 + 8, 23 + dy, 12, 10, o.suit); c.rect(x0 + 10, 23 + dy, 8, 4, "y"); c.hline(x0 + 8, 32 + dy, 12, o.belt)
+  c.ellipse(x0 + 14, 15 + dy, 7, 7, "s"); c.hline(x0 + 9, 21 + dy, 10, "S"); rogSmile(c, x0 + 14, 15 + dy)
+  c.line(x0 + 19, 25 + dy, x0 + 26, 29, o.arm, 3); c.rect(x0 + 25, 27, 3, 3, o.glove) })                     // 앞팔: 무릎 위에 손
 
 // ---------------------------------------------------------------- 울버린 (11편 wlv 와 같은 옷)
 const wlvMask = (c, hx, hy) => { c.ellipse(hx, hy, 7, 7, "y"); c.poly([hx - 7, hy - 3, hx - 9, hy - 11, hx - 3, hy - 5], "b"); c.poly([hx + 7, hy - 3, hx + 9, hy - 11, hx + 3, hy - 5], "b")
