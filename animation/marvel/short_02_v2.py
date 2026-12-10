@@ -1,12 +1,16 @@
 """마블 예습 2편 엑스맨 2 — 30초 완결형 인스타 릴스 v2 + 영어 자막 병기 (1080x1920, 새 녹음 없음).
 1편 릴스(short_01_v2)와 같은 형식: 시리즈 태그 없음 · 로고 아래 2줄 한국어 훅 + 작은 영문 훅 1줄 · 대사마다 한국어 자막 + 그 아래 작은 영어 자막.
 릴리스 story-marvel-02 의 full_story.wav 에서 대사 6문장만 골라, 실제 무음 경계에서 잘라 0.1초 간격으로 이어 붙인다.
-  0.0~6.4초  : 그때, 진 그레이가 조용히 비행기 밖으로 걸어 나갔어.        — 훅 (엔진이 꺼진 제트기, 물이 밀려옴)
-  6.5~8.9초  : 진은 두 손을 뻗어서,                                  — 물벽이 밀려오는 순간
-  9.0~13.7초 : 밀려오는 물을 마음의 힘으로 막아 냈어.                 — 클라이맥스
-  13.8~20.0초: 친구들이 탄 비행기를 하늘로 둥실 띄워 올렸지.            — 비행기가 떠오름
-  20.1~23.5초: 진은 물결 속으로 사라졌어.                             — 물속으로
-  23.6~29.6초: 불타는 새 모양의 빛이 반짝, 하고 빛났대.               — 불사조 (마무리)
+컷 경계는 모두 full_story.wav 실측 발화 시각(무음 경계)이다. 자막 글자 = 그 구간에서 실제로 들리는 말.
+※ timeline.json 은 scene 14 를 한 줄(436.58~490.89)로만 갖고 있어 문장별 시각이 없다. 그래서 컷 시각은 추정하지 말고
+   full_story.wav 를 faster-whisper(small, word_timestamps) + silencedetect 로 다시 재서 넣을 것 (2026-12-10 재측정).
+   각 컷은 발화 뒤 실제 무음(0.3~0.9초)까지 포함해 컷 리듬을 만든다. 다음 문장이 시작되기 전에서 끊을 것.
+  0.0~5.3초  : 그때, 진 그레이가 조용히 비행기 밖으로 걸어 나갔어.        — 훅 (엔진이 꺼진 제트기, 물이 밀려옴)   [src 452.60~458.05]
+  5.4~7.0초  : 진은 두 손을 뻗어서,                                  — 물벽이 밀려오는 순간          [src 458.62~460.24]
+  7.1~10.6초 : 밀려오는 물을 마음의 힘으로 막아 냈어.                 — 클라이맥스                    [src 460.28~463.78]
+  10.7~16.2초: 그리고 동시에 친구들이 탄 비행기를 하늘로 둥실 띄워 올렸지. — 비행기가 떠오름            [src 463.72~469.30]
+  16.3~21.7초: 그리고 진은 물결 속으로 사라졌어. 친구들을 지키기 위해서 말이야. — 물속으로             [src 475.80~481.30]
+  21.8~28.4초: 하지만 호수 깊은 곳에서는 불타는 새 모양의 빛이 반짝, 하고 빛났대. — 불사조 (마무리) [src 481.62~488.05]
 긴 영상 유도 문구·엔딩 카드 없음. 끝은 1.35초 여운. 컷 전환 효과음 없음. 고정 카메라, 유혈 없음.
 그림은 1편 쇼츠와 같은 풀바디 픽셀 몸 틀 (xmen02_short.px.js + 1편 wlv/rgl), 2편 본편과 같은 색.
     node animation/marvel/px_build_08.js animation/marvel/xmen2.px.js
@@ -86,12 +90,12 @@ L3.AMB.update({"bg_lake02": "quiet", "bg_wall02": "quiet", "bg_under02": "quiet"
 
 # ---------------------------------------------------------------- 대사 (원본 시작, 끝, 한국어 자막, 영어 자막) — full_story.wav 무음 경계
 SEGS = [
-    (462.10, 468.55, "그때, 진 그레이가 조용히 비행기 밖으로 걸어 나갔어.", "Then Jean Grey quietly walked out of the jet."),
-    (470.05, 472.44, "진은 두 손을 뻗어서,", "Jean reached out with both hands,"),
-    (472.44, 477.15, "밀려오는 물을 마음의 힘으로 막아 냈어.", "and held back the rushing water with her mind."),
-    (478.80, 484.95, "친구들이 탄 비행기를 하늘로 둥실 띄워 올렸지.", "Then she floated the jet, with her friends inside, up into the sky."),
-    (496.10, 499.45, "진은 물결 속으로 사라졌어.", "Jean disappeared into the waves."),
-    (507.00, 513.05, "불타는 새 모양의 빛이 반짝, 하고 빛났대.", "Deep below, a burning bird of light flickered."),
+    (452.60, 458.05, "그때, 진 그레이가 조용히 비행기 밖으로 걸어 나갔어.", "Then Jean Grey quietly walked out of the jet."),
+    (458.62, 460.24, "진은 두 손을 뻗어서,", "Jean reached out with both hands,"),
+    (460.28, 463.78, "밀려오는 물을 마음의 힘으로 막아 냈어.", "and held back the rushing water with her mind."),
+    (463.72, 469.30, "그리고 동시에 친구들이 탄 비행기를 하늘로 둥실 띄워 올렸지.", "At the same time, she lifted the jet with her friends inside."),
+    (475.80, 481.30, "그리고 진은 물결 속으로 사라졌어. 친구들을 지키기 위해서 말이야.", "Then Jean vanished into the waves, to keep her friends safe."),
+    (481.62, 488.05, "하지만 호수 깊은 곳에서는 불타는 새 모양의 빛이 반짝, 하고 빛났대.", "But deep in the lake, a burning bird of light flickered."),
 ]
 VOICE = {}
 
