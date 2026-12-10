@@ -14,8 +14,8 @@ P = {"k": "#1b1630", "s": "#f2c79a", "S": "#d39a72", "y": "#f4c430", "Y": "#c890
 
 def outline(im):
     """스프라이트처럼 1px 진한 외곽선 (그림 바깥쪽)."""
-    a = np.asarray(im)[..., 3] > 0; o = np.zeros_like(a)
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)): o |= np.roll(np.roll(a, dy, 0), dx, 1)
+    a = np.asarray(im)[..., 3] > 0; o = np.zeros_like(a); pa = np.pad(a, 1)          # 가장자리에서 반대편으로 넘어가지 않게
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)): o |= pa[1 + dy:1 + dy + a.shape[0], 1 + dx:1 + dx + a.shape[1]]
     o &= ~a; arr = np.asarray(im).copy(); arr[o] = (27, 22, 48, 255); return Image.fromarray(arr)
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "NanumGothic-ExtraBold.ttf")
@@ -59,12 +59,11 @@ def wolverine(d):
     d.polygon([(26, 48), (64, 48), (62, 62), (54, 70), (36, 70), (28, 62)], fill=C("s"))
     d.polygon([(26, 46), (32, 46), (32, 60), (28, 58)], fill=C("h")); d.polygon([(64, 46), (58, 46), (58, 60), (62, 58)], fill=C("h"))   # 구레나룻
     d.line([(39, 62), (51, 62)], fill=C("S"))
-    for sx in (-1, 1):                                            # 양쪽 주먹 + 세 갈래 아다만티움 칼날
+    for sx in (-1, 1):                                            # 손은 화면 밖, 아래에서 솟은 세 갈래 칼날만
         fx = 45 + sx * 30
-        for k in (-1, 0, 1):                                      # 손가락 마디 사이에서 곧게 뻗는 세 칼날
-            x0 = fx + k * 4; x1 = fx + k * 5
-            d.polygon([(x0 - 1, 66), (x0 + 1, 66), (x1, 36)], fill=C("W")); d.line([(x0 - 1, 65), (x1, 37)], fill=C("w"))
-        d.rectangle((fx - 6, 66, fx + 6, 78), fill=C("s")); d.line([(fx - 5, 70), (fx + 5, 70)], fill=C("S")); d.rectangle((fx - 6, 76, fx + 6, 80), fill=C("y"))
+        for k in (-1, 0, 1):
+            x0 = fx + k * 4; x1 = fx + k * 7                          # 아래로 갈수록 모이는 부채꼴
+            d.polygon([(x0 - 1, N - 1), (x0 + 2, N - 1), (x1, 46)], fill=C("W")); d.line([(x0 - 1, N - 1), (x1, 47)], fill=C("w"))
 def captain(d):
     d.polygon([(28, 26), (45, 16), (62, 26), (64, 46), (26, 46)], fill=C("b"))
     d.polygon([(26, 46), (64, 46), (62, 62), (54, 70), (36, 70), (28, 62)], fill=C("s"))
