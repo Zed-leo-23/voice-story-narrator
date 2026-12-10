@@ -71,13 +71,22 @@ def deadpool(d):
     d.ellipse((24, 20, 66, 70), fill=C("r")); d.line([(45, 21), (45, 32)], fill=C("R"))
     d.ellipse((27, 34, 44, 54), fill=C("k")); d.ellipse((46, 34, 63, 54), fill=C("k"))
     d.polygon([(31, 41), (41, 44), (40, 47), (32, 46)], fill=C("w")); d.polygon([(59, 41), (49, 44), (50, 47), (58, 46)], fill=C("w"))
+def nightcrawler(d):
+    sk, sh, hr = "#4a5fc0", "#33449a", "#1a2050"
+    d.polygon([(28, 40), (16, 30), (22, 46), (28, 52)], fill=sh); d.polygon([(62, 40), (74, 30), (68, 46), (62, 52)], fill=sh)   # 뾰족한 귀
+    d.polygon([(28, 30), (45, 20), (62, 30), (64, 46), (62, 62), (54, 70), (36, 70), (28, 62), (26, 46)], fill=sk)        # 파란 얼굴
+    d.polygon([(26, 32), (32, 18), (45, 12), (58, 18), (64, 32), (56, 26), (45, 36), (34, 26)], fill=hr)                  # 앞머리 (가운데 뾰족)
+    d.polygon([(32, 41), (42, 44), (41, 47), (33, 46)], fill="#f6e04a"); d.polygon([(58, 41), (48, 44), (49, 47), (57, 46)], fill="#f6e04a")   # 노란 눈
+    d.line([(38, 61), (52, 61)], fill=sh); d.point([(41, 62), (49, 62)], fill=C("w"))                                     # 입 + 작은 송곳니
+    d.line([(36, 50), (38, 56)], fill=sh); d.line([(54, 50), (52, 56)], fill=sh)
 
 TILES = [("#c0283c", ironman, "cover_01_ironman.png"), ("#2f5fb8", captain, "cover_02_captain.png"), ("#8a8f9c", wolverine, "cover_03_wolverine.png"),
-         ("#2f5a64", deadpool, "cover_04_deadpool.png"), ("#c0283c", spider, "cover_05_spiderman.png"), ("#3f8cc8", cyclops, "cover_06_cyclops.png")]
+         ("#2f5a64", deadpool, "cover_04_deadpool.png"), ("#c0283c", spider, "cover_05_spiderman.png"), ("#3f8cc8", cyclops, "cover_06_cyclops.png"),
+         ("#8a2f4a", nightcrawler, "cover_07_nightcrawler.png")]
 
 if __name__ == "__main__":
     ims = []
     for bg, fn, name in TILES: p, im = tile(bg, fn, name); ims.append(im); print(p)
-    sheet = Image.new("RGB", (3 * 360, 2 * 360))
-    for i, im in enumerate(ims): sheet.paste(im.resize((360, 360), Image.NEAREST), ((i % 3) * 360, (i // 3) * 360))
+    cols = 4; sheet = Image.new("RGB", (cols * 360, -(-len(ims) // cols) * 360), "#202020")
+    for i, im in enumerate(ims): sheet.paste(im.resize((360, 360), Image.NEAREST), ((i % cols) * 360, (i // cols) * 360))
     sheet.save(os.path.join(OUT, "cover_sheet.png")); print(os.path.join(OUT, "cover_sheet.png"))
