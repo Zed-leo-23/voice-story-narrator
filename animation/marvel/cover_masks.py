@@ -82,7 +82,7 @@ def nightcrawler(d):
 
 TILES = [("#c0283c", ironman, "cover_01_ironman.png"), ("#2f5fb8", captain, "cover_02_captain.png"), ("#8a8f9c", wolverine, "cover_03_wolverine.png"),
          ("#2f5a64", deadpool, "cover_04_deadpool.png"), ("#c0283c", spider, "cover_05_spiderman.png"), ("#3f8cc8", cyclops, "cover_06_cyclops.png"),
-         ("#8a2f4a", nightcrawler, "cover_07_nightcrawler.png")]
+         ("#6a3fa0", nightcrawler, "cover_07_nightcrawler.png")]
 
 if __name__ == "__main__":
     ims = []
