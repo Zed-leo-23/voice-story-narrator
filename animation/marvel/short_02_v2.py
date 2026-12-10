@@ -1,4 +1,4 @@
-"""마블 예습 2편 엑스맨 2 — 30초 완결형 인스타 릴스 v2 + 영어 자막 병기 (1080x1920, 새 녹음 없음).
+"""마블 예습 2편 엑스맨 2 — 30초 완결형 인스타 릴스 v2 + 영어 자막 병기 (진 그레이 판. 2026-12-10 나이트크롤러 판은 short_02_nightcrawler.py) (1080x1920, 새 녹음 없음).
 1편 릴스(short_01_v2)와 같은 형식: 시리즈 태그 없음 · 로고 아래 2줄 한국어 훅 + 작은 영문 훅 1줄 · 대사마다 한국어 자막 + 그 아래 작은 영어 자막.
 릴리스 story-marvel-02 의 full_story.wav 에서 대사 6문장만 골라, 실제 무음 경계에서 잘라 0.1초 간격으로 이어 붙인다.
 컷 경계는 모두 full_story.wav 실측 발화 시각(무음 경계)이다. 자막 글자 = 그 구간에서 실제로 들리는 말.
@@ -140,7 +140,7 @@ def cuts(ep):
         out.append({"sc": i + 1, "a": a, "b": b, "s": [s]})
     return out
 
-EP = E.Episode(rec="marvel-02", voice="full_story.wav", out="marvel02_short_v2_en_sub.mp4", layout="short", specs=SPECS,
+EP = E.Episode(rec="marvel-02", voice="full_story.wav", out="marvel02_short_v2_jean_en_sub.mp4", layout="short", specs=SPECS,
                label="마블 예습 2편 · 엑스맨 2", cuts=cuts)
 EP.sway, EP.logo, EP.rev = False, False, "2.s1"
 resolve(EP)
@@ -157,8 +157,8 @@ A.BGM = os.path.join(E.ROOT, "animation", "music", "pad02.wav")   # 이 장면�
 
 FPS, SR = 30, 44100
 GAP, TAIL = 0.10, 1.35
-OUT = os.path.join(E.ROOT, "recordings", "marvel-02", "marvel02_short_v2_en_sub.mp4")
-SHEET34 = os.path.join(E.ROOT, "recordings", "marvel-02", "marvel02_short_v2_en_sub_crop_3x4.png")
+OUT = os.path.join(E.ROOT, "recordings", "marvel-02", "marvel02_short_v2_jean_en_sub.mp4")
+SHEET34 = os.path.join(E.ROOT, "recordings", "marvel-02", "marvel02_short_v2_jean_en_sub_crop_3x4.png")
 TITLE = [[("뜨지 않는 비행기, ", "#FFFFFF"), ("밀려오는 물길", "#7FD0FF")],
          [("진 그레이", "#FFB347"), ("는 왜 ", "#FFFFFF"), ("혼자 남았을까?", "#FF5A5A")]]
 EN_HOOK = "The jet can't fly. Why did Jean Grey stay behind?"
