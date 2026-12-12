@@ -2,55 +2,6 @@
   {
     "date": "2026-11-30",
     "source": "보내준 스크립트",
-    "title": "마블 1 엑스맨 이야기",
-    "link": "script:2026-11-30",
-    "topic": "마블 1 엑스맨"
-  },
-  {
-    "date": "2026-11-30",
-    "source": "보내준 스크립트",
-    "title": "마블 2 엑스맨 2 이야기",
-    "link": "script:2026-11-30",
-    "topic": "마블 2 엑스맨 2"
-  },
-  {
-    "date": "2026-11-30",
-    "source": "보내준 스크립트",
-    "title": "마블 3 캡틴 아메리카 퍼스트 어벤져 이야기",
-    "link": "script:2026-11-30",
-    "topic": "마블 3 캡틴 아메리카 퍼스트 어벤져"
-  },
-  {
-    "date": "2026-11-30",
-    "source": "보내준 스크립트",
-    "title": "마블 4 어벤져스 이야기",
-    "link": "script:2026-11-30",
-    "topic": "마블 4 어벤져스"
-  },
-  {
-    "date": "2026-11-30",
-    "source": "보내준 스크립트",
-    "title": "마블 5 어벤져스 인피니티 워 이야기",
-    "link": "script:2026-11-30",
-    "topic": "마블 5 어벤져스 인피니티 워"
-  },
-  {
-    "date": "2026-11-30",
-    "source": "보내준 스크립트",
-    "title": "마블 6 어벤져스 엔드게임 이야기",
-    "link": "script:2026-11-30",
-    "topic": "마블 6 어벤져스 엔드게임"
-  },
-  {
-    "date": "2026-11-30",
-    "source": "보내준 스크립트",
-    "title": "마블 7 로키 이야기",
-    "link": "script:2026-11-30",
-    "topic": "마블 7 로키"
-  },
-  {
-    "date": "2026-11-30",
-    "source": "보내준 스크립트",
     "title": "마블 8 샹치와 텐 링즈의 전설 이야기",
     "link": "script:2026-11-30",
     "topic": "마블 8 샹치와 텐 링즈의 전설"
@@ -264,5 +215,12 @@
     "link": "https://www.msn.com/en-us/travel/amusement-and-theme-parks/legoland-roller-coaster-nominated-for-best-new-theme-park-attraction/vi-AA2j82Rg",
     "topic": "레고",
     "category": "놀이"
+  },
+  {
+    "date": "2026-12-13",
+    "source": "보내준 스크립트",
+    "title": "수건코끼리 이야기",
+    "link": "script:2026-12-13",
+    "topic": "수건코끼리"
   }
 ]
