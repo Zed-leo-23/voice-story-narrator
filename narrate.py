@@ -221,6 +221,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--segment_gap_seconds", type=float, default=0.4, help="Silence between speakers in one scene")
     p.add_argument("--gap_seconds", type=float, default=0.9, help="Silence inserted between scenes")
     p.add_argument("--tail_seconds", type=float, default=2.0, help="Quiet left after the last word, so the ending can sink in")
+    p.add_argument(
+        "--calm",
+        action="store_true",
+        help="Gentle bedtime reading: one sentence at a time, about 15%% slower, "
+        "1.3s after each sentence, 1.1s around dialogue and 2.5s between scenes",
+    )
     return p
 
 
@@ -298,6 +304,15 @@ def main() -> None:
 
     stats = {"lines": 0, "flagged": 0, "still": 0}
     english = args.language.lower().startswith("en")
+    calm = args.calm and not english
+    if calm:
+        # A storyteller's breathing for little listeners: 1.2-1.5s after a
+        # sentence so the picture can form, about 1s around dialogue, 2-3s at
+        # a scene change. Made with the engine reading several sentences in
+        # one go, sentence ends were only about 0.3s apart.
+        args.segment_gap_seconds = max(args.segment_gap_seconds, 1.1)
+        args.gap_seconds = max(args.gap_seconds, 2.5)
+        args.tail_seconds = max(args.tail_seconds, 2.0)
 
     def make(name: str, text: str):
         cfg = voices[name][2]
@@ -309,7 +324,8 @@ def main() -> None:
             guidance_scale=float(cfg["guidance_scale"]),
             # A voice may read slower or faster. English is read a bit slower still:
             # the Korean voice samples otherwise rush English sentences together.
-            speed=float(cfg.get("speed", args.speed)) * (0.85 if english else 1.0),
+            # Calm reading is slowed the same way, to about 280 syllables a minute.
+            speed=float(cfg.get("speed", args.speed)) * (0.85 if english or calm else 1.0),
             # Pieces are already split by sentence (pieces_of): the engine
             # must not split them again, or a whisper or stray sound inside
             # one of its own chunks slips past the per-piece check.
@@ -481,7 +497,8 @@ def main() -> None:
 
     # English: one sentence (or "..." phrase) per piece with a longer breath between,
     # so "Once upon a time... (pause) on a snowy night" is heard as written.
-    piece_gap = np.zeros(int((0.6 if english else 0.35) * model.sampling_rate), dtype=np.float32)
+    # Calm: each piece is one sentence, so this is the pause after a sentence.
+    piece_gap = np.zeros(int((1.3 if calm else 0.6 if english else 0.35) * model.sampling_rate), dtype=np.float32)
 
     def speak(name: str, text: str) -> np.ndarray:
         """A line in pieces of whole sentences (about chunk_seconds each),
@@ -490,6 +507,10 @@ def main() -> None:
         # English is read at about 14 letters a second, Korean at about 5 syllables.
         if english:
             parts = pieces_of(text, 4.0, rate=14.0, min_seconds=0.7)
+        elif calm:
+            # One sentence a piece; only a very short one ("고마워.") rides with
+            # its neighbour, since a tiny piece tends to come out whispered.
+            parts = pieces_of(text, 0.0, min_seconds=1.2)
         else:
             parts = pieces_of(text, float(voices[name][2]["chunk_seconds"]))
         for k, piece in enumerate(parts):

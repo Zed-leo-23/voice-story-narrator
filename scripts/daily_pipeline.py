@@ -26,7 +26,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import kst  # noqa: E402
-from fetch_and_rewrite import build_todays_story, todays_custom_script  # noqa: E402
+from fetch_and_rewrite import build_todays_story, reading_style, todays_custom_script  # noqa: E402
 from firebase_hosting import deploy_narration_page  # noqa: E402
 from github_release import upload_release_asset  # noqa: E402
 from kakao import send_link_to_me  # noqa: E402
@@ -426,6 +426,9 @@ def run_once(
         "--guidance_scale", str(settings["guidance_scale"]),
         "--num_step", str(int(settings["num_step"])),
     ]
+    if reading_style() == "잔잔":
+        # Bedtime stories: slower, one sentence at a time, long pauses (narrate.py --calm).
+        cmd.append("--calm")
     # Print the narration log as it comes and keep a copy, so a failure can be reported.
     log_path = os.path.join(outdir, "narrate.log")
     with open(log_path, "w", encoding="utf-8") as log:

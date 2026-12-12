@@ -229,7 +229,8 @@ _UNSPEAKABLE = re.compile(r"[*#_~`>\[\]|]|[\U0001F000-\U0001FFFF☀-➿️]")
 def todays_custom_script() -> tuple[str, str, str | None] | None:
     """automation_state/scripts/<KST date>.txt, if present, is read aloud as
     written instead of the day's news. Optional header lines "주제: 낱말"
-    (topic) and "목소리: 엄마" (which recorded voice reads it) come first;
+    (topic), "목소리: 엄마" (which recorded voice reads it) and "읽기: 잔잔"
+    (gentle reading, see reading_style) come first;
     scenes are separated by blank lines. Returns (topic, text, voice)."""
     requested = os.environ.get("STORY_SCRIPT", "").strip()
     if requested:
@@ -250,9 +251,11 @@ def todays_custom_script() -> tuple[str, str, str | None] | None:
     while True:
         first_line, _, rest = text.partition("\n")
         key, sep, value = first_line.partition(":")
-        if not sep or key.strip() not in ("주제", "목소리"):
+        if not sep or key.strip() not in ("주제", "목소리", "읽기"):
             break
-        if key.strip() == "주제":
+        if key.strip() == "읽기":
+            pass  # reading style, see reading_style()
+        elif key.strip() == "주제":
             topic = value.strip() or topic
         else:
             voice = value.strip() or None
@@ -324,3 +327,20 @@ if __name__ == "__main__":
     )
     print("TOPIC:", t)
     print(s)
+
+
+def reading_style() -> str:
+    """The "읽기:" header of the requested story file ("잔잔" = calm, slow
+    bedtime reading with long pauses), or "" when there is none."""
+    requested = os.environ.get("STORY_SCRIPT", "").strip()
+    path = os.path.join(SCRIPTS_DIR, requested) if requested else os.path.join(SCRIPTS_DIR, f"{kst.today().isoformat()}.txt")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]*\.txt", os.path.basename(path)) or not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            key, sep, value = line.partition(":")
+            if not sep or key.strip() not in ("주제", "목소리", "읽기"):
+                break
+            if key.strip() == "읽기":
+                return value.strip()
+    return ""
