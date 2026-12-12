@@ -48,7 +48,22 @@
   - Kaggle 상태는 이 세션에서 직접 볼 수 없어요. 토큰이 GitHub Secrets에만 있기 때문이에요.
 - 19:45 UTC에 같은 7편으로 한 번만 다시 시작했어요.
   - 판단 이유: 오류 기록이 없으니 대본 문제가 아니라 실행 환경 문제일 가능성이 커요. 그래서 같은 내용으로 한 번 재시도하는 게 가장 안전하다고 봤어요.
-- (재시도 결과는 아래 갱신)
+- 결과: 첫 시도가 늦게 돌기 시작해 19:45~20:18 UTC에 7편이 모두 나왔어요. Kaggle 대기열에서 오래 기다린 것으로 보여요.
+  - 다시 시작한 작업도 돌고 있을 수 있어요. 그러면 같은 Release에 같은 녹음이 한 번 더 올라올 수 있어요.
+  - 내용은 같은 대본이라 문제는 없지만, Kaggle GPU 시간을 한 번 더 쓰게 돼요.
+
+| 편 | 길이 | 큰 소리 검사 | 링크 |
+|---|---|---|---|
+| 수건코끼리 | 8:48 | 0곳 | https://github.com/Zed-leo-23/voice-story-narrator/releases/tag/story-towel-elephant |
+| 보름달 찐빵 | 8:36 | 0곳 | https://github.com/Zed-leo-23/voice-story-narrator/releases/tag/story-moon-bun |
+| 우산 버스 | 8:15 | 0곳 | https://github.com/Zed-leo-23/voice-story-narrator/releases/tag/story-umbrella-bus |
+| 눈사람 우체국 | 8:27 | 0곳 | https://github.com/Zed-leo-23/voice-story-narrator/releases/tag/story-snowman-post |
+| 호박 기차 | 7:44 | 0곳 | https://github.com/Zed-leo-23/voice-story-narrator/releases/tag/story-pumpkin-train |
+| 양말 짝꿍 | 8:42 | 0곳 | https://github.com/Zed-leo-23/voice-story-narrator/releases/tag/story-sock-pair |
+| 이불 바다 | 8:16 | 0곳 | https://github.com/Zed-leo-23/voice-story-narrator/releases/tag/story-blanket-sea |
+
+- 로컬 파일은 `recordings/<id>/엉뚱한동화극장_<편 이름>편.wav`에 있어요.
+- 큰 소리 막기 규칙(짧은 외침 쓰지 않기)을 지켜 쓴 대본은 7편 모두 0곳이었어요.
 
 ## 못 한 일
 - **영어 호랑이와 곶감 애니메이션:** 원본 영상(mp4)을 저장소와 드라이브에서 찾지 못했어요. 파일을 보내 주시면 영어 녹음에 맞춰 다시 만들 수 있어요.
