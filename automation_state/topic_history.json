@@ -1,14 +1,6 @@
 [
   {
     "date": "2026-12-03",
-    "source": "cineplay",
-    "title": "[인터뷰] “고래 찍으러 갔다가 고래 편이 되었다.” 다큐멘터리 '고래의 바다' 이정준 감독",
-    "link": "https://www.cineplay.co.kr/ko-kr/articles/31111",
-    "topic": "고래",
-    "category": "바다"
-  },
-  {
-    "date": "2026-12-03",
     "source": "보내준 스크립트",
     "title": "The Dried Persimmon Scarier Than a Tiger 이야기",
     "link": "script:2026-12-03",
@@ -219,5 +211,12 @@
     "title": "보름달 찐빵 이야기",
     "link": "script:2026-12-13",
     "topic": "보름달 찐빵"
+  },
+  {
+    "date": "2026-12-13",
+    "source": "보내준 스크립트",
+    "title": "비 오는 날 우산 버스 이야기",
+    "link": "script:2026-12-13",
+    "topic": "비 오는 날 우산 버스"
   }
 ]
