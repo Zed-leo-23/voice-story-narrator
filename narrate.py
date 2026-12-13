@@ -310,8 +310,8 @@ def main() -> None:
         # sentence so the picture can form, about 1s around dialogue, 2-3s at
         # a scene change. Made with the engine reading several sentences in
         # one go, sentence ends were only about 0.3s apart.
-        args.segment_gap_seconds = max(args.segment_gap_seconds, 1.1)
-        args.gap_seconds = max(args.gap_seconds, 2.5)
+        args.segment_gap_seconds = max(args.segment_gap_seconds, 0.75)
+        args.gap_seconds = max(args.gap_seconds, 1.6)
         args.tail_seconds = max(args.tail_seconds, 2.0)
 
     def make(name: str, text: str):
@@ -325,7 +325,7 @@ def main() -> None:
             # A voice may read slower or faster. English is read a bit slower still:
             # the Korean voice samples otherwise rush English sentences together.
             # Calm reading is slowed the same way, to about 280 syllables a minute.
-            speed=float(cfg.get("speed", args.speed)) * (0.85 if english or calm else 1.0),
+            speed=float(cfg.get("speed", args.speed)) * (0.85 if english else (0.95 if calm else 1.0)),
             # Pieces are already split by sentence (pieces_of): the engine
             # must not split them again, or a whisper or stray sound inside
             # one of its own chunks slips past the per-piece check.
@@ -498,7 +498,7 @@ def main() -> None:
     # English: one sentence (or "..." phrase) per piece with a longer breath between,
     # so "Once upon a time... (pause) on a snowy night" is heard as written.
     # Calm: each piece is one sentence, so this is the pause after a sentence.
-    piece_gap = np.zeros(int((1.3 if calm else 0.6 if english else 0.35) * model.sampling_rate), dtype=np.float32)
+    piece_gap = np.zeros(int((0.6 if calm or english else 0.35) * model.sampling_rate), dtype=np.float32)
 
     def speak(name: str, text: str) -> np.ndarray:
         """A line in pieces of whole sentences (about chunk_seconds each),
