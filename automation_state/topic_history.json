@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-03",
-    "source": "보내준 스크립트",
-    "title": "The Dried Persimmon Scarier Than a Tiger 이야기",
-    "link": "script:2026-12-03",
-    "topic": "The Dried Persimmon Scarier Than a Tiger"
-  },
-  {
     "date": "2026-12-04",
     "source": "뉴스1",
     "title": "스키 못 타도 즐길 거리 가득…비발디파크 눈놀이장 개장",
@@ -218,5 +211,12 @@
     "title": "비 오는 날 우산 버스 이야기",
     "link": "script:2026-12-13",
     "topic": "비 오는 날 우산 버스"
+  },
+  {
+    "date": "2026-12-13",
+    "source": "보내준 스크립트",
+    "title": "눈사람 우체국 이야기",
+    "link": "script:2026-12-13",
+    "topic": "눈사람 우체국"
   }
 ]
