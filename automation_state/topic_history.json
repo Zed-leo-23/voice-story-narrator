@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-12-04",
-    "source": "Brick Fanatics",
-    "title": "First look at 11 more LEGO City 2027 sets, including a panda bus, popcorn tuk-tuk and more",
-    "link": "https://www.brickfanatics.com/first-look-at-11-more-lego-city-2027-sets",
-    "topic": "레고",
-    "category": "레고"
-  },
-  {
     "date": "2026-12-05",
     "source": "BusinessMole",
     "title": "Record Surge in Common Dolphin Sightings Off Western Scotland Linked to Warming Seas",
@@ -217,5 +209,12 @@
     "title": "호박 기차 이야기",
     "link": "script:2026-12-13",
     "topic": "호박 기차"
+  },
+  {
+    "date": "2026-12-13",
+    "source": "보내준 스크립트",
+    "title": "양말 짝꿍을 찾아서 이야기",
+    "link": "script:2026-12-13",
+    "topic": "양말 짝꿍을 찾아서"
   }
 ]
