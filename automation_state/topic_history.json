@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-12-05",
-    "source": "BusinessMole",
-    "title": "Record Surge in Common Dolphin Sightings Off Western Scotland Linked to Warming Seas",
-    "link": "https://www.businessmole.com/record-surge-in-common-dolphin-sightings-off-western-scotland-linked-to-warming-seas/",
-    "topic": "돌고래",
-    "category": "바다"
-  },
-  {
     "date": "2026-12-06",
     "source": "The Sun",
     "title": "Legoland reveals plans for huge Ninjago land expansion including a brand new rollercoaster",
@@ -216,5 +208,12 @@
     "title": "양말 짝꿍을 찾아서 이야기",
     "link": "script:2026-12-13",
     "topic": "양말 짝꿍을 찾아서"
+  },
+  {
+    "date": "2026-12-13",
+    "source": "보내준 스크립트",
+    "title": "이불 바다 항해 이야기",
+    "link": "script:2026-12-13",
+    "topic": "이불 바다 항해"
   }
 ]
