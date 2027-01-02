@@ -1,0 +1,742 @@
+{
+ "clip": "clipC_follow_me",
+ "duration_sec": 25.0,
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "total_frames": 750,
+ "note": "shots, lines and on-screen text follow BRIEF v2. There is no audio yet: words are spread by syllable inside the time of each line. After the voices are made, change start / end / start_frame / end_frame here; captions and mouths follow. shots[].clock maps a frame of the shot to the frame of the clock its motion was drawn with.",
+ "shots": [
+  {
+   "id": "S01",
+   "start_frame": 0,
+   "end_frame": 165,
+   "clock": [
+    [
+     0,
+     0
+    ],
+    [
+     166,
+     166
+    ]
+   ],
+   "title": "붉은 전광판에서 소강당의 숨은 문까지",
+   "desc": "클립 B 마지막과 같은 복도·같은 전광판·같은 카메라로 시작. 감시 화면이 깜빡이고, 종이 울리며 교장이 전광판 뒤에서 나와 지안을 부름. 쓰이지 않는 소강당, 관계자 외 출입금지 표지, 버튼을 누르면 숨은 문이 열림"
+  },
+  {
+   "id": "S02",
+   "start_frame": 166,
+   "end_frame": 240,
+   "clock": [
+    [
+     0,
+     96
+    ],
+    [
+     75,
+     171
+    ]
+   ],
+   "title": "비밀 본부",
+   "desc": "컴퓨터·스크린·예비 부품, 꺼진 듯 기댄 마루. 교장이 연구소장·중령·기술자 팀에게 지안을 소개"
+  },
+  {
+   "id": "S03",
+   "start_frame": 241,
+   "end_frame": 327,
+   "clock": [
+    [
+     0,
+     180
+    ],
+    [
+     87,
+     267
+    ]
+   ],
+   "title": "헬멧으로 보는 어제 복도 기록",
+   "desc": "지안이 헬멧을 쓰고 마루 시점의 전날 복도 기록을 재생. 학생은 번호 대상, 지안은 대상 321, 얼굴 인식·경로 로그"
+  },
+  {
+   "id": "S04",
+   "start_frame": 328,
+   "end_frame": 413,
+   "clock": [
+    [
+     0,
+     270
+    ],
+    [
+     86,
+     356
+    ]
+   ],
+   "title": "마루의 부탁",
+   "desc": "꺼진 듯 기댄 마루가 기계음 목소리로 도움을 요청. 얼굴 인식은 지안만 켜 둠"
+  },
+  {
+   "id": "S05",
+   "start_frame": 414,
+   "end_frame": 491,
+   "clock": [
+    [
+     0,
+     360
+    ],
+    [
+     78,
+     438
+    ]
+   ],
+   "title": "지안의 규칙, 복도 B",
+   "desc": "지안이 규칙을 말하고 종소리와 함께 출발. 연구소장·중령이 5미터 뒤에서 지켜봄"
+  },
+  {
+   "id": "S06",
+   "start_frame": 492,
+   "end_frame": 593,
+   "clock": [
+    [
+     0,
+     458
+    ],
+    [
+     25,
+     483
+    ],
+    [
+     33,
+     495
+    ],
+    [
+     102,
+     564
+    ]
+   ],
+   "title": "균형 시험",
+   "desc": "붐비는 복도, 넘어질 듯한 마루. 친구가 균형 시험이라며 밀어 보려 하고 학생들이 반응"
+  },
+  {
+   "id": "S07",
+   "start_frame": 594,
+   "end_frame": 667,
+   "clock": [
+    [
+     0,
+     574
+    ],
+    [
+     8,
+     582
+    ],
+    [
+     16,
+     600
+    ],
+    [
+     74,
+     658
+    ]
+   ],
+   "title": "행성 순서",
+   "desc": "교실 빈자리에 앉은 마루가 행성 순서 답을 정정해 소란이 남"
+  },
+  {
+   "id": "S08",
+   "start_frame": 668,
+   "end_frame": 749,
+   "clock": [
+    [
+     0,
+     660
+    ],
+    [
+     82,
+     742
+    ]
+   ],
+   "title": "둘 다 벌점",
+   "desc": "교실 카메라 렌즈, 벽면 스크린의 오라클. 지안·마루 둘 다 벌점, 공동체 점수 하락"
+  }
+ ],
+ "subtitles": [
+  {
+   "shot": "S01",
+   "speaker": "교장",
+   "text": "지안!",
+   "highlight": [
+    "지안"
+   ]
+  },
+  {
+   "shot": "S01",
+   "speaker": "내레이션",
+   "text": "교장이 데려간 곳은 교실이 아니었어.",
+   "highlight": [
+    "교실이 아니었어"
+   ]
+  },
+  {
+   "shot": "S02",
+   "speaker": "교장",
+   "text": "지안, 이쪽은 연구팀이다.",
+   "highlight": [
+    "지안",
+    "연구팀이다"
+   ]
+  },
+  {
+   "shot": "S03",
+   "speaker": "연구소장",
+   "text": "마루가 직접 너를 찾았어.",
+   "highlight": [
+    "마루가 직접 너를"
+   ]
+  },
+  {
+   "shot": "S04",
+   "speaker": "마루",
+   "text": "복도를 부딪히지 않고 지나가는 법, 알려줘.",
+   "highlight": [
+    "부딪히지 않고",
+    "알려줘"
+   ]
+  },
+  {
+   "shot": "S05",
+   "speaker": "지안",
+   "text": "그냥 날 따라와. 내가 하는 걸 봐.",
+   "highlight": [
+    "날 따라와"
+   ]
+  },
+  {
+   "shot": "S06",
+   "speaker": "친구",
+   "text": "균형 시험 한번 해볼까?",
+   "highlight": [
+    "균형 시험"
+   ]
+  },
+  {
+   "shot": "S07",
+   "speaker": "마루",
+   "text": "그 순서는 틀렸어요.",
+   "highlight": [
+    "틀렸어요"
+   ]
+  },
+  {
+   "shot": "S08",
+   "speaker": "오라클",
+   "text": "둘 다 벌점이야.",
+   "highlight": [
+    "벌점이야"
+   ]
+  }
+ ],
+ "on_screen_text": [
+  "소강당",
+  "관계자 외 출입금지",
+  "연구 본부",
+  "어제 기록",
+  "대상 321",
+  "얼굴 인식",
+  "복도 B",
+  "5m",
+  "행성 순서",
+  "교감 오라클",
+  "벌점",
+  "공동체 점수",
+  "관찰 중"
+ ],
+ "hl_colors": {
+  "y": "#FFE135",
+  "r": "#FF3B47",
+  "b": "#57D7FF"
+ },
+ "speakers": {
+  "narration": "내레이션",
+  "principal": "교장",
+  "director": "연구소장",
+  "maru": "마루",
+  "jian": "지안",
+  "friend": "친구",
+  "oracle": "오라클"
+ },
+ "sentences": [
+  {
+   "idx": 0,
+   "shot": "S01",
+   "speaker": "principal",
+   "text": "지안!",
+   "start": 1.3,
+   "end": 1.7,
+   "start_frame": 39,
+   "end_frame": 51,
+   "until": 2.533
+  },
+  {
+   "idx": 1,
+   "shot": "S01",
+   "speaker": "narration",
+   "text": "교장이 데려간 곳은 교실이 아니었어.",
+   "start": 3.133,
+   "end": 5.433,
+   "start_frame": 94,
+   "end_frame": 163
+  },
+  {
+   "idx": 2,
+   "shot": "S02",
+   "speaker": "principal",
+   "text": "지안, 이쪽은 연구팀이다.",
+   "start": 6.233,
+   "end": 7.933,
+   "start_frame": 187,
+   "end_frame": 238
+  },
+  {
+   "idx": 3,
+   "shot": "S03",
+   "speaker": "director",
+   "text": "마루가 직접 너를 찾았어.",
+   "start": 8.833,
+   "end": 10.533,
+   "start_frame": 265,
+   "end_frame": 316
+  },
+  {
+   "idx": 4,
+   "shot": "S04",
+   "speaker": "maru",
+   "text": "복도를 부딪히지 않고 지나가는 법, 알려줘.",
+   "start": 11.033,
+   "end": 13.733,
+   "start_frame": 331,
+   "end_frame": 412
+  },
+  {
+   "idx": 5,
+   "shot": "S05",
+   "speaker": "jian",
+   "text": "그냥 날 따라와. 내가 하는 걸 봐.",
+   "start": 13.9,
+   "end": 15.9,
+   "start_frame": 417,
+   "end_frame": 477
+  },
+  {
+   "idx": 6,
+   "shot": "S06",
+   "speaker": "friend",
+   "text": "균형 시험 한번 해볼까?",
+   "start": 17.5,
+   "end": 19.0,
+   "start_frame": 525,
+   "end_frame": 570
+  },
+  {
+   "idx": 7,
+   "shot": "S07",
+   "speaker": "maru",
+   "text": "그 순서는 틀렸어요.",
+   "start": 20.533,
+   "end": 21.833,
+   "start_frame": 616,
+   "end_frame": 655
+  },
+  {
+   "idx": 8,
+   "shot": "S08",
+   "speaker": "oracle",
+   "text": "둘 다 벌점이야.",
+   "start": 23.167,
+   "end": 24.467,
+   "start_frame": 696,
+   "end_frame": 735
+  }
+ ],
+ "words": [
+  {
+   "text": "지안!",
+   "start": 1.3,
+   "end": 1.7,
+   "sentence_idx": 0,
+   "hl": "b",
+   "start_frame": 39,
+   "end_frame": 51
+  },
+  {
+   "text": "교장이",
+   "start": 3.133,
+   "end": 3.593,
+   "sentence_idx": 1,
+   "hl": null,
+   "start_frame": 94,
+   "end_frame": 108
+  },
+  {
+   "text": "데려간",
+   "start": 3.593,
+   "end": 4.053,
+   "sentence_idx": 1,
+   "hl": null,
+   "start_frame": 108,
+   "end_frame": 122
+  },
+  {
+   "text": "곳은",
+   "start": 4.053,
+   "end": 4.36,
+   "sentence_idx": 1,
+   "hl": null,
+   "start_frame": 122,
+   "end_frame": 131
+  },
+  {
+   "text": "교실이",
+   "start": 4.36,
+   "end": 4.82,
+   "sentence_idx": 1,
+   "hl": "y",
+   "start_frame": 131,
+   "end_frame": 145
+  },
+  {
+   "text": "아니었어.",
+   "start": 4.82,
+   "end": 5.433,
+   "sentence_idx": 1,
+   "hl": "y",
+   "start_frame": 145,
+   "end_frame": 163
+  },
+  {
+   "text": "지안,",
+   "start": 6.233,
+   "end": 6.533,
+   "sentence_idx": 2,
+   "hl": "b",
+   "start_frame": 187,
+   "end_frame": 196
+  },
+  {
+   "text": "이쪽은",
+   "start": 6.733,
+   "end": 7.183,
+   "sentence_idx": 2,
+   "hl": null,
+   "start_frame": 202,
+   "end_frame": 216
+  },
+  {
+   "text": "연구팀이다.",
+   "start": 7.183,
+   "end": 7.933,
+   "sentence_idx": 2,
+   "hl": "y",
+   "start_frame": 216,
+   "end_frame": 238
+  },
+  {
+   "text": "마루가",
+   "start": 8.833,
+   "end": 9.343,
+   "sentence_idx": 3,
+   "hl": "b",
+   "start_frame": 265,
+   "end_frame": 281
+  },
+  {
+   "text": "직접",
+   "start": 9.343,
+   "end": 9.683,
+   "sentence_idx": 3,
+   "hl": "y",
+   "start_frame": 281,
+   "end_frame": 291
+  },
+  {
+   "text": "너를",
+   "start": 9.683,
+   "end": 10.023,
+   "sentence_idx": 3,
+   "hl": "y",
+   "start_frame": 291,
+   "end_frame": 301
+  },
+  {
+   "text": "찾았어.",
+   "start": 10.023,
+   "end": 10.533,
+   "sentence_idx": 3,
+   "hl": null,
+   "start_frame": 301,
+   "end_frame": 316
+  },
+  {
+   "text": "복도를",
+   "start": 11.033,
+   "end": 11.483,
+   "sentence_idx": 4,
+   "hl": null,
+   "start_frame": 331,
+   "end_frame": 345
+  },
+  {
+   "text": "부딪히지",
+   "start": 11.483,
+   "end": 12.083,
+   "sentence_idx": 4,
+   "hl": "y",
+   "start_frame": 345,
+   "end_frame": 363
+  },
+  {
+   "text": "않고",
+   "start": 12.083,
+   "end": 12.383,
+   "sentence_idx": 4,
+   "hl": "y",
+   "start_frame": 363,
+   "end_frame": 372
+  },
+  {
+   "text": "지나가는",
+   "start": 12.383,
+   "end": 12.983,
+   "sentence_idx": 4,
+   "hl": null,
+   "start_frame": 372,
+   "end_frame": 390
+  },
+  {
+   "text": "법,",
+   "start": 12.983,
+   "end": 13.133,
+   "sentence_idx": 4,
+   "hl": null,
+   "start_frame": 390,
+   "end_frame": 394
+  },
+  {
+   "text": "알려줘.",
+   "start": 13.283,
+   "end": 13.733,
+   "sentence_idx": 4,
+   "hl": "b",
+   "start_frame": 399,
+   "end_frame": 412
+  },
+  {
+   "text": "그냥",
+   "start": 13.9,
+   "end": 14.192,
+   "sentence_idx": 5,
+   "hl": null,
+   "start_frame": 417,
+   "end_frame": 426
+  },
+  {
+   "text": "날",
+   "start": 14.192,
+   "end": 14.338,
+   "sentence_idx": 5,
+   "hl": "y",
+   "start_frame": 426,
+   "end_frame": 431
+  },
+  {
+   "text": "따라와.",
+   "start": 14.338,
+   "end": 14.775,
+   "sentence_idx": 5,
+   "hl": "y",
+   "start_frame": 431,
+   "end_frame": 444
+  },
+  {
+   "text": "내가",
+   "start": 15.025,
+   "end": 15.317,
+   "sentence_idx": 5,
+   "hl": null,
+   "start_frame": 451,
+   "end_frame": 460
+  },
+  {
+   "text": "하는",
+   "start": 15.317,
+   "end": 15.608,
+   "sentence_idx": 5,
+   "hl": null,
+   "start_frame": 460,
+   "end_frame": 469
+  },
+  {
+   "text": "걸",
+   "start": 15.608,
+   "end": 15.754,
+   "sentence_idx": 5,
+   "hl": null,
+   "start_frame": 469,
+   "end_frame": 473
+  },
+  {
+   "text": "봐.",
+   "start": 15.754,
+   "end": 15.9,
+   "sentence_idx": 5,
+   "hl": null,
+   "start_frame": 473,
+   "end_frame": 477
+  },
+  {
+   "text": "균형",
+   "start": 17.5,
+   "end": 17.833,
+   "sentence_idx": 6,
+   "hl": "y",
+   "start_frame": 525,
+   "end_frame": 535
+  },
+  {
+   "text": "시험",
+   "start": 17.833,
+   "end": 18.167,
+   "sentence_idx": 6,
+   "hl": "y",
+   "start_frame": 535,
+   "end_frame": 546
+  },
+  {
+   "text": "한번",
+   "start": 18.167,
+   "end": 18.5,
+   "sentence_idx": 6,
+   "hl": null,
+   "start_frame": 546,
+   "end_frame": 555
+  },
+  {
+   "text": "해볼까?",
+   "start": 18.5,
+   "end": 19.0,
+   "sentence_idx": 6,
+   "hl": null,
+   "start_frame": 555,
+   "end_frame": 570
+  },
+  {
+   "text": "그",
+   "start": 20.533,
+   "end": 20.696,
+   "sentence_idx": 7,
+   "hl": null,
+   "start_frame": 616,
+   "end_frame": 621
+  },
+  {
+   "text": "순서는",
+   "start": 20.696,
+   "end": 21.183,
+   "sentence_idx": 7,
+   "hl": null,
+   "start_frame": 621,
+   "end_frame": 636
+  },
+  {
+   "text": "틀렸어요.",
+   "start": 21.183,
+   "end": 21.833,
+   "sentence_idx": 7,
+   "hl": "r",
+   "start_frame": 636,
+   "end_frame": 655
+  },
+  {
+   "text": "둘",
+   "start": 23.167,
+   "end": 23.367,
+   "sentence_idx": 8,
+   "hl": null,
+   "start_frame": 696,
+   "end_frame": 702
+  },
+  {
+   "text": "다",
+   "start": 23.367,
+   "end": 23.567,
+   "sentence_idx": 8,
+   "hl": null,
+   "start_frame": 702,
+   "end_frame": 708
+  },
+  {
+   "text": "벌점이야.",
+   "start": 23.667,
+   "end": 24.467,
+   "sentence_idx": 8,
+   "hl": "r",
+   "start_frame": 711,
+   "end_frame": 735
+  }
+ ],
+ "beats": {
+  "s01_in": 0,
+  "flicker_1": 0.3,
+  "flicker_2": 0.6,
+  "bell": 0.8,
+  "principal_in": 1.0,
+  "call": 1.3,
+  "turn": 1.45,
+  "follow": 1.95,
+  "aud_in": 2.533,
+  "press": 2.933,
+  "door": 3.133,
+  "line1": 3.133,
+  "glow": 3.333,
+  "s02_in": 5.533,
+  "principal": 6.233,
+  "s03_in": 8.033,
+  "helmet": 8.363,
+  "dive": 8.563,
+  "play": 8.663,
+  "director": 8.833,
+  "lock": 9.783,
+  "crash": 10.533,
+  "s04_in": 10.933,
+  "maru_1": 11.033,
+  "only": 12.533,
+  "s05_in": 13.8,
+  "jian": 13.9,
+  "chime": 14.9,
+  "go": 15.0,
+  "five_m": 15.9,
+  "s06_in": 16.4,
+  "trip": 16.683,
+  "catch": 17.233,
+  "friend": 17.5,
+  "push": 19.1,
+  "sway": 19.2,
+  "s07_in": 19.8,
+  "seat": 19.967,
+  "hand": 20.333,
+  "maru_2": 20.533,
+  "wrong": 21.233,
+  "swap": 21.433,
+  "uproar": 21.733,
+  "s08_in": 22.267,
+  "red": 22.517,
+  "screen": 22.817,
+  "oracle": 23.167,
+  "card_1": 23.197,
+  "card_2": 23.467,
+  "stamp": 23.767,
+  "score": 24.017,
+  "led_blink": 24.467,
+  "end": 25.0
+ }
+}
