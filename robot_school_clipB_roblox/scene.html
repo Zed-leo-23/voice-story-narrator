@@ -19,8 +19,6 @@ html,body{width:720px;height:1280px;overflow:hidden;background:#000}
 #cap .w.y{color:#FFE135}
 #cap .w.b{color:#57D7FF}
 #cap .w.r{color:#FF3B47}
-#chip{position:absolute;left:0;width:720px;height:37.333px;display:none;justify-content:center;z-index:61}
-#chip span{display:block;padding:4px 14px 5px;border-radius:19px;background:rgba(8,10,20,.72);color:#FFF;font-family:'NanumGothic',sans-serif;font-weight:800;font-size:22.667px;line-height:28px;white-space:nowrap}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script>
@@ -35,7 +33,6 @@ window.addEventListener('unhandledrejection', (e) => { window.__bootError = Stri
 <svg id="words" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg"></svg>
 <canvas id="fx" width="720" height="1280"></canvas>
 <div id="flash"></div>
-<div id="chip"></div>
 <div id="cap"></div>
 <script type="module">
 import * as THREE from "three";
@@ -1107,7 +1104,7 @@ function makeSparks(parent, events) {
   return (t) => { let any = false; L.forEach((l, i) => { const a = t - l.t; if (a <= 0 || a > l.T || t >= l.end) { im.setMatrixAt(i, instM.makeScale(0, 0, 0)); return; } any = true; const k = 2.6, e = (1 - Math.exp(-k * a)) / k, w = Math.exp(-k * a); instS.set(l.v[0] * w, l.v[1] * w - l.g * a, l.v[2] * w); const sp = instS.length(); instQ.setFromUnitVectors(Z1, instS.normalize()); const f = 1 - a / l.T; instP.set(l.p[0] + l.v[0] * e, l.p[1] + l.v[1] * e - l.g * a * a / 2, l.p[2] + l.v[2] * e); im.setMatrixAt(i, instM.compose(instP, instQ, instS.set(l.s * (.4 + .6 * f), l.s * (.4 + .6 * f), Math.min(1.3, .09 + sp * .055) * (.35 + .65 * f)))); }); im.visible = any; im.instanceMatrix.needsUpdate = true; };
 }
 // ################################################################ overlays: 2D canvas, captions, speaker chip, state of one frame
-const $ = (id) => document.getElementById(id), cvs = $('c'), fxEl = $('fx'), fx = fxEl.getContext('2d'), flashEl = $('flash'), capEl = $('cap'), chipEl = $('chip');
+const $ = (id) => document.getElementById(id), cvs = $('c'), fxEl = $('fx'), fx = fxEl.getContext('2d'), flashEl = $('flash'), capEl = $('cap');
 const CAP_POP = [.85, .94, 1.03, 1.06, 1], frameOf = (t) => Math.floor(t * FPS + .01);
 const word = (si, i) => T.words.filter((w) => w.sentence_idx === si)[i], saying = (t, si) => T.words.some((w) => w.sentence_idx === si && t >= w.start && t < w.end);
 const flap = (t, si, off = 0) => saying(t, si) && ((frameOf(t) + off >> 2) & 1) === 0;      // mouth open, four frames on, four frames off, only inside voiced words
@@ -1119,12 +1116,15 @@ function sliceGlitch(ctx, src, t, amt, clip, color, seed = 1, n = 9) {
   ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 5; i++) { const a = hash(f * 5.1 + i * 17.3 + seed), b = hash(f * 9.7 + i * 2.9 + seed); if (b > .25 + amt * .7) continue; ctx.globalAlpha = .16 + .3 * amt * hash(i + f); ctx.fillStyle = color; ctx.fillRect(x0, y0 + a * h, w, 3 + 26 * b); } ctx.restore();
 }
 function captions(t) {                                                                            // all words of the sentence keep their seat; each pops in at its own start
-  capEl.replaceChildren(); capEl.style.display = 'none'; chipEl.replaceChildren(); chipEl.style.display = 'none';
+  capEl.replaceChildren(); capEl.style.display = 'none'; capEl.dataset.chip = '';
   const sent = T.sentences.find((s) => CHIPS[s.speaker] && t >= s.start - .05 && t < cutAfter(s.end)), cur = T.words.filter((w) => w.start <= t).pop(), idx = sent ? sent.idx : cur ? cur.sentence_idx : -1; if (idx < 0) return;
   const words = T.words.filter((w) => w.sentence_idx === idx); if (t >= cutAfter(words[words.length - 1].end)) return;
   capEl.style.display = 'flex';
   for (const w of words) { const e = document.createElement('span'); e.className = 'w' + (w.hl ? ' ' + w.hl : ''); e.textContent = w.text; const on = t >= w.start, i = Math.min(4, Math.floor((t - w.start) * FPS + .01)); e.style.opacity = on ? 1 : 0; e.style.transform = `scale(${on ? CAP_POP[i] : 1})`; capEl.append(e); }
-  if (sent) { const rows = new Set([...capEl.children].map((e) => e.offsetTop)).size, e = document.createElement('span'); e.textContent = CHIPS[sent.speaker]; chipEl.append(e); chipEl.style.display = 'flex'; chipEl.style.top = `${1060 - rows * 31.333 - 50.667}px`; }
+  if (sent) {                                                                                     // the speaker's chip is drawn on the canvas at whole pixels: the browser's own rounded corners are not the same bytes every time
+    const rows = new Set([...capEl.children].map((e) => e.offsetTop)).size, name = CHIPS[sent.speaker], y = Math.round(1060 - rows * 31.333 - 50.667), g = fx; capEl.dataset.chip = name; g.save(); g.font = `800 22.667px ${TAG}`;
+    const w = 2 * Math.round(g.measureText(name).width / 2 + 14); g.fillStyle = 'rgba(8,10,20,.72)'; g.beginPath(); g.roundRect(W / 2 - w / 2, y, w, 37, 18.5); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(name, W / 2, y + 26); g.restore();
+  }
 }
 const show = (...g) => g.forEach((q) => { q.visible = true; });
 const CAST = [maruF, maru, jianF, jian, oracle, friendB, friendG, principal, director, ltcol, colonel, cleaner, ...PU];
@@ -1258,7 +1258,7 @@ const SHOT = {
   // S05 the principal introduces him
   S05(t) {
     show(AU, BACKS); mood({ ...DAY, from: [-7, 15, 13], at: [0, 3, -1], sunI: 1.7, hemiI: 1.02, span: 14, p1: ['#9fe4ff', 16, [.2, 8, -5]] }); auEmb.e.scale.setScalar(1); auEmb.rs.forEach((r, i) => { r.visible = true; r.scale.setScalar(.8); r.rotation.z = t * (i ? -.3 : .4); auEmb.rm[i].opacity = .55; }); aim(auEye, 1.7, 5, 0);
-    const mw = word(2, 7), tk = flap(t, 2), gest = spring(t - mw.start + .14, 11, 8) * (1 - smooth(16.75, 17.0, t)), bd = smooth(13.55, 14.0, t) * .6; const p = mix({ ...FOLD, yaw: 10 }, { ...FOLD, clasp: .4, yaw: 8, armR: [58, 31, 22, 0] }, clamp(gest, 0, 1.1)); put(principal, { ...p, x: -1.25, y: STG, z: -1.9, lean: 2 + 1.2 * Math.sin(t * 3.4) * bd, head: [2 + 2 * Math.sin(t * 7) * (saying(t, 2) ? 1 : 0), 10 * Math.sin(t * .9) + 24 * clamp(gest), 2 * Math.sin(t * 1.3)], face: tk ? 'kindTalk' : blinkAt(t, 4) ? 'kindBlink' : 'kind' }, AD);
+    const mw = word(2, 7), tk = flap(t, 2), gest = spring(t - mw.start + .14, 11, 8) * (1 - smooth(16.75, 17.0, t)) * (1 - .62 * pulse(t, B.bow_1 - .02, 16.56, .18)), bd = smooth(13.55, 14.0, t) * .6; const p = mix({ ...FOLD, yaw: 10 }, { ...FOLD, clasp: .4, yaw: 8, armR: [58, 31, 22, 0] }, clamp(gest, 0, 1.1)); put(principal, { ...p, x: -1.25, y: STG, z: -1.9, lean: 2 + 1.2 * Math.sin(t * 3.4) * bd, head: [2 + 2 * Math.sin(t * 7) * (saying(t, 2) ? 1 : 0), 10 * Math.sin(t * .9) + 24 * clamp(gest), 2 * Math.sin(t * 1.3)], face: tk ? 'kindTalk' : blinkAt(t, 4) ? 'kindBlink' : 'kind' }, AD);
     const sw = Math.sin(t * 2.7) * .8 + .5 * Math.sin(t * 4.9), bw = pulse(t, B.bow_1 + .02, 16.5, .2), ws = wobble(t - 16.48, 11, 3.5); put(maru, { x: 2.28 + .05 * sw, y: STG, z: -2.9, yaw: -6, side: 3.2 * sw + 5 * ws, lean: 2 + 34 * bw + 8 * ws, roll: -3 * sw, armL: [4 - 20 * bw, 9 + 6 * Math.max(0, sw) + 14 * bw, 12], armR: [4 - 20 * bw, 9 - 6 * Math.min(0, sw) + 14 * bw, 12], legL: [2, 5, 4], legR: [2, 5, 4], head: [-2 + 12 * bw, -8 + 5 * Math.sin(t * 1.1), -3 * sw], face: bw > .4 ? 'shyBlink' : blinkAt(t, 6, 1.9) ? 'shyBlink' : t < 14.9 ? 'shyAway' : 'shy' });
     [[PU[3], 4.35, -4.6], [PU[8], -5.4, -5.0]].forEach(([k, x, z], i) => put(k, { x, y: STG, z, yaw: x > 0 ? -14 : 14, armL: [2, 4, 8], armR: [2, 4, 8], head: [0, x > 0 ? -18 : 30, 0], face: blinkAt(t, i + 2) ? 'softBlink' : 'soft' }));
     [[PU[4], -2.55, 6.4], [jian, 0, 6.4], [PU[5], 2.55, 6.4], [PU[14], -1.35, 9.4], [PU[9], 1.35, 9.4]].forEach(([k, x, z], i) => { if (k === jian) jian.pack.visible = false; put(k, { ...sitP(t, i), x, y: -1.45, z, yaw: 180, head: [-7, (x < 1 ? -5 : 6) + 7 * Math.sin(t * .8 + i) - 9 * smooth(15.9, 16.3, t) * (k === jian ? 1 : .4), 5 * Math.sin(i * 3)], face: 'soft' }); });
