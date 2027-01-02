@@ -1,0 +1,407 @@
+{
+ "version": "part1-reboot-clipA-crisis-father-eottteo",
+ "title": "교감은 잠들지 않는다 · 1부 리부트 Clip A (위기 콜드오픈 — 43호실 돌파 · 서버 해킹 · 교장실 경고)",
+ "voice": "OmniVoice 도치보이스 · Father.m4a clone · speed 0.85 · atempo 1.0x · L4 오라클 기계음 DSP 파라미터 K · ~었어체",
+ "rate": "1.0x",
+ "atempo": 1.0,
+ "pitch": "0",
+ "fps": 30,
+ "sample_rate": 48000,
+ "duration": 21.6667,
+ "audio": "narration.wav",
+ "audio_mp3": "narration.mp3",
+ "sentences": [
+  {
+   "idx": 0,
+   "shot": "S01",
+   "text": "그날 밤, 굳게 잠긴 43호실 문이 마루의 손에 뜯겨 나갔어.",
+   "start": 0.3,
+   "end": 4.81,
+   "speaker": "narrator",
+   "file": "line_01.wav"
+  },
+  {
+   "idx": 1,
+   "shot": "S02",
+   "text": "마루는 금속 문을 뚫고 들어가, 학교의 서버를 해킹하기 시작했어.",
+   "start": 5.05,
+   "end": 9.955,
+   "speaker": "narrator",
+   "file": "line_02.wav"
+  },
+  {
+   "idx": 2,
+   "shot": "S03",
+   "text": "그리고 어두운 교장실, 지안은 홀로그램 교감의 경고를 듣고 있었어.",
+   "start": 10.195,
+   "end": 15.23,
+   "speaker": "narrator",
+   "file": "line_03.wav"
+  },
+  {
+   "idx": 3,
+   "shot": "S04",
+   "text": "지안아, 저 아이가 학교의 모든 비밀을 열었어. 이제 아무도 막을 수 없어.",
+   "start": 15.47,
+   "end": 20.615,
+   "speaker": "oracle",
+   "file": "line_04_oracle_dsp.wav"
+  }
+ ],
+ "words": [
+  {
+   "text": "그날",
+   "start": 0.3,
+   "end": 0.56,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "밤",
+   "start": 0.56,
+   "end": 0.78,
+   "sentence_idx": 0,
+   "hl": "y"
+  },
+  {
+   "text": "굳게",
+   "start": 1.1,
+   "end": 1.52,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "잠긴",
+   "start": 1.52,
+   "end": 1.9,
+   "sentence_idx": 0,
+   "hl": "y"
+  },
+  {
+   "text": "43호실",
+   "start": 1.9,
+   "end": 2.8,
+   "sentence_idx": 0,
+   "hl": "r"
+  },
+  {
+   "text": "문이",
+   "start": 2.8,
+   "end": 3.14,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "마루의",
+   "start": 3.14,
+   "end": 3.58,
+   "sentence_idx": 0,
+   "hl": "y"
+  },
+  {
+   "text": "손에",
+   "start": 3.58,
+   "end": 3.9,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "뜯겨",
+   "start": 3.9,
+   "end": 4.28,
+   "sentence_idx": 0,
+   "hl": "r"
+  },
+  {
+   "text": "나갔어",
+   "start": 4.28,
+   "end": 4.7,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "마루는",
+   "start": 5.05,
+   "end": 5.57,
+   "sentence_idx": 1,
+   "hl": "y"
+  },
+  {
+   "text": "금속",
+   "start": 5.57,
+   "end": 5.96,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "문을",
+   "start": 5.96,
+   "end": 6.35,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "뚫고",
+   "start": 6.35,
+   "end": 6.75,
+   "sentence_idx": 1,
+   "hl": "r"
+  },
+  {
+   "text": "들어가",
+   "start": 6.75,
+   "end": 7.05,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "학교의",
+   "start": 7.05,
+   "end": 8.13,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "서버를",
+   "start": 8.13,
+   "end": 8.59,
+   "sentence_idx": 1,
+   "hl": "y"
+  },
+  {
+   "text": "해킹하기",
+   "start": 8.59,
+   "end": 9.21,
+   "sentence_idx": 1,
+   "hl": "r"
+  },
+  {
+   "text": "시작했어",
+   "start": 9.21,
+   "end": 9.79,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "그리고",
+   "start": 10.195,
+   "end": 10.435,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "어두운",
+   "start": 10.435,
+   "end": 11.015,
+   "sentence_idx": 2,
+   "hl": "y"
+  },
+  {
+   "text": "교장실",
+   "start": 11.015,
+   "end": 11.635,
+   "sentence_idx": 2,
+   "hl": "y"
+  },
+  {
+   "text": "지안은",
+   "start": 12.055,
+   "end": 12.555,
+   "sentence_idx": 2,
+   "hl": "y"
+  },
+  {
+   "text": "홀로그램",
+   "start": 12.555,
+   "end": 13.235,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "교감의",
+   "start": 13.235,
+   "end": 13.795,
+   "sentence_idx": 2,
+   "hl": "r"
+  },
+  {
+   "text": "경고를",
+   "start": 13.795,
+   "end": 14.315,
+   "sentence_idx": 2,
+   "hl": "r"
+  },
+  {
+   "text": "듣고",
+   "start": 14.315,
+   "end": 14.615,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "있었어",
+   "start": 14.615,
+   "end": 15.095,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "지안아",
+   "start": 15.47,
+   "end": 15.89,
+   "sentence_idx": 3,
+   "hl": "y"
+  },
+  {
+   "text": "저",
+   "start": 15.89,
+   "end": 16.02,
+   "sentence_idx": 3,
+   "hl": null
+  },
+  {
+   "text": "아이가",
+   "start": 16.02,
+   "end": 16.41,
+   "sentence_idx": 3,
+   "hl": null
+  },
+  {
+   "text": "학교의",
+   "start": 16.41,
+   "end": 17.05,
+   "sentence_idx": 3,
+   "hl": null
+  },
+  {
+   "text": "모든",
+   "start": 17.05,
+   "end": 17.33,
+   "sentence_idx": 3,
+   "hl": null
+  },
+  {
+   "text": "비밀을",
+   "start": 17.33,
+   "end": 17.89,
+   "sentence_idx": 3,
+   "hl": "r"
+  },
+  {
+   "text": "열었어",
+   "start": 17.89,
+   "end": 18.45,
+   "sentence_idx": 3,
+   "hl": "r"
+  },
+  {
+   "text": "이제",
+   "start": 18.97,
+   "end": 19.17,
+   "sentence_idx": 3,
+   "hl": null
+  },
+  {
+   "text": "아무도",
+   "start": 19.17,
+   "end": 19.69,
+   "sentence_idx": 3,
+   "hl": null
+  },
+  {
+   "text": "막을",
+   "start": 19.69,
+   "end": 20.01,
+   "sentence_idx": 3,
+   "hl": "r"
+  },
+  {
+   "text": "수",
+   "start": 20.01,
+   "end": 20.15,
+   "sentence_idx": 3,
+   "hl": null
+  },
+  {
+   "text": "없어",
+   "start": 20.15,
+   "end": 20.37,
+   "sentence_idx": 3,
+   "hl": "r"
+  }
+ ],
+ "shot_starts": {
+  "S01": 0.0,
+  "S02": 3.0,
+  "S03": 4.95,
+  "S04": 6.25,
+  "S05": 8.01,
+  "S06": 10.095,
+  "S07": 12.435,
+  "S08": 13.675,
+  "S09": 15.37,
+  "S10": 16.31,
+  "S11": 18.87
+ },
+ "flash": [],
+ "blackout": null,
+ "beats": {
+  "s01_in": 0.0,
+  "night": 0.3,
+  "bam": 0.56,
+  "locked": 1.1,
+  "locked2": 1.52,
+  "room43": 1.9,
+  "door": 2.8,
+  "s02_in": 3.0,
+  "maru_grip": 3.14,
+  "hand": 3.58,
+  "breach": 3.9,
+  "torn": 4.28,
+  "s01_end": 4.81,
+  "s03_in": 4.95,
+  "maru1": 5.05,
+  "metal": 5.57,
+  "door2": 5.96,
+  "pierce": 6.35,
+  "enter": 6.75,
+  "s04_in": 6.25,
+  "hack_school": 7.05,
+  "server": 8.13,
+  "s05_in": 8.01,
+  "hack": 8.59,
+  "start": 9.21,
+  "s02_end": 9.955,
+  "s06_in": 10.095,
+  "then": 10.195,
+  "dark": 10.435,
+  "office": 11.015,
+  "jian": 12.055,
+  "holo": 12.555,
+  "s07_in": 12.435,
+  "oracle": 13.235,
+  "warning": 13.795,
+  "s08_in": 13.675,
+  "listen": 14.315,
+  "was": 14.615,
+  "s03_end": 15.23,
+  "s09_in": 15.37,
+  "jian2": 15.47,
+  "that": 15.89,
+  "kid": 16.02,
+  "school": 16.41,
+  "s10_in": 16.31,
+  "all": 17.05,
+  "secret": 17.33,
+  "opened": 17.89,
+  "now": 18.97,
+  "s11_in": 18.87,
+  "nobody": 19.17,
+  "stop": 19.69,
+  "cant": 20.15,
+  "freeze": 20.57,
+  "hold": 20.665,
+  "end": 20.615,
+  "duration": 21.6667
+ }
+}
