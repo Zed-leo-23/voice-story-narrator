@@ -1,0 +1,62 @@
+{
+ "clip": "kettlebear_roblox_grip",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration_sec": 18.4,
+ "total_frames": 552,
+ "audio": null,
+ "shots": [
+  {
+   "id": "ttb",
+   "title": "TTB",
+   "caption": "TTB는 좁은 너비",
+   "grip": "narrow",
+   "grip_width": 2.32,
+   "start_frame": 0,
+   "end_frame": 110,
+   "peak_sec": 1.5,
+   "hold_until_sec": 2.5
+  },
+  {
+   "id": "pull",
+   "title": "Pull up",
+   "caption": "Pull up은 중간 너비",
+   "grip": "medium",
+   "grip_width": 3.7,
+   "start_frame": 111,
+   "end_frame": 221,
+   "peak_sec": 5.2,
+   "hold_until_sec": 6.2
+  },
+  {
+   "id": "bmu",
+   "title": "BMU",
+   "caption": "BMU는 중간 너비",
+   "grip": "medium",
+   "grip_width": 3.7,
+   "start_frame": 222,
+   "end_frame": 332,
+   "peak_sec": 9.15,
+   "hold_until_sec": 10.05
+  },
+  {
+   "id": "ctb",
+   "title": "CTB Pull up",
+   "caption": "CTB Pull up은 넓은 너비",
+   "grip": "wide",
+   "grip_width": 5.7,
+   "start_frame": 333,
+   "end_frame": 443,
+   "peak_sec": 12.55,
+   "hold_until_sec": 13.6
+  },
+  {
+   "id": "end",
+   "title": "4칸 비교",
+   "caption": "TTB / Pull up / BMU / CTB Pull up",
+   "start_frame": 444,
+   "end_frame": 551
+  }
+ ]
+}
