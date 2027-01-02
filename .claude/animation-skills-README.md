@@ -52,7 +52,8 @@ bash .claude/kit/setup.sh
   `gsap.min.js`(cdnjs), HyperFrames(`npx hyperframes@0.8.34`) 설치. 실패 시 `kit/setup.sh` 안의 안내대로 재실행.
 - **`--voice`는 쓰지 않습니다.** 약 1GB(Kokoro 음성 + Parakeet 단어 타이밍 모델)를 내려받는 옵션이라 이 저장소에는 설치하지 않았습니다.
   `/stick-figure`·`/zach-3d-films`의 무료 음성·단어 타이밍이 정말 필요할 때만 `bash .claude/kit/setup.sh --voice`로 추가하세요.
-- `setup.sh`가 만드는 `node_modules/`, `vendor/`, `.venv/`, `models/`는 커밋하지 않습니다.
+- `setup.sh`가 만드는 `node_modules/`, `vendor/`, `.venv/`, `models/`, `.browser_path`는 커밋하지 않습니다.
+- **클라우드(`claude.ai/code`) 자동 우회**: Playwright Chromium 다운로드가 막히면(403) 실패하지 않고 이미 설치된 `chrome-headless-shell`/`chromium`/`google-chrome`을 찾아 `.claude/kit/.browser_path`에 기록하며(렌더 전 `export HYPERFRAMES_BROWSER_PATH="$(cat .claude/kit/.browser_path)"`, `/stick-figure`는 `CHROME`에도 같은 경로), `cdnjs`가 막히면 GSAP을 npm `gsap@3.12.5`로 받고, HyperFrames 텔레메트리는 `HYPERFRAMES_NO_TELEMETRY=1`로 끕니다.
 
 ## 쓰는 법
 
