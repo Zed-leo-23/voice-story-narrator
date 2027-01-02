@@ -1,0 +1,342 @@
+{
+ "version": "part1-reboot-clipB-rewind-intro",
+ "title": "교감은 잠들지 않는다 · 1부 리부트 Clip B (VHS 되감기 → 화창한 AI 학교 도입부 · 교장의 마루 소개 · 마루 첫인사)",
+ "voice": "내레이션 = Father.m4a speed 0.85 / 마루 = dole 2.m4a speed 1.0 / 교장·학생들 = 웅성웅성 SFX + 자막 (TTS 없음)",
+ "rate": "1.0x",
+ "atempo": 1.0,
+ "pitch": "0",
+ "fps": 30,
+ "sample_rate": 48000,
+ "duration": 25.0,
+ "audio": "narration.wav",
+ "audio_mp3": "narration.mp3",
+ "sentences": [
+  {
+   "idx": 0,
+   "shot": "S02",
+   "text": "이 세상은, AI 교육이 완성된 세상이었어.",
+   "start": 3.15,
+   "end": 5.99,
+   "speaker": "narration"
+  },
+  {
+   "idx": 1,
+   "shot": "S03",
+   "text": "모든 학생이 완벽한 점수, 완벽한 규칙 안에서 자라는 곳… 적어도 겉보기엔 그랬지.",
+   "start": 6.6,
+   "end": 12.66,
+   "speaker": "narration"
+  },
+  {
+   "idx": 2,
+   "shot": "S05",
+   "text": "오늘부터 우리 학교에 전학 온 새 친구, 마루를 소개한다.",
+   "start": 13.55,
+   "end": 16.78,
+   "speaker": "principal_mumble"
+  },
+  {
+   "idx": 3,
+   "shot": "S06",
+   "text": "와, 진짜 로봇이야?",
+   "start": 17.25,
+   "end": 18.72,
+   "speaker": "students_mumble"
+  },
+  {
+   "idx": 4,
+   "shot": "S07",
+   "text": "안녕하세요… 마루라고 합니다.",
+   "start": 19.6,
+   "end": 21.96,
+   "speaker": "maru"
+  }
+ ],
+ "words": [
+  {
+   "text": "이",
+   "start": 3.15,
+   "end": 3.29,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "세상은,",
+   "start": 3.29,
+   "end": 3.79,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "AI",
+   "start": 3.79,
+   "end": 4.13,
+   "sentence_idx": 0,
+   "hl": "y"
+  },
+  {
+   "text": "교육이",
+   "start": 4.13,
+   "end": 4.67,
+   "sentence_idx": 0,
+   "hl": "y"
+  },
+  {
+   "text": "완성된",
+   "start": 4.67,
+   "end": 5.21,
+   "sentence_idx": 0,
+   "hl": "y"
+  },
+  {
+   "text": "세상이었어.",
+   "start": 5.21,
+   "end": 5.99,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "모든",
+   "start": 6.6,
+   "end": 6.86,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "학생이",
+   "start": 6.86,
+   "end": 7.4,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "완벽한",
+   "start": 7.4,
+   "end": 8.12,
+   "sentence_idx": 1,
+   "hl": "y"
+  },
+  {
+   "text": "점수,",
+   "start": 8.12,
+   "end": 8.62,
+   "sentence_idx": 1,
+   "hl": "y"
+  },
+  {
+   "text": "완벽한",
+   "start": 8.78,
+   "end": 9.3,
+   "sentence_idx": 1,
+   "hl": "y"
+  },
+  {
+   "text": "규칙",
+   "start": 9.3,
+   "end": 9.612,
+   "sentence_idx": 1,
+   "hl": "y"
+  },
+  {
+   "text": "안에서",
+   "start": 9.612,
+   "end": 10.08,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "자라는",
+   "start": 10.08,
+   "end": 10.52,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "곳…",
+   "start": 10.52,
+   "end": 10.7,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "적어도",
+   "start": 11.17,
+   "end": 11.68,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "겉보기엔",
+   "start": 11.68,
+   "end": 12.112,
+   "sentence_idx": 1,
+   "hl": "r"
+  },
+  {
+   "text": "그랬지.",
+   "start": 12.22,
+   "end": 12.66,
+   "sentence_idx": 1,
+   "hl": "r"
+  },
+  {
+   "text": "오늘부터",
+   "start": 13.55,
+   "end": 14.0,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "우리",
+   "start": 14.05,
+   "end": 14.35,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "학교에",
+   "start": 14.4,
+   "end": 14.8,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "전학",
+   "start": 14.85,
+   "end": 15.12,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "온",
+   "start": 15.17,
+   "end": 15.3,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "새",
+   "start": 15.35,
+   "end": 15.48,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "친구,",
+   "start": 15.53,
+   "end": 15.82,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "마루를",
+   "start": 15.87,
+   "end": 16.25,
+   "sentence_idx": 2,
+   "hl": "b"
+  },
+  {
+   "text": "소개한다.",
+   "start": 16.3,
+   "end": 16.78,
+   "sentence_idx": 2,
+   "hl": null
+  },
+  {
+   "text": "와,",
+   "start": 17.25,
+   "end": 17.48,
+   "sentence_idx": 3,
+   "hl": null
+  },
+  {
+   "text": "진짜",
+   "start": 17.56,
+   "end": 17.95,
+   "sentence_idx": 3,
+   "hl": "y"
+  },
+  {
+   "text": "로봇이야?",
+   "start": 18.03,
+   "end": 18.72,
+   "sentence_idx": 3,
+   "hl": "y"
+  },
+  {
+   "text": "안녕하세요…",
+   "start": 19.6,
+   "end": 20.32,
+   "sentence_idx": 4,
+   "hl": null
+  },
+  {
+   "text": "마루라고",
+   "start": 20.88,
+   "end": 21.62,
+   "sentence_idx": 4,
+   "hl": "b"
+  },
+  {
+   "text": "합니다.",
+   "start": 21.62,
+   "end": 21.96,
+   "sentence_idx": 4,
+   "hl": null
+  }
+ ],
+ "shot_starts": {
+  "S01": 0.0,
+  "S02": 2.8,
+  "S03": 6.3,
+  "S04": 10.0,
+  "S05": 13.25,
+  "S06": 17.05,
+  "S07": 19.3,
+  "S08": 22.7
+ },
+ "flash": [
+  2.5
+ ],
+ "blackout": null,
+ "beats": {
+  "s01_in": 0.0,
+  "rew": 0.12,
+  "track": 0.85,
+  "skip": 1.55,
+  "flash": 2.5,
+  "s02_in": 2.8,
+  "line1": 3.15,
+  "line1_end": 5.99,
+  "ai": 3.79,
+  "edu": 4.13,
+  "made": 4.67,
+  "s03_in": 6.3,
+  "chime": 6.32,
+  "line2": 6.6,
+  "w_score": 8.12,
+  "w_rule": 9.3,
+  "s04_in": 10.0,
+  "w_grow": 10.08,
+  "w_seem": 11.68,
+  "line2_end": 12.66,
+  "s05_in": 13.25,
+  "principal": 13.55,
+  "principal_end": 16.78,
+  "s06_in": 17.05,
+  "students": 17.25,
+  "students_end": 18.72,
+  "s07_in": 19.3,
+  "maru": 19.6,
+  "maru_end": 21.96,
+  "s08_in": 22.7,
+  "hold": 23.6,
+  "end": 25.0,
+  "duration": 25.0
+ },
+ "hl_colors": {
+  "y": "#FFE135",
+  "r": "#FF3B47",
+  "b": "#57D7FF"
+ }
+}
