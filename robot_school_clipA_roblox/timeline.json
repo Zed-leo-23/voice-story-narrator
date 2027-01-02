@@ -1,0 +1,146 @@
+{
+ "version": "part1-reboot-clipA-action-split3",
+ "title": "교감은 잠들지 않는다 · 1부 리부트 Clip A (액션 돌파 · 왼팔 분리 · USB · 빨강→파랑 오라클 · 3분할)",
+ "voice": "오라클 = Father.m4a speed 0.85 + 오라클 DSP K / 지안 속마음 = dole 2.m4a speed 1.0",
+ "rate": "1.0x",
+ "atempo": 1.0,
+ "pitch": "0",
+ "fps": 30,
+ "sample_rate": 48000,
+ "duration": 24.6,
+ "audio": "narration.wav",
+ "audio_mp3": "narration.mp3",
+ "sentences": [
+  {
+   "idx": 0,
+   "shot": "S07",
+   "text": "윤지안 학생은 모범적인 학생입니다.",
+   "start": 16.55,
+   "end": 19.02,
+   "speaker": "oracle"
+  },
+  {
+   "idx": 1,
+   "shot": "S08",
+   "text": "어? 마루가!?",
+   "start": 19.7,
+   "end": 20.98,
+   "speaker": "jian_thought"
+  }
+ ],
+ "words": [
+  {
+   "text": "윤지안",
+   "start": 16.55,
+   "end": 16.99,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "학생은",
+   "start": 16.99,
+   "end": 17.45,
+   "sentence_idx": 0,
+   "hl": null
+  },
+  {
+   "text": "모범적인",
+   "start": 17.45,
+   "end": 18.13,
+   "sentence_idx": 0,
+   "hl": "b"
+  },
+  {
+   "text": "학생입니다",
+   "start": 18.13,
+   "end": 18.75,
+   "sentence_idx": 0,
+   "hl": "b"
+  },
+  {
+   "text": "어?",
+   "start": 19.7,
+   "end": 19.94,
+   "sentence_idx": 1,
+   "hl": null
+  },
+  {
+   "text": "마루가!?",
+   "start": 20.3,
+   "end": 20.76,
+   "sentence_idx": 1,
+   "hl": "y"
+  }
+ ],
+ "shot_starts": {
+  "S01": 0.0,
+  "S02": 2.8,
+  "S03": 5.4,
+  "S04": 7.9,
+  "S05": 10.4,
+  "S06": 12.6,
+  "S07": 14.8,
+  "S08": 19.25,
+  "S09": 21.6
+ },
+ "flash": [
+  12.1
+ ],
+ "blackout": null,
+ "beats": {
+  "s01_in": 0.0,
+  "alarm": 0.3,
+  "arms_out": 1.45,
+  "stance": 2.1,
+  "s02_in": 2.8,
+  "sweep": 3.2,
+  "dodge": 3.42,
+  "punch": 3.85,
+  "shield": 4.45,
+  "kick": 4.95,
+  "s03_in": 5.4,
+  "dash": 5.65,
+  "laser": 6.3,
+  "slide": 6.48,
+  "bash": 6.95,
+  "reach": 7.5,
+  "s04_in": 7.9,
+  "claw": 8.2,
+  "grab": 8.62,
+  "pull": 8.95,
+  "tear": 9.25,
+  "warning": 9.32,
+  "stagger": 9.62,
+  "s05_in": 10.4,
+  "port": 10.55,
+  "usb_up": 11.2,
+  "plug": 12.05,
+  "flash": 12.1,
+  "s06_in": 12.6,
+  "red": 12.72,
+  "screen": 13.35,
+  "flicker": 13.95,
+  "s07_in": 14.8,
+  "glitch": 15.0,
+  "flip": 15.7,
+  "blue": 16.2,
+  "line_start": 16.55,
+  "line_end": 18.75,
+  "s08_in": 19.25,
+  "shock": 19.35,
+  "think": 19.7,
+  "think_end": 20.76,
+  "hold": 21.15,
+  "s09_in": 21.6,
+  "split": 21.6,
+  "labels": 21.78,
+  "flick": 22.3,
+  "end": 24.6,
+  "duration": 24.6
+ },
+ "hl_colors": {
+  "y": "#FFE135",
+  "r": "#FF3B47",
+  "b": "#57D7FF"
+ }
+}
